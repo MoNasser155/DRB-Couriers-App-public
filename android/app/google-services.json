@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "433288976185",
+    "project_id": "drb-group-project",
+    "storage_bucket": "drb-group-project.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:433288976185:android:8266d25a9c05e6b33afae8",
+        "android_client_info": {
+          "package_name": "com.example.courier_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBz3WneitnaABQAuepvvDLy-_zxz-gLiRk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
