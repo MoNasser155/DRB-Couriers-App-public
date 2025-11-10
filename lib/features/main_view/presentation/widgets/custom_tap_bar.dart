@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/utils/app_values.dart';
+import '../../../../core/constants/app_values.dart';
 import '../cubits/cubit/main_view_cubit.dart';
 import 'tap/tap_item.dart';
 
@@ -14,7 +14,7 @@ class CustomTabBar extends StatelessWidget {
       builder: (context, state) {
         final cubit = MainViewCubit.get(context);
         return Padding(
-          padding:AppPadding.horizontalPadding,
+          padding: AppPadding.horizontalPadding,
           child: Container(
             height: 56.h,
             decoration: const BoxDecoration(
@@ -26,7 +26,6 @@ class CustomTabBar extends StatelessWidget {
                 cubit.tabs.length,
                 (index) => Expanded(
                   child: TabItem(
-                
                     index: index,
                     config: cubit.tabs[index],
                     isSelected: cubit.isTabSelected(index),

@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/utils/app_values.dart';
+import '../../../../core/theming/app_colors.dart';
+import '../../../../core/constants/app_values.dart';
 import 'custom_tap_bar.dart';
 
 class MainViewBottomSheet extends StatelessWidget {

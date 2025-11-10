@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../../../core/theme/app_colors.dart';
-
-
+import '../../../../../core/theming/app_colors.dart';
 
 class TabIcon extends StatelessWidget {
   const TabIcon({super.key, required this.icon, required this.isSelected});
@@ -20,7 +18,9 @@ class TabIcon extends StatelessWidget {
         height: 24,
         width: 24,
         colorFilter: ColorFilter.mode(
-          isSelected ? AppColors.primaryColor : AppColors.grey100, // need to be refactored 
+          isSelected
+              ? AppColors.primaryColor
+              : AppColors.grey100, // need to be refactored
           BlendMode.srcIn,
         ),
       ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../../core/utils/app_values.dart';
+import '../../../../../core/constants/app_values.dart';
 import '../../../data/models/bottom_sheet_model.dart';
 import 'tap_icon.dart';
 import 'tap_label.dart';
