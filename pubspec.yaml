@@ -1,0 +1,60 @@
+name: courier_app
+description: "A new Flutter project."
+
+publish_to: 'none'
+
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  flutter_bloc: ^9.1.1
+  firebase_core: ^4.2.1
+  firebase_auth: ^6.1.2
+  cloud_firestore: ^6.1.0
+  get_it: ^9.0.5
+  permission_handler:
+  flutter_screenutil: ^5.9.3
+  easy_localization: ^3.0.8
+  flutter_native_splash: ^2.4.7
+  intl: ^0.20.2
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  uses-material-design: true
+
+  assets:
+    - assets/
+    - assets/images/
+    - assets/translations/
+    - assets/icons/
+
+flutter_native_splash:
+  color: "#092325"
+  image: assets/images/splash.png
+  android: true
+  ios: true
+  web: false
+
+  android_gravity: center
+  android_12:
+    image: assets/images/native_splash.png
+    icon_background_color: "#092325"
+
+
