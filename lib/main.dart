@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'core/blocs/bloc_observer.dart';
+import 'core/routes/routes.dart';
 import 'firebase_options.dart';
 
 void main() async {
