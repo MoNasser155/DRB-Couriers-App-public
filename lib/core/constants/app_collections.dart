@@ -7,11 +7,11 @@ class AppCollections {
 
   static const String packages = "packages";
 
-  static const String reviews = "Reviews";
+  static const String reviews = "reviews";
 
   static const String support = "support";
 
   static const String paymentsMethod = "payments_method";
 
-  static const String notifications = "Notifications";
+  static const String notifications = "notifications";
 }

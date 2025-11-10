@@ -73,4 +73,43 @@ abstract class LocaleKeys {
   static const String _bus = 'bus';
   static String get bus => _bus.tr();
 
+  static const String _nameIsRequired = 'Name is required';
+  static String get nameIsRequired => _nameIsRequired.tr();
+
+  static const String _nameMustBeAtLeast2Characters = 'Name must be at least 2 characters';
+  static String get nameMustBeAtLeast2Characters => _nameMustBeAtLeast2Characters.tr();
+
+  static const String _pleaseEnterPhone = 'Please Enter Phone';
+  static String get pleaseEnterPhone => _pleaseEnterPhone.tr();
+
+  static const String _invalidPhoneFormatOrLengthMustBeLessThan10 = 'invalid phone format or length must be less than 10';
+  static String get invalidPhoneFormatOrLengthMustBeLessThan10 => _invalidPhoneFormatOrLengthMustBeLessThan10.tr();
+
+  static const String _psstYouNeedToCreateAPassword = 'Psst! You need to create a password.';
+  static String get psstYouNeedToCreateAPassword => _psstYouNeedToCreateAPassword.tr();
+
+  static const String _atLeast8Characters = 'at least 8 characters';
+  static String get atLeast8Characters => _atLeast8Characters.tr();
+
+  static const String _anUppercaseLetterAZ = 'an uppercase letter (A-Z)';
+  static String get anUppercaseLetterAZ => _anUppercaseLetterAZ.tr();
+
+  static const String _aNumber09 = 'a number (0-9)';
+  static String get aNumber09 => _aNumber09.tr();
+
+  static const String _aSpecialCharacterEtc = 'a special character (@, \$, !, etc.)';
+  static String get aSpecialCharacterEtc => _aSpecialCharacterEtc.tr();
+
+  static const String _yourPasswordIsABitShyItsMissing = 'Your password is a bit shy! It\'s missing:\n- ';
+  static String get yourPasswordIsABitShyItsMissing => _yourPasswordIsABitShyItsMissing.tr();
+
+  static const String _confirmYourPassword = 'Confirm your password';
+  static String get confirmYourPassword => _confirmYourPassword.tr();
+
+  static const String _pleaseEnterTheOtp = 'Please enter the OTP';
+  static String get pleaseEnterTheOtp => _pleaseEnterTheOtp.tr();
+
+  static const String _theOtpMustBe6DigitsLong = 'The OTP must be 6 digits long';
+  static String get theOtpMustBe6DigitsLong => _theOtpMustBe6DigitsLong.tr();
+
 }

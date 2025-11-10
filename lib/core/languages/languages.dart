@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../routes/app_routes.dart';
+import '../routing/app_routes.dart';
 
 enum Languages {
   english(Locale('en'), 'English', 'en', 1),

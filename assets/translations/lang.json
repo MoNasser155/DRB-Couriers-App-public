@@ -22,5 +22,18 @@
     "Car":"سيارة",
     "Motorcycle":"دراجه بخاريه",
     "Bike":"دراجه هوائيه",
-    "Bus":"باص"
+    "Bus":"باص",
+    "Name is required":"الاسم مطلوب",
+    "Name must be at least 2 characters":"الاسم يجب أن يكون على الأقل حرفين",
+    "Please Enter Phone":"يرجى إدخال رقم الهاتف",
+    "invalid phone format or length must be less than 10":"تنسيق رقم الهاتف غير صالح أو الطول يجب أن يكون أقل من 10",
+    "Psst! You need to create a password.":"تحذير! تحتاج إلى إنشاء كلمة مرور.",
+    "at least 8 characters":"8 أحرف على الأقل",
+    "an uppercase letter (A-Z)":"حرف كبير (A-Z)",
+    "a number (0-9)":"رقم (0-9)",
+    "a special character (@, $, !, etc.)":"حرف خاص (@, $, !, إلخ)",
+    "Your password is a bit shy! It's missing:\n- ":"كلمة المرور الخاصة بك ناقصة قليلاً! إنها تفتقد إلى:\n- ",
+    "Confirm your password":"تأكيد كلمة المرور",
+    "Please enter the OTP":"يرجى إدخال رمز التحقق",
+    "The OTP must be 6 digits long":"يجب أن يكون رمز التحقق مكوناً من 6 أرقام"
 }

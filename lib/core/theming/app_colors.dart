@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const primaryColor = Color(0xFF000000);
+  static const Color primaryColor = Color(0xff092325);
   static const secondaryColor = Color(0xFFBCFB6C);
 
-  static const errorColor = Color(0xFFD32F2F);
-  static const lightScaffoldBackgroundColor = Color(0xFFF5F4F4);
+  static const Color errorColor = Color(0xFFF44336);
+  static const Color successColor = Color(0xFF4CAF50);
+  static const lightScaffoldBackgroundColor = Color(0xFFFFFFFF);
   static const darkScaffoldBackgroundColor = Color(0xFF121212);
 
   static const darkOnPrimary = Color(0xFFF5F4F4);
@@ -21,7 +22,6 @@ class AppColors {
   static const lightSurface = Color(0xFFFAFDF6);
   static const lightOnSurface = Color(0xFF121212);
 
-
   static const Color grey50 = Color(0xffF9FAFB);
   static const Color grey100 = Color(0xffF3F4F6);
   static const Color grey200 = Color(0xffE5E7EB);
@@ -33,4 +33,24 @@ class AppColors {
   static const Color grey700 = Color(0xff374151);
   static const Color grey800 = Color(0xff1F2937);
   static const Color grey900 = Color(0xff111827);
+
+  static const Color black = Colors.black;
+  static const Color white = Colors.white;
+
+  static const Color darkNavy = Color(0xFF081425);
+  static const Color darkTeal = Color(0xFF092324);
+  static const Color midnightBlue = Color(0xFF0A1B35);
+  static const Color navyBlue = Color(0xFF172C4B);
+  static const Color deepSea = Color(0xFF1A5B63);
+  static const Color oceanBlue = Color(0xFF1D3557);
+  static const Color darkGray = Color(0xFF263238);
+  static const Color graphite = Color(0xFF2E353A);
+  static const Color steelBlue = Color(0xFF457B9D);
+  static const Color lightCyan = Color(0xFFA8DADC);
+  static const Color gray = Color(0xFFB9B9B9);
+  static const Color lightBlueGray = Color(0xFFC4D8E2);
+  static const Color silverGray = Color(0xFFD2D2D2);
+  static const Color red = Color(0xFFDB2835);
+  static const Color salmon = Color(0xFFDE5753);
+  static const Color softPink = Color(0xFFE4897B);
 }
