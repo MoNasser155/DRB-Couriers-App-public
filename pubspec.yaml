@@ -46,6 +46,22 @@ flutter:
     - assets/translations/
     - assets/icons/
 
+  fonts:
+    - family: AvenirLTStd
+      fonts:
+        - asset: assets/fonts/avenir/AvenirLTStd-Light.otf
+          weight: 300
+        - asset: assets/fonts/avenir/AvenirLTStd-Book.otf
+          weight: 400
+        - asset: assets/fonts/avenir/AvenirLTStd-Roman.otf
+          weight: 500
+        - asset: assets/fonts/avenir/AvenirLTStd-Medium.otf
+          weight: 600
+        - asset: assets/fonts/avenir/AvenirLTStd-Heavy.otf
+          weight: 700
+        - asset: assets/fonts/avenir/AvenirLTStd-Black.otf
+          weight: 800
+
 flutter_native_splash:
   color: "#092325"
   image: assets/images/splash.png

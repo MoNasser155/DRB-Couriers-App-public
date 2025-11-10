@@ -1,93 +1,114 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Styles {
-  static String? fontFamily = 'alexandria';
+  static String? fontFamily = 'AvenirLTStd';
 
-  static const TextStyle textStyle10 = TextStyle(
-    fontSize: 10,
+  static TextStyle get textStyle10 => TextStyle(
+    fontSize: 10.sp,
     fontWeight: FontWeight.normal,
-  );
-  static const TextStyle textStyle12 = TextStyle(
-    fontSize: 12,
-    fontWeight: FontWeight.normal,
-  );
-  static const TextStyle textStyle14 = TextStyle(
-    fontSize: 14,
-    fontWeight: FontWeight.normal,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle textStyle16 = TextStyle(
-    fontSize: 16,
+  static TextStyle get textStyle12 => TextStyle(
+    fontSize: 12.sp,
     fontWeight: FontWeight.normal,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle textStyle18 = TextStyle(
-    fontSize: 18,
+  static TextStyle get textStyle14 => TextStyle(
+    fontSize: 14.sp,
     fontWeight: FontWeight.normal,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle textStyle20 = TextStyle(
-    fontSize: 20,
+  static TextStyle get textStyle16 => TextStyle(
+    fontSize: 16.sp,
     fontWeight: FontWeight.normal,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle textStyle22 = TextStyle(
-    fontSize: 22,
+  static TextStyle get textStyle18 => TextStyle(
+    fontSize: 18.sp,
     fontWeight: FontWeight.normal,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle textStyle24 = TextStyle(
-    fontSize: 24,
+  static TextStyle get textStyle20 => TextStyle(
+    fontSize: 20.sp,
     fontWeight: FontWeight.normal,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle textStyle28 = TextStyle(
-    fontSize: 28,
+  static TextStyle get textStyle22 => TextStyle(
+    fontSize: 22.sp,
     fontWeight: FontWeight.normal,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle textStyle32 = TextStyle(
-    fontSize: 32,
+  static TextStyle get textStyle24 => TextStyle(
+    fontSize: 24.sp,
     fontWeight: FontWeight.normal,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle boldTextStyle14 = TextStyle(
-    fontSize: 14,
+  static TextStyle get textStyle28 => TextStyle(
+    fontSize: 28.sp,
+    fontWeight: FontWeight.normal,
+    fontFamily: fontFamily,
+  );
+
+  static TextStyle get textStyle32 => TextStyle(
+    fontSize: 32.sp,
+    fontWeight: FontWeight.normal,
+    fontFamily: fontFamily,
+  );
+
+  static TextStyle get boldTextStyle14 => TextStyle(
+    fontSize: 14.sp,
     fontWeight: FontWeight.bold,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle boldTextStyle16 = TextStyle(
-    fontSize: 16,
+  static TextStyle get boldTextStyle16 => TextStyle(
+    fontSize: 16.sp,
     fontWeight: FontWeight.bold,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle boldTextStyle18 = TextStyle(
-    fontSize: 18,
+  static TextStyle get boldTextStyle18 => TextStyle(
+    fontSize: 18.sp,
     fontWeight: FontWeight.bold,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle boldTextStyle20 = TextStyle(
-    fontSize: 20,
+  static TextStyle get boldTextStyle20 => TextStyle(
+    fontSize: 20.sp,
     fontWeight: FontWeight.bold,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle boldTextStyle24 = TextStyle(
-    fontSize: 24,
+  static TextStyle get boldTextStyle24 => TextStyle(
+    fontSize: 24.sp,
     fontWeight: FontWeight.bold,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle boldTextStyle26 = TextStyle(
-    fontSize: 26,
+  static TextStyle get boldTextStyle26 => TextStyle(
+    fontSize: 26.sp,
     fontWeight: FontWeight.bold,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle boldTextStyle28 = TextStyle(
-    fontSize: 28,
+  static TextStyle get boldTextStyle28 => TextStyle(
+    fontSize: 28.sp,
     fontWeight: FontWeight.bold,
+    fontFamily: fontFamily,
   );
 
-  static const TextStyle boldTextStyle32 = TextStyle(
-    fontSize: 32,
+  static TextStyle get boldTextStyle32 => TextStyle(
+    fontSize: 32.sp,
     fontWeight: FontWeight.bold,
+    fontFamily: fontFamily,
   );
 }
