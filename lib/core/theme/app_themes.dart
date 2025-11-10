@@ -91,7 +91,7 @@ class AppTheme {
       textTheme: TextTheme(
         titleLarge: Styles.textStyle18.copyWith(color: scheme.onSurface),
         bodyMedium: Styles.textStyle14.copyWith(
-          color: scheme.onSurface.withOpacity(0.8),
+          color: scheme.onSurface.withValues(alpha: 0.8),
         ),
       ),
     );
@@ -133,12 +133,10 @@ class AppTheme {
 
     return AppBarTheme(
       systemOverlayStyle: SystemUiOverlayStyle(
-        statusBarIconBrightness: isDarkBackground
-            ? Brightness.dark
-            : Brightness.light,
-        statusBarBrightness: isDarkBackground
-            ? Brightness.dark
-            : Brightness.light,
+        statusBarIconBrightness:
+            isDarkBackground ? Brightness.dark : Brightness.light,
+        statusBarBrightness:
+            isDarkBackground ? Brightness.dark : Brightness.light,
       ),
 
       backgroundColor: colorScheme.primaryContainer,

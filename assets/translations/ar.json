@@ -1,1 +1,26 @@
-{}
+{
+  "this_field_is_required": "هذا الحقل مطلوب",
+  "please_enter_a_valid_cvv": "الرجاء ادخال CVV صالح",
+  "please_enter_your_card_number": "الرجاء ادخال رقم البطاقة",
+  "please_enter_your_card_holder_name": "الرجاء ادخال اسم صاحب البطاقة",
+  "please_enter_a_valid_card_number": "الرجاء ادخال رقم بطاقة صالح",
+  "please_enter_your_email": "يرجى ادخال البريد الالكتروني",
+  "please_enter_a_valid_email": "يرجى ادخال بريد الكتروني صالح",
+  "phone_number_must_be_at_least_10_digits": "رقم الهاتف يجب ان يكون على الاقل 10 ارقام",
+  "password_must_be_at_least_6_characters": "كلمة المرور يجب ان تكون على الاقل 6 حروف",
+  "password_dose_not_match": "كلمة المرور غير متطابقة",
+  "no_route_defined_for": "لا يوجد مسار محدد ل",
+  "available": "متاح",
+  "busy": "مشغول",
+  "in_progress": "قيد التقدم",
+  "completed": "مكتمل",
+  "canceled": "ملغي",
+  "cash": "كاش",
+  "visa": "فيزا",
+  "truck": "شاحنه كبيرة",
+  "van": "شاحنه صغيرة",
+  "car": "سيارة",
+  "motorcycle": "دراجه بخاريه",
+  "bike": "دراجه هوائيه",
+  "bus": "باص"
+}

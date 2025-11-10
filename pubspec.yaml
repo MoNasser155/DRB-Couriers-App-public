@@ -6,14 +6,17 @@ publish_to: 'none'
 
 version: 1.0.0+1
 
+
+# changed from 3.9.2 to 3.7.0 to work with watcher package for localization
 environment:
-  sdk: ^3.9.2
+  sdk: ^3.7.0
 
 dependencies:
   flutter:
     sdk: flutter
 
   flutter_bloc: ^9.1.1
+  equatable: ^2.0.7
   firebase_core: ^4.2.1
   firebase_auth: ^6.1.2
   cloud_firestore: ^6.1.0
@@ -27,6 +30,8 @@ dependencies:
   shared_preferences: ^2.5.3
   url_launcher: ^6.3.2
   flutter_svg: ^2.2.2
+  watcher: ^1.1.4
+  flutter_secure_storage: ^9.2.4
 
 dev_dependencies:
   flutter_test:
@@ -45,8 +50,8 @@ flutter:
   assets:
     - assets/
     - assets/images/
-    - assets/translations/
     - assets/icons/
+    - assets/translations/
 
   fonts:
     - family: AvenirLTStd
