@@ -51,18 +51,36 @@ flutter:
   fonts:
     - family: AvenirLTStd
       fonts:
-        - asset: assets/fonts/avenir/AvenirLTStd-Light.otf
-          weight: 300
-        - asset: assets/fonts/avenir/AvenirLTStd-Book.otf
-          weight: 400
-        - asset: assets/fonts/avenir/AvenirLTStd-Roman.otf
-          weight: 500
-        - asset: assets/fonts/avenir/AvenirLTStd-Medium.otf
-          weight: 600
-        - asset: assets/fonts/avenir/AvenirLTStd-Heavy.otf
-          weight: 700
-        - asset: assets/fonts/avenir/AvenirLTStd-Black.otf
+        - asset: assets/fonts/AvenirLTStd-Black.otf
+          weight: 900
+        - asset: assets/fonts/AvenirLTStd-Heavy.otf
           weight: 800
+        - asset: assets/fonts/AvenirLTStd-Medium.otf
+          weight: 500
+        - asset: assets/fonts/AvenirLTStd-Light.otf
+          weight: 300
+        - asset: assets/fonts/AvenirLTStd-Book.otf
+          weight: 400
+        - asset: assets/fonts/AvenirLTStd-Roman.otf
+          weight: 400
+        - asset: assets/fonts/AvenirLTStd-BlackOblique.otf
+          weight: 900
+          style: italic
+        - asset: assets/fonts/AvenirLTStd-HeavyOblique.otf
+          weight: 800
+          style: italic
+        - asset: assets/fonts/AvenirLTStd-MediumOblique.otf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/AvenirLTStd-LightOblique.otf
+          weight: 300
+          style: italic
+        - asset: assets/fonts/AvenirLTStd-BookOblique.otf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/AvenirLTStd-Oblique.otf
+          weight: 400
+          style: italic
 
 flutter_native_splash:
   color: "#092325"
@@ -75,5 +93,3 @@ flutter_native_splash:
   android_12:
     image: assets/images/native_splash.png
     icon_background_color: "#092325"
-
-
