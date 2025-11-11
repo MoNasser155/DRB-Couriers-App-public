@@ -45,7 +45,7 @@ class Validators {
 
   static String? validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return LocaleKeys.psstYouNeedToCreateAPassword;
+      return '${LocaleKeys.psst}! ${LocaleKeys.youNeedToCreateAPassword}.';
     } // A list to hold all the missing requirements for password creation.
     final List<String> missingRequirements = [];
 
@@ -56,24 +56,24 @@ class Validators {
 
     // Check for an uppercase letter.
     if (!value.contains(RegExp(r'[A-Z]'))) {
-      missingRequirements.add(LocaleKeys.anUppercaseLetterAZ);
+      missingRequirements.add('${LocaleKeys.anUppercaseLetter} (A-Z)');
     }
 
     // Check for a number.
     if (!value.contains(RegExp(r'[0-9]'))) {
-      missingRequirements.add(LocaleKeys.aNumber09);
+      missingRequirements.add('${LocaleKeys.aNumber} (0-9)');
     }
 
     // Check for a special character.
     if (!value.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'))) {
-      missingRequirements.add(LocaleKeys.aSpecialCharacterEtc);
+      missingRequirements.add('${LocaleKeys.aSpecialCharacter} (@, \$, !, etc.)');
     }
 
     // If there are any missing requirements, build and return the error message.
     if (missingRequirements.isNotEmpty) {
       // Join the missing parts into a readable list.
       final String missingText = missingRequirements.join(',\n- ');
-      return '${LocaleKeys.yourPasswordIsABitShyItsMissing}$missingText';
+      return '${LocaleKeys.yourPasswordIsABitShy}! ${LocaleKeys.itsMissing}: $missingText';
     }
 
     // If all checks pass, the password is valid.

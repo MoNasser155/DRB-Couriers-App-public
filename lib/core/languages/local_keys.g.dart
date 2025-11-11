@@ -73,43 +73,49 @@ abstract class LocaleKeys {
   static const String _bus = 'bus';
   static String get bus => _bus.tr();
 
-  static const String _nameIsRequired = 'Name is required';
+  static const String _nameIsRequired = 'name_is_required';
   static String get nameIsRequired => _nameIsRequired.tr();
 
-  static const String _nameMustBeAtLeast2Characters = 'Name must be at least 2 characters';
+  static const String _nameMustBeAtLeast2Characters = 'name_must_be_at_least_2_characters';
   static String get nameMustBeAtLeast2Characters => _nameMustBeAtLeast2Characters.tr();
 
-  static const String _pleaseEnterPhone = 'Please Enter Phone';
+  static const String _pleaseEnterPhone = 'please_enter_phone';
   static String get pleaseEnterPhone => _pleaseEnterPhone.tr();
 
-  static const String _invalidPhoneFormatOrLengthMustBeLessThan10 = 'invalid phone format or length must be less than 10';
+  static const String _invalidPhoneFormatOrLengthMustBeLessThan10 = 'invalid_phone_format_or_length_must_be_less_than_10';
   static String get invalidPhoneFormatOrLengthMustBeLessThan10 => _invalidPhoneFormatOrLengthMustBeLessThan10.tr();
 
-  static const String _psstYouNeedToCreateAPassword = 'Psst! You need to create a password.';
-  static String get psstYouNeedToCreateAPassword => _psstYouNeedToCreateAPassword.tr();
+  static const String _psst = 'psst';
+  static String get psst => _psst.tr();
 
-  static const String _atLeast8Characters = 'at least 8 characters';
+  static const String _youNeedToCreateAPassword = 'you_need_to_create_a_password';
+  static String get youNeedToCreateAPassword => _youNeedToCreateAPassword.tr();
+
+  static const String _atLeast8Characters = 'at_least_8_characters';
   static String get atLeast8Characters => _atLeast8Characters.tr();
 
-  static const String _anUppercaseLetterAZ = 'an uppercase letter (A-Z)';
-  static String get anUppercaseLetterAZ => _anUppercaseLetterAZ.tr();
+  static const String _anUppercaseLetter = 'an_uppercase_letter';
+  static String get anUppercaseLetter => _anUppercaseLetter.tr();
 
-  static const String _aNumber09 = 'a number (0-9)';
-  static String get aNumber09 => _aNumber09.tr();
+  static const String _aNumber = 'a_number';
+  static String get aNumber => _aNumber.tr();
 
-  static const String _aSpecialCharacterEtc = 'a special character (@, \$, !, etc.)';
-  static String get aSpecialCharacterEtc => _aSpecialCharacterEtc.tr();
+  static const String _aSpecialCharacter = 'a_special_character';
+  static String get aSpecialCharacter => _aSpecialCharacter.tr();
 
-  static const String _yourPasswordIsABitShyItsMissing = 'Your password is a bit shy! It\'s missing:\n- ';
-  static String get yourPasswordIsABitShyItsMissing => _yourPasswordIsABitShyItsMissing.tr();
+  static const String _yourPasswordIsABitShy = 'your_password_is_a_bit_shy';
+  static String get yourPasswordIsABitShy => _yourPasswordIsABitShy.tr();
 
-  static const String _confirmYourPassword = 'Confirm your password';
+  static const String _itsMissing = 'its_missing';
+  static String get itsMissing => _itsMissing.tr();
+
+  static const String _confirmYourPassword = 'confirm_your_password';
   static String get confirmYourPassword => _confirmYourPassword.tr();
 
-  static const String _pleaseEnterTheOtp = 'Please enter the OTP';
+  static const String _pleaseEnterTheOtp = 'please_enter_the_otp';
   static String get pleaseEnterTheOtp => _pleaseEnterTheOtp.tr();
 
-  static const String _theOtpMustBe6DigitsLong = 'The OTP must be 6 digits long';
+  static const String _theOtpMustBe6DigitsLong = 'the_otp_must_be_6_digits_long';
   static String get theOtpMustBe6DigitsLong => _theOtpMustBe6DigitsLong.tr();
 
 }

@@ -22,5 +22,21 @@
   "car": "سيارة",
   "motorcycle": "دراجه بخاريه",
   "bike": "دراجه هوائيه",
-  "bus": "باص"
+  "bus": "باص",
+  "name_is_required": "الاسم مطلوب",
+  "name_must_be_at_least_2_characters": "الاسم يجب أن يكون على الأقل حرفين",
+  "please_enter_phone": "يرجى إدخال رقم الهاتف",
+  "invalid_phone_format_or_length_must_be_less_than_10": "تنسيق رقم الهاتف غير صالح أو الطول يجب أن يكون أقل من 10",
+  "psst": "تحذير",
+  "you_need_to_create_a_password": "تحتاج إلى إنشاء كلمة مرور",
+  "at_least_8_characters": "8 أحرف على الأقل",
+  "an_uppercase_letter": "حرف كبير ",
+  "a_number": "رقم",
+  "a_special_character": "حرف خاص",
+  "your_password_is_a_bit_shy": "كلمة المرور الخاصة بك ناقصة قليلاً",
+  "its_missing": "إنها تفتقد إلى
+",
+  "confirm_your_password": "تأكيد كلمة المرور",
+  "please_enter_the_otp": "يرجى إدخال رمز التحقق",
+  "the_otp_must_be_6_digits_long": "يجب أن يكون رمز التحقق مكوناً من 6 أرقام"
 }

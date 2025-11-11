@@ -22,5 +22,20 @@
   "car": "Car",
   "motorcycle": "Motorcycle",
   "bike": "Bike",
-  "bus": "Bus"
+  "bus": "Bus",
+  "name_is_required": "Name is required",
+  "name_must_be_at_least_2_characters": "Name must be at least 2 characters",
+  "please_enter_phone": "Please Enter Phone",
+  "invalid_phone_format_or_length_must_be_less_than_10": "invalid phone format or length must be less than 10",
+  "psst": "Psst",
+  "you_need_to_create_a_password": "You need to create a password",
+  "at_least_8_characters": "at least 8 characters",
+  "an_uppercase_letter": "an uppercase letter",
+  "a_number": "a number",
+  "a_special_character": "a special character",
+  "your_password_is_a_bit_shy": "Your password is a bit shy",
+  "its_missing": "It's missing",
+  "confirm_your_password": "Confirm your password",
+  "please_enter_the_otp": "Please enter the OTP",
+  "the_otp_must_be_6_digits_long": "The OTP must be 6 digits long"
 }
