@@ -15,16 +15,17 @@ class CourierApp extends StatelessWidget {
       designSize: const Size(375, 812),
       minTextAdapt: true,
       splitScreenMode: true,
-      child: MaterialApp(
-        localizationsDelegates: context.localizationDelegates,
-        supportedLocales: context.supportedLocales,
-        darkTheme: AppTheme.darkTheme,
-        locale: context.locale,
-        navigatorKey: AppNavigator.navigatorKey,
-        debugShowCheckedModeBanner: false,
-        initialRoute: Routes.onboardingScreen,
-        onGenerateRoute: AppRoutes.onGenerateRoute,
-      ),
+      builder:
+          (context, child) => MaterialApp(
+            localizationsDelegates: context.localizationDelegates,
+            supportedLocales: context.supportedLocales,
+            darkTheme: AppTheme.darkTheme,
+            locale: context.locale,
+            navigatorKey: AppNavigator.navigatorKey,
+            debugShowCheckedModeBanner: false,
+            initialRoute: Routes.profileScreen,
+            onGenerateRoute: AppRoutes.onGenerateRoute,
+          ),
     );
   }
 }
