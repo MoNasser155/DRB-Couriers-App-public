@@ -14,4 +14,5 @@ class Routes {
   static const termsAndConditionsScreen = '/termsAndConditions';
 
   static const paymentMethodsScreen = '/paymentMethods';
+  static const documentsScreen = '/documents';
 }

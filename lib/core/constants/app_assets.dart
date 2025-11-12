@@ -53,6 +53,8 @@ class Assets {
   static const String iconsVan = "assets/icons/van.svg";
 
   static const String iconsWarning = "assets/icons/warning.svg";
+  static const String verified = "assets/icons/verified.svg";
+  static const String taxDocument = "assets/icons/tax_document_icon.svg";
 
   static const String imagesBag = "assets/images/bag.svg";
 

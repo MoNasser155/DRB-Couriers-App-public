@@ -1,5 +1,7 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/profile/presentation/widgets/profile_avatar.dart';
@@ -58,7 +60,9 @@ class ProfileBody extends StatelessWidget {
             ProfileMenuItem(
               titleKey: 'Documents',
               icon: Icons.description_outlined,
-              onTap: () {},
+              onTap: () {
+                context.pushNamed(Routes.documentsScreen);
+              },
             ),
             ProfileMenuItem(
               titleKey: 'Settings',
