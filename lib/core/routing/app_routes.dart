@@ -1,6 +1,7 @@
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/documents_view.dart';
+import 'package:courier_app/features/profile/presentation/screens/settings_view.dart';
 import 'package:flutter/material.dart';
 
 import '../../features/profile/presentation/screens/profile_view.dart';
@@ -13,9 +14,11 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const OnboardingScreen());
       case Routes.profileScreen:
         return MaterialPageRoute(builder: (_) => const ProfileView());
+
+      case Routes.settingsScreen:
+        return MaterialPageRoute(builder: (_) => const SettingsView());
       case Routes.documentsScreen:
         return MaterialPageRoute(builder: (_) => const DocumentsView());
-        break;
       default:
         return MaterialPageRoute(
           builder:

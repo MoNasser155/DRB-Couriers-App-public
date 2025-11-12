@@ -1,5 +1,6 @@
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:courier_app/core/widgets/custom_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -11,21 +12,7 @@ class DocumentsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios,
-            color: AppColors.grey300,
-            size: 20.sp,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          'Documents',
-          style: AppTextStyles.avenir14Bold.copyWith(color: AppColors.grey300),
-        ),
-        backgroundColor: AppColors.darkScaffoldBackgroundColor,
-      ),
+      appBar: CustomAppBar(title: 'Documents', showBackButton: true),
       backgroundColor: AppColors.darkScaffoldBackgroundColor,
       body: DocumentsBody(),
     );

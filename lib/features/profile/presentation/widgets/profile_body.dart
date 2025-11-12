@@ -67,7 +67,9 @@ class ProfileBody extends StatelessWidget {
             ProfileMenuItem(
               titleKey: 'Settings',
               icon: Icons.settings_outlined,
-              onTap: () {},
+              onTap: () {
+                context.pushNamed(Routes.settingsScreen);
+              },
             ),
             ProfileMenuItem(
               titleKey: 'Support/FAQ',
