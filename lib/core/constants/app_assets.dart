@@ -1,5 +1,5 @@
 class AppAssets {
-  // Images
+  /// Images
 
   static const String onBoarding = 'assets/images/on_boarding.svg';
   static const String path1571 = 'assets/images/Path 1571.png';

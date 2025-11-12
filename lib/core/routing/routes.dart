@@ -4,4 +4,14 @@ class Routes {
   static const String profileScreen = '/profile';
   static const String loginScreen = '/login';
   static const String registerScreen = '/register';
+  static const String settingsScreen = '/settings';
+  static const String accountScreen = '/account';
+
+  static const editProfileScreen = '/editProfile';
+
+  static const contactUsScreen = '/contactUs';
+
+  static const termsAndConditionsScreen = '/termsAndConditions';
+
+  static const paymentMethodsScreen = '/paymentMethods';
 }

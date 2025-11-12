@@ -1,184 +1,185 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppTextStyles {
   // ========== Avenir Font ==========
-  static const avenir32Bold = TextStyle(
+  static TextStyle avenir32Bold = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w800,
-    fontSize: 32,
+    fontSize: 32.sp,
     height: 1.0,
   );
 
-  static const avenir24Bold = TextStyle(
+  static TextStyle avenir24Bold = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w800,
-    fontSize: 24,
+    fontSize: 24.sp,
     height: 1.0,
   );
 
-  static const avenir20Medium = TextStyle(
+  static TextStyle avenir20Medium = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w500,
-    fontSize: 20,
+    fontSize: 20.sp,
     height: 1.0,
   );
 
-  static const avenir18Medium = TextStyle(
+  static TextStyle avenir18Medium = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w500,
-    fontSize: 18,
+    fontSize: 18.sp,
     height: 1.25,
   );
 
-  static const avenir16Regular = TextStyle(
+  static TextStyle avenir16Regular = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w400,
-    fontSize: 16,
+    fontSize: 16.sp,
     height: 1.5,
   );
 
-  static const avenir16Medium = TextStyle(
+  static TextStyle avenir16Medium = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w500,
-    fontSize: 16,
+    fontSize: 16.sp,
     height: 1.0,
   );
 
-  static const avenir15Medium = TextStyle(
+  static TextStyle avenir15Medium = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w500,
-    fontSize: 15,
+    fontSize: 15.sp,
     height: 1.0,
   );
 
-  static const avenir15Bold = TextStyle(
+  static TextStyle avenir15Bold = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w800,
-    fontSize: 15,
+    fontSize: 15.sp,
     height: 1.0,
   );
 
-  static const avenir14Bold = TextStyle(
+  static TextStyle avenir14Bold = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w800,
-    fontSize: 14,
+    fontSize: 14.sp,
     height: 1.43,
   );
 
-  static const avenir14Medium = TextStyle(
+  static TextStyle avenir14Medium = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w500,
-    fontSize: 14,
+    fontSize: 14.sp,
     height: 1.14,
   );
 
-  static const avenir14Regular = TextStyle(
+  static TextStyle avenir14Regular = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w400,
-    fontSize: 14,
+    fontSize: 14.sp,
     height: 1.0,
   );
 
-  static const avenir13Regular = TextStyle(
+  static TextStyle avenir13Regular = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w400,
-    fontSize: 13,
+    fontSize: 13.sp,
     height: 1.0,
   );
 
-  static const avenir12Medium = TextStyle(
+  static TextStyle avenir12Medium = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w500,
-    fontSize: 12,
+    fontSize: 12.sp,
     height: 1.0,
   );
 
-  static const avenir12Regular = TextStyle(
+  static TextStyle avenir12Regular = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w400,
-    fontSize: 12,
+    fontSize: 12.sp,
     height: 1.0,
   );
 
-  static const avenir10Regular = TextStyle(
+  static TextStyle avenir10Regular = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w400,
-    fontSize: 10,
+    fontSize: 10.sp,
     height: 1.0,
   );
 
-  static const avenir10Light = TextStyle(
+  static TextStyle avenir10Light = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w300,
-    fontSize: 10,
+    fontSize: 10.sp,
     height: 1.0,
   );
 
-  static const avenir9Regular = TextStyle(
+  static TextStyle avenir9Regular = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w400,
-    fontSize: 9,
+    fontSize: 9.sp,
     height: 1.0,
   );
 
-  static const avenir8Bold = TextStyle(
+  static TextStyle avenir8Bold = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w800,
-    fontSize: 8,
+    fontSize: 8.sp,
     height: 1.2,
-    letterSpacing: 0.16,
+    letterSpacing: 0.16.sp,
   );
 
-  static const avenir8Light = TextStyle(
+  static TextStyle avenir8Light = TextStyle(
     fontFamily: 'Avenir',
     fontWeight: FontWeight.w300,
-    fontSize: 8,
+    fontSize: 8.sp,
     height: 1.2,
-    letterSpacing: 0.16,
+    letterSpacing: 0.16.sp,
   );
 
   // ========== Baloo Font ==========
-  static const baloo30Regular = TextStyle(
+  static TextStyle baloo30Regular = TextStyle(
     fontFamily: 'Baloo',
     fontWeight: FontWeight.w400,
-    fontSize: 30,
+    fontSize: 30.sp,
     height: 34 / 30,
   );
 
-  static const baloo25Regular = TextStyle(
+  static TextStyle baloo25Regular = TextStyle(
     fontFamily: 'Baloo',
     fontWeight: FontWeight.w400,
-    fontSize: 25,
+    fontSize: 25.sp,
     height: 1.0,
   );
 
   // ========== Google Sans ==========
-  static const googleSans20Medium = TextStyle(
+  static TextStyle googleSans20Medium = TextStyle(
     fontFamily: 'Google Sans',
     fontWeight: FontWeight.w500,
-    fontSize: 20,
+    fontSize: 20.sp,
     height: 1.0,
   );
 
-  static const googleSans14Regular = TextStyle(
+  static TextStyle googleSans14Regular = TextStyle(
     fontFamily: 'Google Sans',
     fontWeight: FontWeight.w400,
-    fontSize: 14,
+    fontSize: 14.sp,
     height: 1.0,
   );
 
-  static const googleSans13Regular = TextStyle(
+  static TextStyle googleSans13Regular = TextStyle(
     fontFamily: 'Google Sans',
     fontWeight: FontWeight.w400,
-    fontSize: 13,
+    fontSize: 13.sp,
     height: 1.0,
   );
 
   // ========== TT Norms Pro ==========
-  static const ttNorms12Regular = TextStyle(
+  static TextStyle ttNorms12Regular = TextStyle(
     fontFamily: 'TT Norms Pro',
     fontWeight: FontWeight.w400,
-    fontSize: 12,
+    fontSize: 12.sp,
     height: 20 / 12,
   );
 }
