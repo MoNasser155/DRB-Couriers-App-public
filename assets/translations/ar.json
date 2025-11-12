@@ -34,8 +34,7 @@
   "a_number": "رقم",
   "a_special_character": "حرف خاص",
   "your_password_is_a_bit_shy": "كلمة المرور الخاصة بك ناقصة قليلاً",
-  "its_missing": "إنها تفتقد إلى
-",
+  "its_missing": "إنها تفتقد إلى",
   "confirm_your_password": "تأكيد كلمة المرور",
   "please_enter_the_otp": "يرجى إدخال رمز التحقق",
   "the_otp_must_be_6_digits_long": "يجب أن يكون رمز التحقق مكوناً من 6 أرقام"
