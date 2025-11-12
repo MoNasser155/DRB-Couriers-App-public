@@ -1,5 +1,6 @@
 import 'package:courier_app/core/routing/app_routes.dart';
 import 'package:courier_app/core/routing/routes.dart';
+import 'package:courier_app/core/theming/app_themes.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -13,15 +14,18 @@ class CourierApp extends StatelessWidget {
       designSize: const Size(375, 812),
       minTextAdapt: true,
       splitScreenMode: true,
-      child: MaterialApp(
-        localizationsDelegates: context.localizationDelegates,
-        supportedLocales: context.supportedLocales,
-        locale: context.locale,
-        navigatorKey: AppNavigator.navigatorKey,
-        debugShowCheckedModeBanner: false,
-        initialRoute: Routes.onboardingScreen,
-        onGenerateRoute: AppRoutes.onGenerateRoute,
-      ),
+      builder: (context, child) {
+        return MaterialApp(
+          localizationsDelegates: context.localizationDelegates,
+          supportedLocales: context.supportedLocales,
+          locale: context.locale,
+          navigatorKey: AppNavigator.navigatorKey,
+          debugShowCheckedModeBanner: false,
+          initialRoute: Routes.onboardingScreen,
+          theme: AppTheme.darkTheme,
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+        );
+      },
     );
   }
 }
