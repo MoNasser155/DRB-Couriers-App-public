@@ -29,8 +29,10 @@ class AppPadding {
   static double get p12 => 12.w;
   static double get p14 => 14.w;
   static double get p16 => 16.w;
+  static double get pf16 => 16;
   static double get p18 => 18.w;
   static double get p20 => 20.w;
+  static double get pf20 => 20;
   static double get p24 => 24.w;
   static double get p32 => 32.w;
 }

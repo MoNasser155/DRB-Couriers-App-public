@@ -1,0 +1,82 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/helpers/helper_methods/spacing.dart';
+import '../../../../../core/theming/app_colors.dart';
+import '../../../../../core/theming/app_text_styles.dart';
+import '../../../../../core/widgets/app_text_button.dart';
+import '../cubits/cubit/sign_up_cubit.dart';
+
+class SignUpBottomSheet extends StatelessWidget {
+  const SignUpBottomSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<SignUpCubit, SignUpState>(
+      buildWhen:
+          (previous, current) => previous.currentPage != current.currentPage,
+      builder: (context, state) {
+        final cubit = context.read<SignUpCubit>();
+        return Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: AppPadding.pf20,
+            vertical: AppPadding.pf16,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: AppSpacing.v8,
+            children: [
+              Row(
+                children: [
+                  Visibility(
+                    visible: state.currentPage != 0,
+                    child: Expanded(
+                      child: AppTextButton(
+                        buttonText: 'Previous',
+                        onPressed: () {
+                          cubit.previousPage();
+                        },
+                      ),
+                    ),
+                  ),
+                  Visibility(
+                    visible: state.currentPage != 0,
+                    child: horizontalSpace(8),
+                  ),
+                  Expanded(
+                    child: AppTextButton(
+                      buttonText: 'Continue',
+                      onPressed: () {
+                        cubit.nextPage();
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: AppSpacing.h4,
+                children: [
+                  Text(
+                    'Already have an account?',
+                    style: AppTextStyles.avenir14Regular,
+                  ),
+                  InkWell(
+                    onTap: () {},
+                    child: Text(
+                      'Sign In',
+                      style: AppTextStyles.avenir14Regular.copyWith(
+                        color: AppColors.primaryColor,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

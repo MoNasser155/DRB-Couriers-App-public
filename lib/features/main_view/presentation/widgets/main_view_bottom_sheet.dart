@@ -26,7 +26,7 @@ class MainViewBottomSheet extends StatelessWidget {
           AppPadding.p16,
           0,
           AppPadding.p16,
-          AppPadding.p12,
+          AppPadding.p16,
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(50),

@@ -1,4 +1,3 @@
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,18 +15,13 @@ class MainViewCubit extends Cubit<MainViewState> {
   // setUserData(UserEntity user) {
   //   emit(state.copyWith(user: user, status: StateStatus.success));
   // }
-  
 
-  // screen list 
-  List<Widget> get screens => [
-   
-  ];
+  // screen list
+  List<Widget> get screens => [SizedBox()];
 
-
-  // bottom sheet taps list 
+  // bottom sheet taps list
   List<BottomSheetModel> get tabs => [
     // BottomSheetModel(icon: AppIcons.home, label: LocaleKeys.home),
-    
   ];
 
   void onTabPressed(int index) {
