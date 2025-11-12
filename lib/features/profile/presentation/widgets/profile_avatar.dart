@@ -16,11 +16,11 @@ class ProfileAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     return CircleAvatar(
       radius: 40.r,
-      backgroundColor: AppColors.secondaryColor,
+      backgroundColor: AppColors.lightCyan,
       child: Text(
         '${firstName.isNotEmpty ? firstName[0] : ''}${lastName.isNotEmpty ? lastName[0] : ''}'
             .toUpperCase(),
-        style: AppTextStyles.avenir32Bold,
+        style: AppTextStyles.avenir24Bold.copyWith(color: AppColors.grey700),
       ),
     );
   }

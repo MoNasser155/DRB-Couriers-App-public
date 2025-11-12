@@ -1,5 +1,6 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/profile/presentation/widgets/profile_avatar.dart';
 import 'package:courier_app/features/profile/presentation/widgets/profile_menu_iteam.dart';
@@ -18,11 +19,26 @@ class ProfileBody extends StatelessWidget {
           children: [
             ProfileAvatar(firstName: 'Nourhan', lastName: 'Ayman'),
             12.h.boxH,
-            Text('Nourhan Ayman', style: AppTextStyles.avenir24Bold),
+            Text(
+              'Nourhan Ayman',
+              style: AppTextStyles.avenir24Bold.copyWith(
+                color: AppColors.primaryColor,
+              ),
+            ),
             5.h.boxH,
-            Text('nour@gmail.com', style: AppTextStyles.avenir16Regular),
+            Text(
+              'nour@gmail.com',
+              style: AppTextStyles.avenir16Regular.copyWith(
+                color: AppColors.darkOnPrimary,
+              ),
+            ),
             5.h.boxH,
-            Divider(indent: 10.w, endIndent: 10.w, thickness: 1),
+            Divider(
+              indent: 20.w,
+              endIndent: 20.w,
+              thickness: 1,
+              color: AppColors.darkGray,
+            ),
 
             ProfileMenuItem(
               titleKey: 'Edit Profile',
@@ -54,15 +70,17 @@ class ProfileBody extends StatelessWidget {
               icon: Icons.help_outline,
               onTap: () {},
             ),
+
             ProfileMenuItem(
-              titleKey: 'Invite Friends',
-              icon: Icons.people_outline,
+              titleKey: 'Terms & Conditions',
+              icon: Icons.document_scanner_outlined,
               onTap: () {},
             ),
 
             ProfileMenuItem(
-              titleKey: 'Terms & Conditions',
-              icon: Icons.article_outlined,
+              titleKey: 'Invite Friends',
+              icon: Icons.group_add_outlined,
+              enabled: false,
               onTap: () {},
             ),
           ],

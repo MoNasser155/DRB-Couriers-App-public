@@ -9,12 +9,14 @@ class ProfileMenuItem extends StatelessWidget {
   final IconData icon;
   final String titleKey;
   final VoidCallback? onTap;
+  final bool? enabled;
 
   const ProfileMenuItem({
     super.key,
     required this.icon,
     required this.titleKey,
     required this.onTap,
+    this.enabled = true,
   });
 
   @override
@@ -23,7 +25,9 @@ class ProfileMenuItem extends StatelessWidget {
       children: [
         ListTile(
           onTap: onTap,
-          splashColor: AppColors.primaryColor,
+          enabled: enabled ?? true,
+          hoverColor: AppColors.primaryColor.withOpacity(0.1),
+          splashColor: AppColors.primaryColor.withOpacity(0.2),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.r),
           ),
