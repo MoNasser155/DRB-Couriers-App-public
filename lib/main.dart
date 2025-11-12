@@ -24,5 +24,3 @@ void main() async {
     ),
   );
 }
-
-// should be extracted in new file

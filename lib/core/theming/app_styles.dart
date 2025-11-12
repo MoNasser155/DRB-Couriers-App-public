@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Styles {
-  static String? fontFamily = 'AvenirLTStd';
+  static String? fontFamily = 'Avenir';
 
   static TextStyle get textStyle10 => TextStyle(
     fontSize: 10.sp,
