@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color primaryColor = Color(0xff092325);
+  static const Color primaryColor = Color(0xff18D387);
   static const secondaryColor = Color(0xFFBCFB6C);
 
   static const Color errorColor = Color(0xFFF44336);
   static const Color successColor = Color(0xFF4CAF50);
   static const lightScaffoldBackgroundColor = Color(0xFFFFFFFF);
-  static const darkScaffoldBackgroundColor = Color(0xFF121212);
+  static const darkScaffoldBackgroundColor = Color(0xFF092325);
 
   static const darkOnPrimary = Color(0xFFF5F4F4);
   static const darkSurface = Color(0xFF27272F);

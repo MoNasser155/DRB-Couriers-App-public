@@ -1,5 +1,5 @@
 import 'package:courier_app/core/routing/routes.dart';
-import 'package:courier_app/features/onboarding/screens/onboarding_view.dart';
+import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../languages/local_keys.g.dart';
@@ -8,7 +8,7 @@ class AppRoutes {
   static Route onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case Routes.onboardingScreen:
-        return MaterialPageRoute(builder: (_) => const OnboardingView());
+        return MaterialPageRoute(builder: (_) => const OnboardingScreen());
 
       default:
         return MaterialPageRoute(
