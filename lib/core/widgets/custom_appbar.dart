@@ -1,20 +1,19 @@
-import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
+import 'package:courier_app/core/theming/app_colors.dart';
+import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../constants/app_values.dart';
-import '../theming/app_colors.dart';
-import '../theming/app_text_styles.dart';
+class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final String title;
+  final bool showBackButton;
+  final List<Widget>? actions;
 
-class CustomAppbar extends StatelessWidget {
-  const CustomAppbar({
+  const CustomAppBar({
     super.key,
     required this.title,
-    this.suffix,
-    this.applyPadding = false,
+    this.showBackButton = false,
+    this.actions,
   });
-  final String title;
-  final Widget? suffix;
-  final bool? applyPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -46,4 +45,7 @@ class CustomAppbar extends StatelessWidget {
       ),
     );
   }
+
+  @override
+  Size get preferredSize => const Size.fromHeight(56);
 }
