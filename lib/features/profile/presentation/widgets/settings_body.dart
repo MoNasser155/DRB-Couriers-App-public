@@ -1,5 +1,4 @@
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
-import 'package:courier_app/features/profile/presentation/widgets/profile_menu_iteam.dart';
 import 'package:courier_app/features/profile/presentation/widgets/switch_list_tile.dart';
 import 'package:flutter/material.dart';
 

@@ -26,8 +26,8 @@ class ProfileMenuItem extends StatelessWidget {
         ListTile(
           onTap: onTap,
           enabled: enabled ?? true,
-          hoverColor: AppColors.primaryColor.withOpacity(0.1),
-          splashColor: AppColors.primaryColor.withOpacity(0.2),
+          hoverColor: AppColors.primaryColor.withValues(alpha: 0.1),
+          splashColor: AppColors.primaryColor.withValues(alpha: 0.2),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8.r),
           ),

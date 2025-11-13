@@ -6,7 +6,6 @@ import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/routing/routes.dart';
 
 class OnboardingActionButtonsContainer extends StatelessWidget {
   const OnboardingActionButtonsContainer({super.key});
