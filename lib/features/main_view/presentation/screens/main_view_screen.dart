@@ -7,9 +7,9 @@ import '../widgets/main_view_body.dart';
 import '../widgets/main_view_bottom_sheet.dart';
 
 class MainViewScreen extends StatelessWidget {
-  const MainViewScreen({super.key, this.index = 0, });
+  const MainViewScreen({super.key, this.index = 0});
   final int index;
- 
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
