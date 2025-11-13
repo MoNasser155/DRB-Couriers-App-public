@@ -36,6 +36,7 @@ class AppColors {
 
   static const Color black = Colors.black;
   static const Color white = Colors.white;
+  static const Color offWhite = Color(0xFFE2E8F0);
   static const Color subtitleGray = Color(0xFFD7D7D7);
   static const Color darkNavy = Color(0xFF081425);
   static const Color darkTeal = Color(0xFF092324);

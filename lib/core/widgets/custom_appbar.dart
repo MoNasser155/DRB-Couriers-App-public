@@ -31,7 +31,7 @@ class CustomAppbar extends StatelessWidget {
             },
             child: const Icon(
               Icons.arrow_back_ios_rounded,
-              color: AppColors.grey100,
+              color: AppColors.primaryColor,
             ),
           ),
           Spacer(),
