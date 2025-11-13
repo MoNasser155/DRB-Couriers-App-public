@@ -11,10 +11,18 @@ class AppTextStyles {
     fontSize: 30.sp,
     height: 1.0,
   );
+
   static TextStyle buttonTextStyle = TextStyle(
     fontFamily: fontFamily,
     fontWeight: FontWeight.w800,
     fontSize: 14.sp,
+    height: 1.0,
+    color: AppColors.white,
+  );
+  static TextStyle appBarTextStyle = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w800,
+    fontSize: 16.sp,
     height: 1.0,
     color: AppColors.white,
   );
@@ -73,6 +81,12 @@ class AppTextStyles {
     fontWeight: FontWeight.w800,
     fontSize: 14.sp,
     height: 1.43,
+  );
+  static TextStyle avenir14Regular = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w500,
+    fontSize: 14.sp,
+    height: 1.0,
   );
 
   static TextStyle avenir14Medium = TextStyle(

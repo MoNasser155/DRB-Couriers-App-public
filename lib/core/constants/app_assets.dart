@@ -2,29 +2,13 @@
 class Assets {
   Assets._();
   
-  static const String fontsAvenirLTStdBlack = "assets/fonts/AvenirLTStd-Black.otf";
+  static const String fontsAvenirBlack = "assets/fonts/Avenir-Black.ttf";
 
-  static const String fontsAvenirLTStdBlackOblique = "assets/fonts/AvenirLTStd-BlackOblique.otf";
+  static const String fontsAvenirHeavy = "assets/fonts/Avenir-Heavy.ttf";
 
-  static const String fontsAvenirLTStdBook = "assets/fonts/AvenirLTStd-Book.otf";
+  static const String fontsAvenirLight = "assets/fonts/Avenir-Light.ttf";
 
-  static const String fontsAvenirLTStdBookOblique = "assets/fonts/AvenirLTStd-BookOblique.otf";
-
-  static const String fontsAvenirLTStdHeavy = "assets/fonts/AvenirLTStd-Heavy.otf";
-
-  static const String fontsAvenirLTStdHeavyOblique = "assets/fonts/AvenirLTStd-HeavyOblique.otf";
-
-  static const String fontsAvenirLTStdLight = "assets/fonts/AvenirLTStd-Light.otf";
-
-  static const String fontsAvenirLTStdLightOblique = "assets/fonts/AvenirLTStd-LightOblique.otf";
-
-  static const String fontsAvenirLTStdMedium = "assets/fonts/AvenirLTStd-Medium.otf";
-
-  static const String fontsAvenirLTStdMediumOblique = "assets/fonts/AvenirLTStd-MediumOblique.otf";
-
-  static const String fontsAvenirLTStdOblique = "assets/fonts/AvenirLTStd-Oblique.otf";
-
-  static const String fontsAvenirLTStdRoman = "assets/fonts/AvenirLTStd-Roman.otf";
+  static const String fontsAvenirRegular = "assets/fonts/Avenir-Regular.ttf";
 
   static const String iconsCar = "assets/icons/car.svg";
 
@@ -46,6 +30,8 @@ class Assets {
 
   static const String imagesIdCard = "assets/images/id-card.svg";
 
+  static const String imagesLogin = "assets/images/login.png";
+
   static const String imagesNativeSplash = "assets/images/native_splash.png";
 
   static const String imagesOnboarding = "assets/images/onboarding.png";
@@ -53,8 +39,6 @@ class Assets {
   static const String imagesOnboardingLogo = "assets/images/onboarding_logo.svg";
 
   static const String imagesPath1571 = "assets/images/Path1571.png";
-
-  static const String imagesSignIn = "assets/images/sign_in.svg";
 
   static const String imagesSplash = "assets/images/splash.png";
 
