@@ -22,16 +22,14 @@ class ProfileMenuSwitchItem extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
       decoration: BoxDecoration(
-        color: AppColors.grey300.withOpacity(0.2),
+        color: AppColors.grey300.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.grey400.withOpacity(0.2), width: 1),
+        border: Border.all(
+          color: AppColors.grey400.withValues(alpha: 0.2),
+          width: 1,
+        ),
       ),
       child: SwitchListTile(
-        secondary: Icon(
-          icon,
-          color: value ? AppColors.primaryColor : AppColors.grey600,
-          size: 28.sp,
-        ),
         title: Text(
           title,
           style: AppTextStyles.avenir16Regular.copyWith(
@@ -41,10 +39,15 @@ class ProfileMenuSwitchItem extends StatelessWidget {
         ),
         value: value,
         onChanged: onChanged,
+        secondary: Icon(
+          icon,
+          color: value ? AppColors.primaryColor : AppColors.grey600,
+          size: 28.sp,
+        ),
         activeThumbColor: AppColors.primaryColor,
-        activeTrackColor: AppColors.primaryColor.withOpacity(0.5),
+        activeTrackColor: AppColors.primaryColor.withValues(alpha: 0.5),
         inactiveThumbColor: AppColors.grey500,
-        inactiveTrackColor: AppColors.grey400.withOpacity(0.3),
+        inactiveTrackColor: AppColors.grey400.withValues(alpha: 0.3),
         contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12.r),

@@ -4,6 +4,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'core/theming/app_themes.dart';
+
 class CourierApp extends StatelessWidget {
   const CourierApp({super.key});
 
@@ -20,8 +22,8 @@ class CourierApp extends StatelessWidget {
           locale: context.locale,
           navigatorKey: AppNavigator.navigatorKey,
           debugShowCheckedModeBanner: false,
-          initialRoute: Routes.profileScreen,
-          // theme: AppTheme.darkTheme,
+          initialRoute: Routes.supportScreen,
+          theme: AppTheme.darkTheme,
           onGenerateRoute: AppRoutes.onGenerateRoute,
         );
       },
