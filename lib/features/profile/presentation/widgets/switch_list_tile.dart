@@ -33,7 +33,7 @@ class ProfileMenuSwitchItem extends StatelessWidget {
         title: Text(
           title,
           style: AppTextStyles.avenir16Regular.copyWith(
-            color: AppColors.grey500,
+            color: AppColors.grey400,
             fontWeight: FontWeight.w500,
           ),
         ),

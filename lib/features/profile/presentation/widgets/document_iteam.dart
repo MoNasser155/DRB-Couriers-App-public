@@ -34,7 +34,7 @@ class DocumentItem extends StatelessWidget {
         style: AppTextStyles.avenir16Regular.copyWith(color: AppColors.grey700),
       ),
       trailing: SvgPicture.asset(
-        isVerified ? Assets.verified : Assets.iconsWarning,
+        isVerified ? Assets.iconsVerified : Assets.iconsWarning,
         width: 24.w,
         height: 24.h,
       ),

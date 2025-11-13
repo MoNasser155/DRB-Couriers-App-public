@@ -30,7 +30,7 @@ class DocumentsBody extends StatelessWidget {
           ),
           16.h.boxH,
           DocumentItem(
-            icon: Assets.taxDocument,
+            icon: Assets.iconsTaxDocumentIcon,
             title: 'Tax Number',
             onTap: () {},
             isVerified: false,
