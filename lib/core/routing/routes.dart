@@ -17,6 +17,3 @@ class Routes {
   static const documentsScreen = '/documents';
   static const String mainView = '/mainView';
 }
-
-
-

@@ -3,7 +3,9 @@ import 'package:courier_app/features/auth/sign_up/presentation/screens/sign_up_s
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:flutter/material.dart';
+import '../../features/profile/presentation/screens/documents_view.dart';
 import '../../features/profile/presentation/screens/profile_view.dart';
+import '../../features/profile/presentation/screens/settings_view.dart';
 import '../languages/local_keys.g.dart';
 
 class AppRoutes {

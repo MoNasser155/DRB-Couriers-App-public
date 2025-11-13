@@ -1,30 +1,42 @@
 // ignore_for_file: prefer_single_quotes
 class Assets {
   Assets._();
-  
-  static const String fontsAvenirLTStdBlack = "assets/fonts/AvenirLTStd-Black.otf";
 
-  static const String fontsAvenirLTStdBlackOblique = "assets/fonts/AvenirLTStd-BlackOblique.otf";
+  static const String fontsAvenirLTStdBlack =
+      "assets/fonts/AvenirLTStd-Black.otf";
 
-  static const String fontsAvenirLTStdBook = "assets/fonts/AvenirLTStd-Book.otf";
+  static const String fontsAvenirLTStdBlackOblique =
+      "assets/fonts/AvenirLTStd-BlackOblique.otf";
 
-  static const String fontsAvenirLTStdBookOblique = "assets/fonts/AvenirLTStd-BookOblique.otf";
+  static const String fontsAvenirLTStdBook =
+      "assets/fonts/AvenirLTStd-Book.otf";
 
-  static const String fontsAvenirLTStdHeavy = "assets/fonts/AvenirLTStd-Heavy.otf";
+  static const String fontsAvenirLTStdBookOblique =
+      "assets/fonts/AvenirLTStd-BookOblique.otf";
 
-  static const String fontsAvenirLTStdHeavyOblique = "assets/fonts/AvenirLTStd-HeavyOblique.otf";
+  static const String fontsAvenirLTStdHeavy =
+      "assets/fonts/AvenirLTStd-Heavy.otf";
 
-  static const String fontsAvenirLTStdLight = "assets/fonts/AvenirLTStd-Light.otf";
+  static const String fontsAvenirLTStdHeavyOblique =
+      "assets/fonts/AvenirLTStd-HeavyOblique.otf";
 
-  static const String fontsAvenirLTStdLightOblique = "assets/fonts/AvenirLTStd-LightOblique.otf";
+  static const String fontsAvenirLTStdLight =
+      "assets/fonts/AvenirLTStd-Light.otf";
 
-  static const String fontsAvenirLTStdMedium = "assets/fonts/AvenirLTStd-Medium.otf";
+  static const String fontsAvenirLTStdLightOblique =
+      "assets/fonts/AvenirLTStd-LightOblique.otf";
 
-  static const String fontsAvenirLTStdMediumOblique = "assets/fonts/AvenirLTStd-MediumOblique.otf";
+  static const String fontsAvenirLTStdMedium =
+      "assets/fonts/AvenirLTStd-Medium.otf";
 
-  static const String fontsAvenirLTStdOblique = "assets/fonts/AvenirLTStd-Oblique.otf";
+  static const String fontsAvenirLTStdMediumOblique =
+      "assets/fonts/AvenirLTStd-MediumOblique.otf";
 
-  static const String fontsAvenirLTStdRoman = "assets/fonts/AvenirLTStd-Roman.otf";
+  static const String fontsAvenirLTStdOblique =
+      "assets/fonts/AvenirLTStd-Oblique.otf";
+
+  static const String fontsAvenirLTStdRoman =
+      "assets/fonts/AvenirLTStd-Roman.otf";
 
   static const String iconsCar = "assets/icons/car.svg";
 
