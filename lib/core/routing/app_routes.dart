@@ -1,4 +1,5 @@
 import 'package:courier_app/core/routing/routes.dart';
+import 'package:courier_app/features/auth/login/presentation/login_screen.dart';
 import 'package:courier_app/features/auth/sign_up/presentation/screens/sign_up_screen.dart';
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
@@ -10,6 +11,8 @@ class AppRoutes {
     switch (settings.name) {
       case Routes.onboardingScreen:
         return MaterialPageRoute(builder: (_) => const OnboardingScreen());
+      case Routes.loginScreen:
+        return MaterialPageRoute(builder: (_) => const LoginScreen());
       case Routes.mainView:
         return MaterialPageRoute(builder: (_) => const MainViewScreen());
       case Routes.registerScreen:

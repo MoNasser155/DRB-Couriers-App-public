@@ -32,6 +32,8 @@ class Assets {
 
   static const String imagesIdCard = "assets/images/id-card.svg";
 
+  static const String imagesLogin = "assets/images/login.png";
+
   static const String imagesNativeSplash = "assets/images/native_splash.png";
 
   static const String imagesOnboarding = "assets/images/onboarding.png";
@@ -39,8 +41,6 @@ class Assets {
   static const String imagesOnboardingLogo = "assets/images/onboarding_logo.svg";
 
   static const String imagesPath1571 = "assets/images/Path1571.png";
-
-  static const String imagesSignIn = "assets/images/sign_in.svg";
 
   static const String imagesSplash = "assets/images/splash.png";
 

@@ -10,8 +10,8 @@ import 'core/languages/languages.dart';
 import 'firebase_options.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = MyBlocObserver();
+  WidgetsFlutterBinding.ensureInitialized();
   await setupGetIt();
   await Future.wait([
     Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
