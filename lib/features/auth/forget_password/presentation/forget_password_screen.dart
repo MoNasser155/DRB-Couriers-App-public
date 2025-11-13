@@ -53,7 +53,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Top Bar
-              CustomAppbar(title: 'Reset your password', applyPadding: true),
+              CustomAppBar(title: 'Reset your password', showBackButton: true),
               verticalSpace(40),
               // Content
               Padding(
