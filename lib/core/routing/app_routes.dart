@@ -1,4 +1,6 @@
 import 'package:courier_app/core/routing/routes.dart';
+import 'package:courier_app/features/auth/forget_password/presentation/forget_password_screen.dart';
+import 'package:courier_app/features/auth/login/presentation/login_screen.dart';
 import 'package:courier_app/features/auth/login/presentation/screens/login_screen.dart';
 import 'package:courier_app/features/auth/sign_up/presentation/screens/sign_up_screen.dart';
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
@@ -24,6 +26,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const HomeScreen());
       case Routes.registerScreen:
         return MaterialPageRoute(builder: (_) => const SignUpScreen());
+      case Routes.forgetPasswordScreen:
+        return MaterialPageRoute(builder: (_) => const ForgetPasswordScreen());
       case Routes.profileScreen:
         return MaterialPageRoute(builder: (_) => const ProfileView());
       case Routes.supportScreen:
