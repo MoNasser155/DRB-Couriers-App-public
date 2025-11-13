@@ -1,8 +1,10 @@
+import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/constants/app_values.dart';
 import '../../../../../core/helpers/helper_methods/spacing.dart';
+import '../../../../../core/routing/routes.dart';
 import '../../../../../core/theming/app_colors.dart';
 import '../../../../../core/theming/app_text_styles.dart';
 import '../../../../../core/widgets/app_text_button.dart';
@@ -63,7 +65,9 @@ class SignUpBottomSheet extends StatelessWidget {
                     style: AppTextStyles.avenir14Regular,
                   ),
                   InkWell(
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(Routes.loginScreen);
+                    },
                     child: Text(
                       'Sign In',
                       style: AppTextStyles.avenir14Regular.copyWith(

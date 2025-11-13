@@ -4,6 +4,9 @@ import 'package:courier_app/features/auth/sign_up/presentation/screens/sign_up_s
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:flutter/material.dart';
+import '../../features/profile/presentation/screens/documents_view.dart';
+import '../../features/profile/presentation/screens/profile_view.dart';
+import '../../features/profile/presentation/screens/settings_view.dart';
 import '../languages/local_keys.g.dart';
 
 class AppRoutes {
@@ -17,7 +20,13 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const MainViewScreen());
       case Routes.registerScreen:
         return MaterialPageRoute(builder: (_) => const SignUpScreen());
+      case Routes.profileScreen:
+        return MaterialPageRoute(builder: (_) => const ProfileView());
 
+      case Routes.settingsScreen:
+        return MaterialPageRoute(builder: (_) => const SettingsView());
+      case Routes.documentsScreen:
+        return MaterialPageRoute(builder: (_) => const DocumentsView());
       default:
         return MaterialPageRoute(
           builder:

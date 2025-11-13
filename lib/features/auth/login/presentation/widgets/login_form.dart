@@ -28,7 +28,7 @@ class LoginForm extends StatelessWidget {
         verticalSpace(25),
         // Password Field
         PassFieldWithLabel(
-          label: '',
+          // label: '',
           hint: 'Password',
           controller: passwordController,
         ),

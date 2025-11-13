@@ -11,6 +11,9 @@ class AppColors {
 
   static const darkOnPrimary = Color(0xFFF5F4F4);
   static const darkSurface = Color(0xFF27272F);
+
+  static const icons = Color(0xffB0B0B0);
+
   static const darkOnSurface = Color(0xFFFAFAFA);
 
   static const lightPrimaryContainer = Color(0xFFFFFFFF);
