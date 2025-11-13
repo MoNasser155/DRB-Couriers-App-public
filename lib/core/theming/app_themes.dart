@@ -94,6 +94,11 @@ class AppTheme {
           color: scheme.onSurface.withValues(alpha: 0.8),
         ),
       ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: radius),
+      ),
     );
   }
 
@@ -134,12 +139,12 @@ class AppTheme {
     return AppBarTheme(
       systemOverlayStyle: SystemUiOverlayStyle(
         statusBarIconBrightness:
-            isDarkBackground ? Brightness.dark : Brightness.light,
+            isDarkBackground ? Brightness.light : Brightness.dark,
         statusBarBrightness:
             isDarkBackground ? Brightness.dark : Brightness.light,
       ),
-
-      backgroundColor: colorScheme.primaryContainer,
+      toolbarHeight: 0,
+      backgroundColor: Colors.transparent,
       titleTextStyle: Styles.textStyle22.copyWith(
         color: colorScheme.onPrimaryContainer,
         fontWeight: FontWeight.w600,
@@ -148,7 +153,6 @@ class AppTheme {
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: true,
-
       actionsIconTheme: IconThemeData(color: colorScheme.onPrimaryContainer),
       iconTheme: IconThemeData(color: colorScheme.onPrimaryContainer),
     );

@@ -1,49 +1,49 @@
-import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_styles.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:flutter/material.dart';
 
-class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final String title;
-  final bool showBackButton;
-  final List<Widget>? actions;
+import '../constants/app_values.dart';
+import '../theming/app_colors.dart';
+import '../theming/app_text_styles.dart';
 
-  const CustomAppBar({
+class CustomAppbar extends StatelessWidget {
+  const CustomAppbar({
     super.key,
     required this.title,
-    this.showBackButton = false,
-    this.actions,
+    this.suffix,
+    this.applyPadding = false,
   });
+  final String title;
+  final Widget? suffix;
+  final bool? applyPadding;
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
-      backgroundColor: AppColors.darkScaffoldBackgroundColor,
-      elevation: 0,
-      leading:
-          showBackButton
-              ? IconButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                icon: const Icon(
-                  Icons.arrow_back_ios,
-                  color: AppColors.grey300,
-                ),
-              )
-              : SizedBox(),
-      title:
-          title.isNotEmpty
-              ? Text(
-                title,
-                style: Styles.boldTextStyle14.copyWith(
-                  color: AppColors.grey300,
-                ),
-              )
-              : null,
-      actions: actions,
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        vertical: AppPadding.pf16,
+        horizontal: applyPadding == true ? AppPadding.pf20 : 0,
+      ),
+      child: Row(
+        children: [
+          InkWell(
+            onTap: () {
+              context.pop();
+            },
+            child: const Icon(
+              Icons.arrow_back_ios_rounded,
+              color: AppColors.grey100,
+            ),
+          ),
+          Spacer(),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.appBarTextStyle,
+          ),
+          const Spacer(),
+          suffix ?? const SizedBox(width: 24),
+        ],
+      ),
     );
   }
-
-  @override
-  Size get preferredSize => const Size.fromHeight(56);
 }

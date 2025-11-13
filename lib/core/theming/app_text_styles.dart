@@ -11,12 +11,35 @@ class AppTextStyles {
     fontSize: 30.sp,
     height: 1.0,
   );
+
   static TextStyle buttonTextStyle = TextStyle(
     fontFamily: fontFamily,
     fontWeight: FontWeight.w800,
     fontSize: 14.sp,
     height: 1.0,
     color: AppColors.white,
+  );
+  static TextStyle appBarTextStyle = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w800,
+    fontSize: 16.sp,
+    height: 1.0,
+    color: AppColors.white,
+  );
+
+  static TextStyle avenir25Heavy = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w800,
+    fontSize: 25.sp,
+    color: AppColors.white,
+    height: 1.0,
+  );
+  static TextStyle avenir25Black = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w900,
+    fontSize: 25.sp,
+    color: AppColors.white,
+    height: 1.0,
   );
 
   static TextStyle avenir24Bold = TextStyle(
@@ -74,6 +97,12 @@ class AppTextStyles {
     fontSize: 14.sp,
     height: 1.43,
   );
+  static TextStyle avenir14Regular = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w500,
+    fontSize: 14.sp,
+    height: 1.0,
+  );
 
   static TextStyle avenir14Medium = TextStyle(
     fontFamily: fontFamily,
@@ -90,7 +119,7 @@ class AppTextStyles {
 
   static TextStyle avenir13Regular = TextStyle(
     fontFamily: fontFamily,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w500,
     fontSize: 13.sp,
     height: 1.0,
   );
@@ -104,7 +133,7 @@ class AppTextStyles {
 
   static TextStyle avenir12Regular = TextStyle(
     fontFamily: fontFamily,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w500,
     fontSize: 12.sp,
     height: 1.0,
   );
