@@ -8,12 +8,12 @@ class RequestHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           'Available requests',
           style: AppTextStyles.avenir14Bold.copyWith(color: AppColors.white),
         ),
-        const Spacer(),
         Text(
           "View all",
           style: AppTextStyles.avenir12Medium.copyWith(

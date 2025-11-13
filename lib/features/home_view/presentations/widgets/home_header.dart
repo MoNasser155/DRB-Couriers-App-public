@@ -31,17 +31,23 @@ class HomeHeader extends StatelessWidget {
         Spacer(),
         Icon(Icons.notifications, size: 32, color: AppColors.white),
         16.w.boxW,
-        Container(
-          height: 32.h,
-          width: 32.w,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.lightCyan,
-          ),
-          child: Center(
-            child: Text('JD', style: AppTextStyles.avenir16Regular),
-          ),
+        CircleAvatar(
+          radius: 16.r,
+          backgroundColor: AppColors.lightCyan,
+          child: Text('JD', style: AppTextStyles.avenir16Regular),
         ),
+
+        // Container(
+        //   height: 32.h,
+        //   width: 32.w,
+        //   decoration: BoxDecoration(
+        //     shape: BoxShape.circle,
+        //     color: AppColors.lightCyan,
+        //   ),
+        //   child: Center(
+        //     child: Text('JD', style: AppTextStyles.avenir16Regular),
+        //   ),
+        // ),
       ],
     );
   }

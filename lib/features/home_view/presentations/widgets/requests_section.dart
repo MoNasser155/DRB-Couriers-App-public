@@ -1,4 +1,4 @@
-import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/features/home_view/presentations/widgets/packages_devider.dart';
 import 'package:courier_app/features/home_view/presentations/widgets/request_card.dart';
 import 'package:flutter/material.dart';
 
@@ -7,11 +7,10 @@ class RequestsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      itemCount: 10,
-      itemBuilder:
-          (context, index) =>
-              Padding(padding: context.only(bottom: 8), child: RequestCard()),
+    return ListView.separated(
+      separatorBuilder: (context, index) => PackagesDevider(),
+      itemCount: 5,
+      itemBuilder: (context, index) => RequestCard(),
     );
   }
 }

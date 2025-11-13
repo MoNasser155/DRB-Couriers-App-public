@@ -25,7 +25,8 @@ class BalanceSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Available balance', style: AppTextStyles.ttNorms12Regular),
-          SizedBox(height: 8.h),
+          // SizedBox(height: 8.h),
+          8.h.boxH,
           Row(
             children: [
               Padding(

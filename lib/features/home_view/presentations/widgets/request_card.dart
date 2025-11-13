@@ -4,7 +4,6 @@ import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/home_view/presentations/widgets/custome_button.dart';
-import 'package:courier_app/features/home_view/presentations/widgets/packages_devider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -26,26 +25,18 @@ class RequestCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                children: [
-                  Text(
-                    'Electronics/Gadgets',
-                    style: AppTextStyles.avenir14Medium.copyWith(
-                      color: AppColors.primaryColor,
-                    ),
-                  ),
-                  Text(
-                    'Receipient: Paul Pogba',
-                    style: AppTextStyles.avenir12Regular,
-                  ),
-                ],
-              ),
-              Text('completed', style: AppTextStyles.avenir10Regular),
-            ],
+          Text(
+            'Electronics/Gadgets',
+            style: AppTextStyles.avenir14Medium.copyWith(
+              color: AppColors.primaryColor,
+            ),
           ),
+          Align(
+            alignment: AlignmentDirectional.topEnd,
+            child: Text('completed', style: AppTextStyles.avenir10Regular),
+          ),
+
+          Text('Receipient: Paul Pogba', style: AppTextStyles.avenir12Regular),
           8.h.boxH,
           Row(
             children: [
@@ -78,7 +69,7 @@ class RequestCard extends StatelessWidget {
               ),
             ],
           ),
-          8.h.boxH,
+          12.h.boxH,
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -96,8 +87,8 @@ class RequestCard extends StatelessWidget {
               ),
             ],
           ),
-          Spacer(flex: 3),
-          PackagesDevider(),
+          //Spacer(flex: 3),
+          // PackagesDevider(),
         ],
       ),
     );
