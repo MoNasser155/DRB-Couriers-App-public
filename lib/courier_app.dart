@@ -21,8 +21,8 @@ class CourierApp extends StatelessWidget {
           locale: context.locale,
           navigatorKey: AppNavigator.navigatorKey,
           debugShowCheckedModeBanner: false,
-          initialRoute: Routes.onboardingScreen,
-          theme: AppTheme.darkTheme,
+          initialRoute: Routes.profileScreen,
+          // theme: AppTheme.darkTheme,
           onGenerateRoute: AppRoutes.onGenerateRoute,
         );
       },
