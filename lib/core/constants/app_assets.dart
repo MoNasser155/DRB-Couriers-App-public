@@ -22,6 +22,8 @@ class Assets {
 
   static const String iconsPickUp = "assets/icons/pick_up.svg";
 
+  static const String iconsUpladImage = "assets/icons/uplad_image.svg";
+
   static const String iconsVan = "assets/icons/van.svg";
 
   static const String iconsWarning = "assets/icons/warning.svg";

@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../theming/app_colors.dart';
 import '../theming/app_text_styles.dart';
 
+
 class CustomTextField extends StatelessWidget {
   const CustomTextField({
     super.key,
@@ -46,7 +47,7 @@ class CustomTextField extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
   final TextAlign? textAlign;
   final int? maxLength;
-
+  
   @override
   Widget build(BuildContext context) {
     return TextFormField(
@@ -79,7 +80,8 @@ class CustomTextField extends StatelessWidget {
         filled: true,
         fillColor: fillColor ?? Colors.transparent,
         border: OutlineInputBorder(
-          borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+          borderRadius:
+              borderRadius ?? BorderRadius.circular(5.r),
           borderSide: BorderSide(color: AppColors.grey50),
         ),
         prefixIcon: prefix,
@@ -93,7 +95,8 @@ class CustomTextField extends StatelessWidget {
           maxHeight: 44,
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+          borderRadius:
+              borderRadius ?? BorderRadius.circular(5.r),
           borderSide: const BorderSide(
             style: BorderStyle.solid,
             width: 1,
@@ -101,7 +104,8 @@ class CustomTextField extends StatelessWidget {
           ),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+          borderRadius:
+              borderRadius ?? BorderRadius.circular(5.r),
           borderSide: BorderSide(
             style: BorderStyle.solid,
             width: 1,
@@ -109,7 +113,8 @@ class CustomTextField extends StatelessWidget {
           ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+          borderRadius:
+              borderRadius ?? BorderRadius.circular(5.r),
           borderSide: BorderSide(
             style: BorderStyle.solid,
             width: 1,

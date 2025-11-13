@@ -4,13 +4,13 @@ import 'custom_text_field.dart';
 class PassFieldWithLabel extends StatefulWidget {
   const PassFieldWithLabel({
     super.key,
-    required this.label,
     this.hint,
     this.validate,
     this.controller,
     this.removeInit = false,
   });
-  final String label;
+  
+  
   final String? hint;
   final String? Function(String?)? validate;
   final TextEditingController? controller;
