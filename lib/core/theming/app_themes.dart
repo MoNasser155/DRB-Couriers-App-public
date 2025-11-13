@@ -18,7 +18,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: scheme,
       fontFamily: Styles.fontFamily,
-      appBarTheme: _appBarTheme(scheme),
+      //  appBarTheme: _appBarTheme(scheme),
       inputDecorationTheme: _inputDecorationTheme(
         fillColor: scheme.surface,
         borderColor: scheme.secondary,
@@ -131,32 +131,34 @@ class AppTheme {
     error: AppColors.errorColor,
   );
 
-  static AppBarTheme _appBarTheme(ColorScheme colorScheme) {
-    final isDarkBackground =
-        ThemeData.estimateBrightnessForColor(colorScheme.surface) ==
-        Brightness.dark;
-
-    return AppBarTheme(
-      systemOverlayStyle: SystemUiOverlayStyle(
-        statusBarIconBrightness:
-            isDarkBackground ? Brightness.light : Brightness.dark,
-        statusBarBrightness:
-            isDarkBackground ? Brightness.dark : Brightness.light,
-      ),
-      toolbarHeight: 0,
-      backgroundColor: Colors.transparent,
-      titleTextStyle: Styles.textStyle22.copyWith(
-        color: colorScheme.onPrimaryContainer,
-        fontWeight: FontWeight.w600,
-        fontFamily: Styles.fontFamily,
-      ),
-      elevation: 0,
-      scrolledUnderElevation: 0,
-      centerTitle: true,
-      actionsIconTheme: IconThemeData(color: colorScheme.onPrimaryContainer),
-      iconTheme: IconThemeData(color: colorScheme.onPrimaryContainer),
-    );
-  }
+  // dart
+  // static AppBarTheme _appBarTheme(ColorScheme colorScheme) {
+  //   final isDarkBackground =
+  //       ThemeData.estimateBrightnessForColor(colorScheme.surface) ==
+  //       Brightness.dark;
+  //
+  //   return AppBarTheme(
+  //     systemOverlayStyle: SystemUiOverlayStyle(
+  //       statusBarIconBrightness:
+  //           isDarkBackground ? Brightness.light : Brightness.dark,
+  //       statusBarBrightness:
+  //           isDarkBackground ? Brightness.dark : Brightness.light,
+  //     ),
+  //     toolbarHeight: kToolbarHeight, // use default height instead of 0
+  //     backgroundColor: Colors.transparent,
+  //     titleTextStyle: Styles.textStyle22.copyWith(
+  //       color: colorScheme.onPrimaryContainer,
+  //       fontWeight: FontWeight.w600,
+  //       fontFamily: Styles.fontFamily,
+  //     ),
+  //     elevation: 0,
+  //
+  //     scrolledUnderElevation: 0,
+  //     centerTitle: true,
+  //     actionsIconTheme: IconThemeData(color: colorScheme.onPrimaryContainer),
+  //     iconTheme: IconThemeData(color: colorScheme.onPrimaryContainer),
+  //   );
+  // }
 
   static InputDecorationTheme _inputDecorationTheme({
     required Color fillColor,

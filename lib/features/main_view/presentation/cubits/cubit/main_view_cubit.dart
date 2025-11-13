@@ -1,5 +1,6 @@
 import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
+import 'package:courier_app/features/profile/presentation/screens/profile_view.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,7 +25,8 @@ class MainViewCubit extends Cubit<MainViewState> {
     const Center(child: Text('Packages')),
     const Center(child: Text('Orders')),
     const Center(child: Text('Earnings')),
-    const Center(child: Text('Profile')),
+    // const Center(child: Text('Profile')),
+    const ProfileView(),
   ];
 
   // bottom sheet taps list
