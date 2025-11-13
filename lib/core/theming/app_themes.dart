@@ -99,6 +99,37 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: radius),
       ),
+      expansionTileTheme: ExpansionTileThemeData(
+        backgroundColor: scheme.surface,
+        collapsedBackgroundColor: scheme.surface,
+        collapsedIconColor: scheme.primary,
+        iconColor: scheme.primary,
+        textColor: scheme.onSurface,
+        collapsedTextColor: scheme.onSurface,
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(
+            color: scheme.outline.withValues(alpha: 0.2),
+            width: 1,
+          ),
+        ),
+        collapsedShape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(
+            color: scheme.outline.withValues(alpha: 0.1),
+            width: 1,
+          ),
+        ),
+        tilePadding: EdgeInsets.symmetric(
+          horizontal: AppPadding.p16.w,
+          vertical: AppPadding.p8.h,
+        ),
+        childrenPadding: EdgeInsets.symmetric(
+          horizontal: AppPadding.p16.w,
+          vertical: AppPadding.p12.h,
+        ),
+        expandedAlignment: Alignment.centerLeft,
+      ),
     );
   }
 

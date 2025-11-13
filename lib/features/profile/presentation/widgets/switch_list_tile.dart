@@ -30,11 +30,6 @@ class ProfileMenuSwitchItem extends StatelessWidget {
         ),
       ),
       child: SwitchListTile(
-        secondary: Icon(
-          icon,
-          color: value ? AppColors.primaryColor : AppColors.grey600,
-          size: 28.sp,
-        ),
         title: Text(
           title,
           style: AppTextStyles.avenir16Regular.copyWith(
@@ -44,6 +39,11 @@ class ProfileMenuSwitchItem extends StatelessWidget {
         ),
         value: value,
         onChanged: onChanged,
+        secondary: Icon(
+          icon,
+          color: value ? AppColors.primaryColor : AppColors.grey600,
+          size: 28.sp,
+        ),
         activeThumbColor: AppColors.primaryColor,
         activeTrackColor: AppColors.primaryColor.withValues(alpha: 0.5),
         inactiveThumbColor: AppColors.grey500,

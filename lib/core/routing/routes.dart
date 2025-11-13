@@ -15,5 +15,6 @@ class Routes {
 
   static const paymentMethodsScreen = '/paymentMethods';
   static const documentsScreen = '/documents';
+  static const supportScreen = '/support';
   static const String mainView = '/mainView';
 }
