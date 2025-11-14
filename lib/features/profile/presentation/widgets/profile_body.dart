@@ -45,7 +45,9 @@ class ProfileBody extends StatelessWidget {
             ProfileMenuItem(
               titleKey: 'Edit Profile',
               icon: Icons.person_outline,
-              onTap: () {},
+              onTap: () {
+                context.pushNamed(Routes.editProfileScreen);
+              },
             ),
             ProfileMenuItem(
               titleKey: 'Vehicle Info',
