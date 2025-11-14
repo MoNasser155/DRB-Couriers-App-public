@@ -84,7 +84,9 @@ class ProfileBody extends StatelessWidget {
             ProfileMenuItem(
               titleKey: 'Terms & Conditions',
               icon: Icons.document_scanner_outlined,
-              onTap: () {},
+              onTap: () {
+                context.pushNamed(Routes.termsAndConditionsScreen);
+              },
             ),
 
             ProfileMenuItem(
