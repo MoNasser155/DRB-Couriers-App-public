@@ -1,11 +1,11 @@
-import 'package:courier_app/core/extensions/custom_sizedbox.dart';
-import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/constants/app_values.dart';
+import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/core/helpers/helper_methods/validators.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
+import 'package:courier_app/core/widgets/custom_input_field.dart';
 import 'package:courier_app/core/widgets/custom_snakbar.dart';
-import 'package:courier_app/core/widgets/custom_text_field.dart';
+import 'package:courier_app/core/widgets/section_title.dart';
 import 'package:courier_app/features/profile/presentation/widgets/edit_profile_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -50,7 +50,10 @@ class _EditProfileBodyState extends State<EditProfileBody> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
-        padding: context.symmetric(horizontal: 24.w, vertical: 16.h),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppPadding.p24,
+          vertical: AppPadding.p16,
+        ),
         child: Form(
           key: _formKey,
           child: Column(
@@ -61,56 +64,56 @@ class _EditProfileBodyState extends State<EditProfileBody> {
                 lastName: _lastNameController.text,
                 onTap: () {},
               ),
-              24.h.boxH,
+              verticalSpace(24),
 
-              sectionTitle('Personal Information'),
-              16.h.boxH,
+              const SectionTitle(title: 'Personal Information'),
+              verticalSpace(16),
 
-              customInputFieldPart(
+              CustomInputField(
                 label: 'First Name',
                 controller: _firstNameController,
                 validator: Validators.validateName,
                 prefixIcon: Icons.person_outline,
               ),
-              16.h.boxH,
+              verticalSpace(16),
 
-              customInputFieldPart(
+              CustomInputField(
                 label: 'Last Name',
                 controller: _lastNameController,
                 validator: Validators.validateName,
                 prefixIcon: Icons.person_outline,
               ),
-              16.h.boxH,
+              verticalSpace(16),
 
-              customInputFieldPart(
+              CustomInputField(
                 label: 'Email',
                 controller: _emailController,
                 validator: Validators.validateEmail,
                 prefixIcon: Icons.email_outlined,
                 inputType: TextInputType.emailAddress,
               ),
-              16.h.boxH,
+              verticalSpace(16),
 
-              customInputFieldPart(
+              CustomInputField(
                 label: 'Phone Number',
                 controller: _phoneController,
                 validator: Validators.validatePhone,
                 prefixIcon: Icons.phone_outlined,
                 inputType: TextInputType.phone,
               ),
-              20.h.boxH,
+              verticalSpace(20),
 
-              sectionTitle('Address Information'),
-              14.h.boxH,
+              const SectionTitle(title: 'Address Information'),
+              verticalSpace(14),
 
-              customInputFieldPart(
+              CustomInputField(
                 label: 'Address',
                 controller: _addressController,
                 validator: Validators.validateEmpty,
                 prefixIcon: Icons.location_on_outlined,
                 maxLines: 3,
               ),
-              25.h.boxH,
+              verticalSpace(25),
 
               AppTextButton(
                 buttonText: 'Save Changes',
@@ -123,9 +126,9 @@ class _EditProfileBodyState extends State<EditProfileBody> {
                   }
                 },
                 buttonHeight: 56.h,
-                borderRadius: 12.r,
+                borderRadius: AppRadius.kRadius12,
               ),
-              16.h.boxH,
+              verticalSpace(16),
 
               AppTextButton(
                 buttonText: 'Cancel',
@@ -133,7 +136,7 @@ class _EditProfileBodyState extends State<EditProfileBody> {
                   Navigator.pop(context);
                 },
                 buttonHeight: 56.h,
-                borderRadius: 12.r,
+                borderRadius: AppRadius.kRadius12,
                 backgroundColor: Colors.transparent,
                 borderColor: AppColors.primaryColor,
                 textColor: AppColors.primaryColor,
@@ -142,53 +145,6 @@ class _EditProfileBodyState extends State<EditProfileBody> {
           ),
         ),
       ),
-    );
-  }
-
-  Widget sectionTitle(String title) {
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Text(
-        title,
-        style: AppTextStyles.avenir24Bold.copyWith(
-          color: AppColors.primaryColor,
-          fontSize: 20.sp,
-        ),
-      ),
-    );
-  }
-
-  Widget customInputFieldPart({
-    required String label,
-    required TextEditingController controller,
-    String? Function(String?)? validator,
-    IconData? prefixIcon,
-    TextInputType? inputType,
-    int? maxLines,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: AppTextStyles.avenir14Regular.copyWith(
-            color: AppColors.grey400,
-          ),
-        ),
-        6.h.boxH,
-        CustomTextField(
-          controller: controller,
-          validate: validator,
-          inputType: inputType,
-          maxlines: maxLines ?? 1,
-          prefix:
-              prefixIcon != null
-                  ? Icon(prefixIcon, color: AppColors.primaryColor, size: 20.sp)
-                  : null,
-          fillColor: AppColors.darkSurface,
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-      ],
     );
   }
 }

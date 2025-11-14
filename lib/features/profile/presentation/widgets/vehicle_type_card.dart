@@ -53,7 +53,7 @@ class VehicleTypeCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 16.w),
+        padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 14.w),
         decoration: BoxDecoration(
           color:
               isSelected
@@ -70,14 +70,14 @@ class VehicleTypeCard extends StatelessWidget {
           children: [
             SvgPicture.asset(
               getVehicleIcon(),
-              height: 40.h,
+              height: 35.h,
               width: 40.w,
               colorFilter: ColorFilter.mode(
                 isSelected ? AppColors.primaryColor : AppColors.grey400,
                 BlendMode.srcIn,
               ),
             ),
-            8.h.boxH,
+            10.h.boxH,
             Text(
               getVehicleLabel(),
               style: AppTextStyles.avenir14Regular.copyWith(

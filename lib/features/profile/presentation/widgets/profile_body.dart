@@ -52,7 +52,9 @@ class ProfileBody extends StatelessWidget {
             ProfileMenuItem(
               titleKey: 'Vehicle Info',
               icon: Icons.directions_car_outlined,
-              onTap: () {},
+              onTap: () {
+                context.pushNamed(Routes.vehicleInfoScreen);
+              },
             ),
             ProfileMenuItem(
               titleKey: 'Payments',
