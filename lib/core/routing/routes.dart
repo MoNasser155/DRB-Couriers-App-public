@@ -9,6 +9,7 @@ class Routes {
   static const String accountScreen = '/account';
 
   static const editProfileScreen = '/editProfile';
+  static const vehicleInfoScreen = '/vehicleInfo';
 
   static const contactUsScreen = '/contactUs';
 

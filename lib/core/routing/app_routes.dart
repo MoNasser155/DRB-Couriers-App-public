@@ -8,6 +8,7 @@ import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/support_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/terms_and_conditions_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/edit_profile_view.dart';
+import 'package:courier_app/features/profile/presentation/screens/vehicle_info_view.dart';
 import 'package:flutter/material.dart';
 import '../../features/profile/presentation/screens/documents_view.dart';
 import '../../features/profile/presentation/screens/edit_document_screen.dart';
@@ -51,6 +52,8 @@ class AppRoutes {
         );
       case Routes.editProfileScreen:
         return MaterialPageRoute(builder: (_) => const EditProfileView());
+      case Routes.vehicleInfoScreen:
+        return MaterialPageRoute(builder: (_) => const VehicleInfoView());
       default:
         return MaterialPageRoute(
           builder:
