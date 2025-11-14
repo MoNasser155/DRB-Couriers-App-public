@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/balance_card.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/date_range_selector.dart';
@@ -18,7 +19,7 @@ class EarningsShimmer extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const SizedBox(height: 30),
+            SizedBox(height: 30.h),
 
             DateRangeSelector(
               startDate: mockStartDate,
@@ -27,24 +28,24 @@ class EarningsShimmer extends StatelessWidget {
               onNext: null,
             ),
 
-            const SizedBox(height: 35),
+            SizedBox(height: 35.h),
 
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
               child: BalanceCard(balance: 1234.56, asAtDate: 'Nov 14'),
             ),
 
-            const SizedBox(height: 16),
+            SizedBox(height: 16.h),
 
-            const Text(
+            Text(
               'Next Payout due on 2024-11-20',
-              style: TextStyle(fontSize: 12, color: Color(0xFF535353)),
+              style: TextStyle(fontSize: 12.sp, color: Color(0xFF535353)),
             ),
 
-            const SizedBox(height: 54),
+            SizedBox(height: 54.h),
 
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
               child: Column(
                 children: [
                   InfoRow(label: 'Time', value: '8 Hours 30 Minutes'),

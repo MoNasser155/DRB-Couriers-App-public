@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 
 class DateRangeSelector extends StatelessWidget {
@@ -10,8 +11,8 @@ class DateRangeSelector extends StatelessWidget {
   final TextStyle? textStyle;
   final Color buttonColor;
   final Color iconColor;
-  final double visualButtonSize;
-  final EdgeInsets touchPadding;
+  final double? visualButtonSize;
+  final EdgeInsets? touchPadding;
   final Duration step;
 
   final bool enabledPrevious;
@@ -27,8 +28,8 @@ class DateRangeSelector extends StatelessWidget {
     this.textStyle,
     this.buttonColor = const Color(0xFFD1E5E6),
     this.iconColor = const Color(0xFF006970),
-    this.visualButtonSize = 35,
-    this.touchPadding = const EdgeInsets.all(4),
+    this.visualButtonSize,
+    this.touchPadding,
     this.step = const Duration(days: 7),
     this.enabledPrevious = true,
     this.enabledNext = true,
@@ -64,10 +65,13 @@ class DateRangeSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final effectiveButtonSize = visualButtonSize ?? 35.w;
+    final effectivePadding = touchPadding ?? EdgeInsets.all(4.w);
+    
     final effectiveTextStyle =
         textStyle ??
-        const TextStyle(
-          fontSize: 15,
+        TextStyle(
+          fontSize: 15.sp,
           fontWeight: FontWeight.w500,
           color: Color(0xFF636363),
           letterSpacing: 0.14,
@@ -81,11 +85,11 @@ class DateRangeSelector extends StatelessWidget {
           onTap: enabledPrevious ? onPrevious : null,
           color: buttonColor,
           iconColor: iconColor,
-          visualSize: visualButtonSize,
-          touchPadding: touchPadding,
+          visualSize: effectiveButtonSize,
+          touchPadding: effectivePadding,
           semanticLabel: 'Previous range by ${step.inDays} days',
         ),
-        const SizedBox(width: 16),
+        SizedBox(width: 16.w),
         Semantics(
           label:
               'Date range: ${_formatDate(context, startDate)} to ${_formatDate(context, endDate)}',
@@ -94,14 +98,14 @@ class DateRangeSelector extends StatelessWidget {
             style: effectiveTextStyle,
           ),
         ),
-        const SizedBox(width: 16),
+        SizedBox(width: 16.w),
         _CircularArrowButton(
           icon: Icons.arrow_forward_ios,
           onTap: enabledNext ? onNext : null,
           color: buttonColor,
           iconColor: iconColor,
-          visualSize: visualButtonSize,
-          touchPadding: touchPadding,
+          visualSize: effectiveButtonSize,
+          touchPadding: effectivePadding,
           semanticLabel: 'Next range by ${step.inDays} days',
         ),
       ],
@@ -149,7 +153,7 @@ class _CircularArrowButton extends StatelessWidget {
             child: Center(
               child: Icon(
                 icon,
-                size: 14,
+                size: 14.sp,
                 color: onTap == null ? iconColor.withOpacity(0.5) : iconColor,
               ),
             ),

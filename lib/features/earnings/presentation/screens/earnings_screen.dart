@@ -1,4 +1,3 @@
-import 'package:courier_app/core/widgets/custom_appbar.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/balance_card.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/date_range_selector.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/info_row.dart';
@@ -8,6 +7,7 @@ import 'package:courier_app/features/earnings/data/repositories/earnings_reposit
 import 'package:courier_app/features/earnings/presentation/cubit/earnings_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EarningsScreen extends StatelessWidget {
   const EarningsScreen({super.key});
@@ -22,7 +22,16 @@ class EarningsScreen extends StatelessWidget {
       },
       child: Scaffold(
         backgroundColor: Colors.white,
-        appBar: CustomAppBar(title: 'Earnings'),
+        appBar: AppBar(
+          title: Text('Earnings', style: TextStyle(fontSize: 14.sp)),
+          centerTitle: false,
+          backgroundColor: Colors.white,
+          foregroundColor: Colors.black,
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(1),
+            child: Divider(height: 1, color: Colors.grey[300]),
+          ),
+        ),
         body: Column(
           children: [
             Expanded(
@@ -37,8 +46,7 @@ class EarningsScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              const SizedBox(height: 30),
-
+                              SizedBox(height: 30.h),
                               DateRangeSelector(
                                 startDate: summary.startDate,
                                 endDate: summary.endDate,
@@ -57,31 +65,27 @@ class EarningsScreen extends StatelessWidget {
                               const SizedBox(height: 35),
 
                               Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 24,
-                                ),
+                                padding: EdgeInsets.symmetric(horizontal: 24.w),
                                 child: BalanceCard(
                                   balance: summary.currentBalance,
                                   asAtDate: summary.asAtDate,
                                 ),
                               ),
 
-                              const SizedBox(height: 16),
+                              SizedBox(height: 16.h),
 
                               Text(
                                 'Next Payout due on ${payout?.date.toLocal().toIso8601String().split('T').first ?? ''}',
-                                style: const TextStyle(
-                                  fontSize: 12,
+                                style: TextStyle(
+                                  fontSize: 12.sp,
                                   color: Color(0xFF535353),
                                 ),
                               ),
 
-                              const SizedBox(height: 54),
+                              SizedBox(height: 54.h),
 
                               Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 24,
-                                ),
+                                padding: EdgeInsets.symmetric(horizontal: 24.w),
                                 child: Column(
                                   children: [
                                     InfoRow(
@@ -96,7 +100,7 @@ class EarningsScreen extends StatelessWidget {
                                 ),
                               ),
 
-                              const SizedBox(height: 24),
+                              SizedBox(height: 24.h),
 
                               TextButton(
                                 onPressed: () {},
@@ -106,10 +110,10 @@ class EarningsScreen extends StatelessWidget {
                                   tapTargetSize:
                                       MaterialTapTargetSize.shrinkWrap,
                                 ),
-                                child: const Text(
+                                child: Text(
                                   'See Details',
                                   style: TextStyle(
-                                    fontSize: 15,
+                                    fontSize: 15.sp,
                                     fontWeight: FontWeight.w500,
                                     color: Color(0xFF091425),
                                     decoration: TextDecoration.underline,

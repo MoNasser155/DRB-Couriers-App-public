@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class InfoRow extends StatelessWidget {
   final String label;
@@ -21,16 +22,16 @@ class InfoRow extends StatelessWidget {
           children: [
             Text(
               label,
-              style: const TextStyle(
-                fontSize: 12,
+              style: TextStyle(
+                fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
                 color: Colors.black,
               ),
             ),
             Text(
               value,
-              style: const TextStyle(
-                fontSize: 12,
+              style: TextStyle(
+                fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
                 color: Colors.black,
               ),
@@ -38,9 +39,9 @@ class InfoRow extends StatelessWidget {
           ],
         ),
         if (showDivider) ...[
-          const SizedBox(height: 12),
+          SizedBox(height: 12.h),
           const _DashedLine(),
-          const SizedBox(height: 22),
+          SizedBox(height: 22.h),
         ],
       ],
     );
@@ -54,10 +55,10 @@ class _DashedLine extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        const dashWidth = 5.0;
-        const dashSpace = 3.0;
+        final dashWidth = 5.0.w;
+        final dashSpace = 3.0.w;
         const color = Color(0xFFA2A0A0);
-        const height = 1.0;
+        final height = 1.0.h;
 
         final boxWidth = constraints.constrainWidth();
         final dashCount = (boxWidth / (dashWidth + dashSpace)).floor();
