@@ -27,7 +27,7 @@ class EarningsRepositoryImpl {
 
     return EarningsSummaryModel(
       currentBalance: double.parse(balance.toStringAsFixed(2)),
-      currency: '₦',
+      currency: 'USD',
       asAtDate: _formatAsAtDate(endDate),
       startDate: startDate,
       endDate: endDate,

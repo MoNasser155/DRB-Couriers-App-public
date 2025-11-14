@@ -10,7 +10,7 @@ class BalanceCard extends StatelessWidget {
     super.key,
     required this.balance,
     required this.asAtDate,
-    this.currency = '₦',
+    this.currency = 'USD',
   });
 
   @override

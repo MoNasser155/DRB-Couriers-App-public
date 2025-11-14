@@ -232,7 +232,7 @@ class EarningsLineChart extends StatelessWidget {
             final data = dailyData[dayIndex];
 
             return LineTooltipItem(
-              '₦${data.amount.toStringAsFixed(2)}\n',
+              'USD${data.amount.toStringAsFixed(2)}\n',
               TextStyle(
                 color: Colors.black,
                 fontWeight: FontWeight.w700,
