@@ -27,6 +27,20 @@ class AppTextStyles {
     color: AppColors.white,
   );
 
+  static TextStyle selectedNavBar = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w900,
+    fontSize: 10.sp,
+    height: 1.0,
+    color: AppColors.primaryColor,
+  );
+  static TextStyle nonSelectedNavBar = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w500,
+    fontSize: 10.sp,
+    height: 1.0,
+  );
+
   static TextStyle avenir25Heavy = TextStyle(
     fontFamily: fontFamily,
     fontWeight: FontWeight.w800,
@@ -56,9 +70,22 @@ class AppTextStyles {
     height: 1.0,
   );
 
+  static TextStyle avenir20Bold = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w800,
+    fontSize: 20.sp,
+    height: 1.0,
+  );
+
   static TextStyle avenir18Medium = TextStyle(
     fontFamily: fontFamily,
     fontWeight: FontWeight.w500,
+    fontSize: 18.sp,
+    height: 1.25,
+  );
+  static TextStyle avenir18Black = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w900,
     fontSize: 18.sp,
     height: 1.25,
   );

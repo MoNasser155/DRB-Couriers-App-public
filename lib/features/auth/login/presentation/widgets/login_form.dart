@@ -1,4 +1,6 @@
+import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
+import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/core/widgets/custom_pass_filed.dart';
@@ -27,17 +29,15 @@ class LoginForm extends StatelessWidget {
         ),
         verticalSpace(25),
         // Password Field
-        PassFieldWithLabel(
-          // label: '',
-          hint: 'Password',
-          controller: passwordController,
-        ),
+        PassFieldWithLabel(hint: 'Password', controller: passwordController),
         verticalSpace(8),
         // Forgot Password Link
         Align(
           alignment: Alignment.centerRight,
           child: TextButton(
-            onPressed: () {},
+            onPressed: () {
+              context.pushNamed(Routes.forgetPasswordScreen);
+            },
             style: TextButton.styleFrom(
               padding: EdgeInsets.zero,
               minimumSize: Size.zero,

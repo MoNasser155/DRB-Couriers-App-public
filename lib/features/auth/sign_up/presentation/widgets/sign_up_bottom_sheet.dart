@@ -50,7 +50,7 @@ class SignUpBottomSheet extends StatelessWidget {
                     child: AppTextButton(
                       buttonText: 'Continue',
                       onPressed: () {
-                        cubit.nextPage();
+                        cubit.nextPage(context);
                       },
                     ),
                   ),

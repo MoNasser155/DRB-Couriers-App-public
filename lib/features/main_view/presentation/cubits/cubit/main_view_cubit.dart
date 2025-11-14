@@ -26,7 +26,6 @@ class MainViewCubit extends Cubit<MainViewState> {
     const PackageRequestScreen(),
     const Center(child: Text('Orders')),
     const Center(child: Text('Earnings')),
-    // const Center(child: Text('Profile')),
     const ProfileView(),
   ];
 

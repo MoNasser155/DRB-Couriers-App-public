@@ -1,4 +1,5 @@
 import 'package:courier_app/core/constants/app_assets.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
@@ -9,6 +10,8 @@ import 'package:courier_app/features/auth/login/presentation/widgets/need_an_acc
 import 'package:courier_app/features/auth/login/presentation/widgets/welcome_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../core/routing/routes.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -31,7 +34,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkScaffoldBackgroundColor,
+   
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -65,7 +68,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       textStyle: AppTextStyles.avenir15Bold.copyWith(
                         color: AppColors.white,
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        context.pushNamedAndRemoveUntil(
+                          Routes.mainView,
+                          predicate: (_) => false,
+                        );
+                      },
                     ),
                     verticalSpace(7),
                     // Need An Account Question

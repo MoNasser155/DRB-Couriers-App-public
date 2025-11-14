@@ -11,17 +11,19 @@ class TabIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Transform.scale(
-      scale: isSelected ? 1.2 : 0.9,
-      child: SvgPicture.asset(
-        icon,
-        height: 24,
-        width: 24,
-        colorFilter: ColorFilter.mode(
-          isSelected
-              ? AppColors.primaryColor
-              : AppColors.grey100, // need to be refactored
-          BlendMode.srcIn,
+    return Expanded(
+      child: Transform.scale(
+        scale: isSelected ? 1.2 : 0.9,
+        child: SvgPicture.asset(
+          icon,
+          height: 24,
+          width: 24,
+          colorFilter: ColorFilter.mode(
+            isSelected
+                ? AppColors.primaryColor
+                : AppColors.grey100, // need to be refactored
+            BlendMode.srcIn,
+          ),
         ),
       ),
     );

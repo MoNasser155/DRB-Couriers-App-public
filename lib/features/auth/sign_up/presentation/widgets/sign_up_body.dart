@@ -10,13 +10,13 @@ class SignUpBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: AppSpacing.v12,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        verticalSpace(AppPadding.pf16 - 12),
+        verticalSpace(AppPadding.pf16),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: AppPadding.pf20),
           child: Column(
+            spacing: AppSpacing.v6,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Sign Up', style: AppTextStyles.avenir25Heavy),
@@ -24,6 +24,7 @@ class SignUpBody extends StatelessWidget {
                 'Please input your information',
                 style: AppTextStyles.avenir13Regular,
               ),
+              verticalSpace(AppSpacing.v12),
             ],
           ),
         ),

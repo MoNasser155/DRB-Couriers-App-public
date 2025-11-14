@@ -1,7 +1,9 @@
+import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../core/enums/state_status.dart';
+import '../../../../../../core/routing/routes.dart';
 import '../../widgets/pages/sign_up_personal_docs.dart';
 import '../../widgets/pages/sign_up_personal_info.dart';
 import '../../widgets/pages/sign_up_vehicle_docs.dart';
@@ -30,9 +32,11 @@ class SignUpCubit extends Cubit<SignUpState> {
     emit(state.copyWith(currentPage: index));
   }
 
-  void nextPage() {
+  void nextPage(BuildContext context) {
     if (state.currentPage < signUpPages.length - 1) {
       changePage(state.currentPage + 1);
+    } else {
+      context.pushNamedAndRemoveUntil(Routes.mainView, predicate: (_) => false);
     }
   }
 

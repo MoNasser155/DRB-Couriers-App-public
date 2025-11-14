@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import '../../../../../core/theming/app_text_styles.dart';
 
 class TabLabel extends StatelessWidget {
   const TabLabel({super.key, required this.label, required this.isSelected});
@@ -9,12 +9,15 @@ class TabLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      label,
-      overflow: TextOverflow.ellipsis,
-      // need app text style
-      // style:
-      //     isSelected ? AppTextTheme.selectedTap : AppTextTheme.nonSelectedTap,
-    );
+    return isSelected
+        ? Text(
+          label,
+          overflow: TextOverflow.ellipsis,
+          style:
+              isSelected
+                  ? AppTextStyles.selectedNavBar
+                  : AppTextStyles.nonSelectedNavBar,
+        )
+        : const SizedBox();
   }
 }

@@ -6,18 +6,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/constants/app_assets.dart';
+import '../../../../core/routing/routes.dart';
 
 class DocumentItem extends StatelessWidget {
   final String icon;
   final String title;
   final bool isVerified;
-  final VoidCallback onTap;
 
   const DocumentItem({
     super.key,
     required this.icon,
     required this.title,
-    required this.onTap,
+
     required this.isVerified,
   });
 
@@ -25,7 +25,13 @@ class DocumentItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       tileColor: AppColors.grey300,
-      onTap: onTap,
+      onTap: () {
+        Navigator.pushNamed(
+          context,
+          Routes.editDocumentScreen,
+          arguments: title,
+        );
+      },
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       contentPadding: context.symmetric(horizontal: 16.w, vertical: 8.h),
       leading: SvgPicture.asset(icon, width: 32.w, height: 32.h),
