@@ -61,7 +61,9 @@ class ProfileBody extends StatelessWidget {
             ProfileMenuItem(
               titleKey: 'Payments',
               icon: Icons.payment_outlined,
-              onTap: () {},
+              onTap: () {
+                context.pushNamed(Routes.paymentMethodsScreen);
+              },
             ),
             ProfileMenuItem(
               titleKey: 'Documents',

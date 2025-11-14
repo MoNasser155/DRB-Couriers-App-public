@@ -5,6 +5,7 @@ import 'package:courier_app/features/auth/sign_up/presentation/screens/sign_up_s
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
+import 'package:courier_app/features/payment/presentation/screens/payment_method_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/change_password_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/support_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/terms_and_conditions_screen.dart';
@@ -38,6 +39,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const SupportView());
       case Routes.settingsScreen:
         return MaterialPageRoute(builder: (_) => const SettingsView());
+      case Routes.paymentMethodsScreen:
+        return MaterialPageRoute(builder: (_) => const PaymentMethodView());
       case Routes.documentsScreen:
         return MaterialPageRoute(builder: (_) => const DocumentsView());
       case Routes.termsAndConditionsScreen:
