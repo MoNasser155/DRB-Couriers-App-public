@@ -6,6 +6,20 @@ part of 'earnings_summary_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+_$DailyEarningsImpl _$$DailyEarningsImplFromJson(Map<String, dynamic> json) =>
+    _$DailyEarningsImpl(
+      date: DateTime.parse(json['date'] as String),
+      amount: (json['amount'] as num).toDouble(),
+      deliveries: (json['deliveries'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$$DailyEarningsImplToJson(_$DailyEarningsImpl instance) =>
+    <String, dynamic>{
+      'date': instance.date.toIso8601String(),
+      'amount': instance.amount,
+      'deliveries': instance.deliveries,
+    };
+
 _$EarningsSummaryModelImpl _$$EarningsSummaryModelImplFromJson(
   Map<String, dynamic> json,
 ) => _$EarningsSummaryModelImpl(
@@ -17,6 +31,11 @@ _$EarningsSummaryModelImpl _$$EarningsSummaryModelImplFromJson(
   nextPayoutDate: DateTime.parse(json['nextPayoutDate'] as String),
   totalMinutes: (json['totalMinutes'] as num).toInt(),
   deliveries: (json['deliveries'] as num).toInt(),
+  dailyEarnings:
+      (json['dailyEarnings'] as List<dynamic>?)
+          ?.map((e) => DailyEarnings.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$$EarningsSummaryModelImplToJson(
@@ -30,4 +49,5 @@ Map<String, dynamic> _$$EarningsSummaryModelImplToJson(
   'nextPayoutDate': instance.nextPayoutDate.toIso8601String(),
   'totalMinutes': instance.totalMinutes,
   'deliveries': instance.deliveries,
+  'dailyEarnings': instance.dailyEarnings,
 };

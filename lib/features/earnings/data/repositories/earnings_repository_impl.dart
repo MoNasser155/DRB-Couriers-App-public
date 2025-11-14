@@ -22,6 +22,9 @@ class EarningsRepositoryImpl {
 
     final nextPayout = DateTime(endDate.year, endDate.month, endDate.day + 3);
 
+    // Generate daily earnings data
+    final dailyEarnings = _generateDailyEarnings(startDate, endDate, rnd);
+
     return EarningsSummaryModel(
       currentBalance: double.parse(balance.toStringAsFixed(2)),
       currency: '₦',
@@ -31,6 +34,7 @@ class EarningsRepositoryImpl {
       nextPayoutDate: nextPayout,
       totalMinutes: totalMinutes,
       deliveries: deliveries,
+      dailyEarnings: dailyEarnings,
     );
   }
 
@@ -38,6 +42,40 @@ class EarningsRepositoryImpl {
     final epoch = DateTime(1970);
     final days = date.difference(epoch).inDays;
     return (days / 7).floor();
+  }
+
+  List<DailyEarnings> _generateDailyEarnings(
+    DateTime startDate,
+    DateTime endDate,
+    Random rnd,
+  ) {
+    final dailyList = <DailyEarnings>[];
+    var currentDate = startDate;
+
+    while (currentDate.isBefore(endDate) ||
+        currentDate.isAtSameMomentAs(endDate)) {
+      // Generate varying amounts for each day
+      final dayOfWeek = currentDate.weekday;
+      final baseAmount = 50.0 + rnd.nextDouble() * 150;
+
+      // Friday and Saturday typically have higher earnings
+      final multiplier = (dayOfWeek == 5 || dayOfWeek == 6) ? 1.5 : 1.0;
+      final amount = baseAmount * multiplier;
+
+      final dayDeliveries = 3 + rnd.nextInt(8);
+
+      dailyList.add(
+        DailyEarnings(
+          date: currentDate,
+          amount: double.parse(amount.toStringAsFixed(2)),
+          deliveries: dayDeliveries,
+        ),
+      );
+
+      currentDate = currentDate.add(const Duration(days: 1));
+    }
+
+    return dailyList;
   }
 
   String _formatAsAtDate(DateTime date) {

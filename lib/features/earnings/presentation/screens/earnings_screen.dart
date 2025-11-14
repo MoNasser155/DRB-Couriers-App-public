@@ -101,6 +101,15 @@ class EarningsScreen extends StatelessWidget {
                                   Navigator.pushNamed(
                                     context,
                                     Routes.earningsDetailsScreen,
+                                    arguments: {
+                                      'startDate': summary.startDate,
+                                      'endDate': summary.endDate,
+                                      'currentBalance': summary.currentBalance,
+                                      'deliveries': summary.deliveries,
+                                      'readableTime':
+                                          stats?.readableTime ?? '0h 0m',
+                                      'dailyEarnings': summary.dailyEarnings,
+                                    },
                                   );
                                 },
                                 style: TextButton.styleFrom(

@@ -3,15 +3,50 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/earnings_stat_card.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/earnings_line_chart.dart';
+import 'package:intl/intl.dart';
+import '../../data/models/earnings_summary_model.dart';
 
 class EarningsDetailsScreen extends StatelessWidget {
-  const EarningsDetailsScreen({super.key});
+  final DateTime startDate;
+  final DateTime endDate;
+  final double currentBalance;
+  final int deliveries;
+  final String readableTime;
+  final List<DailyEarnings> dailyEarnings;
+
+  const EarningsDetailsScreen({
+    super.key,
+    required this.startDate,
+    required this.endDate,
+    required this.currentBalance,
+    required this.deliveries,
+    required this.readableTime,
+    required this.dailyEarnings,
+  });
+
+  String _formatDateRange() {
+    final formatter = DateFormat('MMM d');
+    return '${formatter.format(startDate)} - ${formatter.format(endDate)}';
+  }
+
+  List<DailyChartData> _convertToChartData() {
+    return dailyEarnings.map((earning) {
+      final date = earning.date;
+      return DailyChartData(
+        date: date.day.toString(),
+        dayName: DateFormat('E').format(date), // Mon, Tue, etc.
+        monthName: DateFormat('MMM').format(date), // Jan, Feb, etc.
+        amount: earning.amount,
+        deliveries: earning.deliveries,
+      );
+    }).toList();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: const CustomAppBarWithDivider(title: 'Dec 14 - Dec 20'),
+      appBar: CustomAppBarWithDivider(title: _formatDateRange()),
 
       body: SingleChildScrollView(
         child: Column(
@@ -19,8 +54,12 @@ class EarningsDetailsScreen extends StatelessWidget {
             SizedBox(height: 40.h),
 
             Text(
-              '\$750.45',
-              style: TextStyle(fontSize: 48.sp, fontWeight: FontWeight.w800),
+              '\$${currentBalance.toStringAsFixed(2)}',
+              style: TextStyle(
+                fontSize: 48.sp,
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFF111111),
+              ),
             ),
 
             SizedBox(height: 40.h),
@@ -34,7 +73,7 @@ class EarningsDetailsScreen extends StatelessWidget {
                   top: 16.h,
                   bottom: 8.h,
                 ),
-                child: const EarningsLineChart(),
+                child: EarningsLineChart(dailyData: _convertToChartData()),
               ),
             ),
 
@@ -47,13 +86,13 @@ class EarningsDetailsScreen extends StatelessWidget {
                   EarningsStatCard(
                     icon: Icons.access_time,
                     label: 'Time',
-                    value: '42h 32m',
+                    value: readableTime,
                   ),
                   SizedBox(width: 16.w),
                   EarningsStatCard(
                     icon: Icons.calendar_today,
                     label: 'Deliveries',
-                    value: '38',
+                    value: '$deliveries',
                   ),
                 ],
               ),

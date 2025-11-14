@@ -21,10 +21,7 @@ EarningsStatsModel _$EarningsStatsModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$EarningsStatsModel {
-  /// total minutes worked in the period
   int get totalMinutes => throw _privateConstructorUsedError;
-
-  /// human readable time like "42 Hours 32 Minutes"
   String get readableTime => throw _privateConstructorUsedError;
 
   /// Serializes this EarningsStatsModel to a JSON map.
@@ -134,11 +131,8 @@ class _$EarningsStatsModelImpl implements _EarningsStatsModel {
   factory _$EarningsStatsModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$EarningsStatsModelImplFromJson(json);
 
-  /// total minutes worked in the period
   @override
   final int totalMinutes;
-
-  /// human readable time like "42 Hours 32 Minutes"
   @override
   final String readableTime;
 
@@ -188,11 +182,8 @@ abstract class _EarningsStatsModel implements EarningsStatsModel {
   factory _EarningsStatsModel.fromJson(Map<String, dynamic> json) =
       _$EarningsStatsModelImpl.fromJson;
 
-  /// total minutes worked in the period
   @override
   int get totalMinutes;
-
-  /// human readable time like "42 Hours 32 Minutes"
   @override
   String get readableTime;
 
