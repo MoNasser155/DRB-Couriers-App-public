@@ -6,6 +6,7 @@ import 'package:courier_app/features/home_view/presentations/screens/home_screen
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/support_view.dart';
+import 'package:courier_app/features/profile/presentation/screens/terms_and_conditions_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/edit_profile_view.dart';
 import 'package:flutter/material.dart';
 import '../../features/profile/presentation/screens/documents_view.dart';
@@ -37,6 +38,10 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const SettingsView());
       case Routes.documentsScreen:
         return MaterialPageRoute(builder: (_) => const DocumentsView());
+      case Routes.termsAndConditionsScreen:
+        return MaterialPageRoute(
+          builder: (_) => const TermsAndConditionsScreen(),
+        );
       case Routes.editDocumentScreen:
         return MaterialPageRoute(
           builder: (_) {

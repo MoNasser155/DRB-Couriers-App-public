@@ -19,6 +19,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       backgroundColor: AppColors.darkScaffoldBackgroundColor,
+      surfaceTintColor: Colors.transparent,
       leading:
           showBackButton
               ? IconButton(
