@@ -52,6 +52,8 @@ dependencies:
   json_annotation: ^4.8.1
   # for skeleton loading effect.
   skeletonizer: ^2.1.0+1
+  # for charts.
+  fl_chart: ^0.69.0
 
 
 

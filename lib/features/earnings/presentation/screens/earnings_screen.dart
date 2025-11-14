@@ -1,5 +1,4 @@
 import 'package:courier_app/features/earnings/presentation/widgets/balance_card.dart';
-import 'package:courier_app/features/earnings/presentation/widgets/custom_app_bar_with_divider.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/date_range_selector.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/info_row.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/earnings_shimmer.dart';
@@ -9,6 +8,9 @@ import 'package:courier_app/features/earnings/presentation/cubit/earnings_state.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/routing/routes.dart';
+import '../widgets/custom_app_bar_with_divider.dart';
 
 class EarningsScreen extends StatelessWidget {
   const EarningsScreen({super.key});
@@ -95,7 +97,12 @@ class EarningsScreen extends StatelessWidget {
                               SizedBox(height: 24.h),
 
                               TextButton(
-                                onPressed: () {},
+                                onPressed: () {
+                                  Navigator.pushNamed(
+                                    context,
+                                    Routes.earningsDetailsScreen,
+                                  );
+                                },
                                 style: TextButton.styleFrom(
                                   padding: EdgeInsets.zero,
                                   minimumSize: Size.zero,

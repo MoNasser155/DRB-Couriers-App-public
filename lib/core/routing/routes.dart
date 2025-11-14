@@ -2,7 +2,8 @@ class Routes {
   static const String onboardingScreen = '/onboarding';
   static const String homeScreen = '/home';
   static const String profileScreen = '/profile';
-  static const String earingsScreen = '/earnings';
+  static const String earningsScreen = '/earnings';
+  static const String earningsDetailsScreen = '/earningsDetails';
   static const String loginScreen = '/login';
   static const String registerScreen = '/register';
   static const String settingsScreen = '/settings';
