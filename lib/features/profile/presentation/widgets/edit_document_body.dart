@@ -1,0 +1,51 @@
+import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../../../../core/constants/app_assets.dart';
+import '../../../../core/constants/app_values.dart';
+import '../../../../core/theming/app_colors.dart';
+import '../../../../core/theming/app_text_styles.dart';
+import '../../../../core/widgets/app_text_button.dart';
+
+class EditDocumentBody extends StatelessWidget {
+  const EditDocumentBody({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.pf20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.v12,
+        children: [
+          verticalSpace(0),
+          Text(
+            'Make sure the entire ID and all the details are VISIBLE',
+            style: AppTextStyles.avenir12Regular.copyWith(
+              color: AppColors.white,
+            ),
+          ),
+          Text(
+            'Take a Photo',
+            style: AppTextStyles.avenir12Regular.copyWith(
+              color: AppColors.white,
+            ),
+          ),
+          Text(
+            'Upload a Photo',
+            style: AppTextStyles.avenir12Regular.copyWith(
+              color: AppColors.white,
+            ),
+          ),
+          verticalSpace(70),
+
+          Center(child: SvgPicture.asset(Assets.imagesIdCard)),
+          verticalSpace(70),
+          Center(
+            child: AppTextButton(onPressed: () {}, buttonText: 'Take Photo'),
+          ),
+        ],
+      ),
+    );
+  }
+}
