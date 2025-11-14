@@ -1,6 +1,7 @@
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/features/auth/login/presentation/screens/login_screen.dart';
 import 'package:courier_app/features/auth/sign_up/presentation/screens/sign_up_screen.dart';
+import 'package:courier_app/features/earnings/presentation/screens/earnings_screen.dart';
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +23,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const SignUpScreen());
       case Routes.profileScreen:
         return MaterialPageRoute(builder: (_) => const ProfileView());
-
+      case Routes.earingsScreen:
+        return MaterialPageRoute(builder: (_) => const EarningsScreen());
       case Routes.settingsScreen:
         return MaterialPageRoute(builder: (_) => const SettingsView());
       case Routes.documentsScreen:

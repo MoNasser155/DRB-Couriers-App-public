@@ -2,6 +2,7 @@ class Routes {
   static const String onboardingScreen = '/onboarding';
   static const String homeScreen = '/home';
   static const String profileScreen = '/profile';
+  static const String earingsScreen = '/earnings';
   static const String loginScreen = '/login';
   static const String registerScreen = '/register';
   static const String settingsScreen = '/settings';
@@ -12,7 +13,6 @@ class Routes {
   static const contactUsScreen = '/contactUs';
 
   static const termsAndConditionsScreen = '/termsAndConditions';
-
   static const paymentMethodsScreen = '/paymentMethods';
   static const documentsScreen = '/documents';
   static const String mainView = '/mainView';

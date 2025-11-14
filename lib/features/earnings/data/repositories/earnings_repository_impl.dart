@@ -1,0 +1,60 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:courier_app/features/earnings/data/models/earnings_summary_model.dart';
+
+class EarningsRepositoryImpl {
+  EarningsRepositoryImpl();
+
+  Future<EarningsSummaryModel> fetchEarningsSummary(
+    DateTime startDate,
+    DateTime endDate,
+  ) async {
+    // simulate network delay
+    await Future.delayed(const Duration(milliseconds: 300));
+
+    final weekIndex = _weekIndex(startDate);
+    final rnd = Random(weekIndex);
+
+    final balance = 200 + rnd.nextDouble() * 1200 + (weekIndex % 5) * 10;
+    final deliveries = 10 + rnd.nextInt(50) + (weekIndex % 7);
+    final totalMinutes = 30 * 60 + rnd.nextInt(5) * 60 + (weekIndex % 60);
+
+    final nextPayout = DateTime(endDate.year, endDate.month, endDate.day + 3);
+
+    return EarningsSummaryModel(
+      currentBalance: double.parse(balance.toStringAsFixed(2)),
+      currency: '₦',
+      asAtDate: _formatAsAtDate(endDate),
+      startDate: startDate,
+      endDate: endDate,
+      nextPayoutDate: nextPayout,
+      totalMinutes: totalMinutes,
+      deliveries: deliveries,
+    );
+  }
+
+  int _weekIndex(DateTime date) {
+    final epoch = DateTime(1970);
+    final days = date.difference(epoch).inDays;
+    return (days / 7).floor();
+  }
+
+  String _formatAsAtDate(DateTime date) {
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    return '${months[date.month - 1]} ${date.day}';
+  }
+}
