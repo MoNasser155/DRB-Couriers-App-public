@@ -20,4 +20,5 @@ class Routes {
   static const String mainView = '/mainView';
 
   static const String editDocumentScreen = '/editDocument';
+  static const String changePasswordScreen = '/changePassword';
 }
