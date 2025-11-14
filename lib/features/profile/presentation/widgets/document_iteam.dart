@@ -26,7 +26,11 @@ class DocumentItem extends StatelessWidget {
     return ListTile(
       tileColor: AppColors.grey300,
       onTap: () {
-        Navigator.pushNamed(context, Routes.editDocumentScreen, arguments: title);
+        Navigator.pushNamed(
+          context,
+          Routes.editDocumentScreen,
+          arguments: title,
+        );
       },
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       contentPadding: context.symmetric(horizontal: 16.w, vertical: 8.h),

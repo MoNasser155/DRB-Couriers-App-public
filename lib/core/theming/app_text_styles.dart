@@ -70,6 +70,13 @@ class AppTextStyles {
     height: 1.0,
   );
 
+  static TextStyle avenir20Bold = TextStyle(
+    fontFamily: fontFamily,
+    fontWeight: FontWeight.w800,
+    fontSize: 20.sp,
+    height: 1.0,
+  );
+
   static TextStyle avenir18Medium = TextStyle(
     fontFamily: fontFamily,
     fontWeight: FontWeight.w500,
