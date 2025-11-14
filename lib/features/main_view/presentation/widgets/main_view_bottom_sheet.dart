@@ -16,7 +16,7 @@ class MainViewBottomSheet extends StatelessWidget {
           end: Alignment.topCenter,
           stops: [0.0, 0.4],
           colors: [
-            AppColors.primaryColor.withValues(alpha: 0.8),
+            AppColors.darkScaffoldBackgroundColor.withValues(alpha: 0.8),
             Colors.transparent,
           ],
         ),

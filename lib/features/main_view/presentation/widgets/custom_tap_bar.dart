@@ -25,6 +25,7 @@ class CustomTabBar extends StatelessWidget {
               children: List.generate(
                 cubit.tabs.length,
                 (index) => Expanded(
+                  flex: cubit.isTabSelected(index) ? 6 : 4,
                   child: TabItem(
                     index: index,
                     config: cubit.tabs[index],

@@ -13,9 +13,10 @@ class HomeScreenBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: context.symmetric(horizontal: 20, vertical: 12),
+      padding: context.symmetric(horizontal: 20),
       child: Column(
         children: [
+          verticalSpace(12),
           const HomeHeader(),
           verticalSpace(12),
           const BalanceSection(),
@@ -24,7 +25,6 @@ class HomeScreenBody extends StatelessWidget {
           verticalSpace(12),
           const RequestHeader(),
           verticalSpace(12),
-
           Expanded(child: const RequestsSection()),
         ],
       ),

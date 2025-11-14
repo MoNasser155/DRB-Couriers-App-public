@@ -16,7 +16,7 @@ class ProfileBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
-        padding: context.symmetric(horizontal: 20.w, vertical: 80.h),
+        padding: context.symmetric(horizontal: 20.w, vertical: 40.h),
         child: Column(
           children: [
             ProfileAvatar(firstName: 'Nourhan', lastName: 'Ayman'),
@@ -41,7 +41,6 @@ class ProfileBody extends StatelessWidget {
               thickness: 1,
               color: AppColors.darkGray,
             ),
-
             ProfileMenuItem(
               titleKey: 'Edit Profile',
               icon: Icons.person_outline,
@@ -88,7 +87,6 @@ class ProfileBody extends StatelessWidget {
                 context.pushNamed(Routes.termsAndConditionsScreen);
               },
             ),
-
             ProfileMenuItem(
               titleKey: 'Invite Friends',
               icon: Icons.group_add_outlined,

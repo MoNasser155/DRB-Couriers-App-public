@@ -1,4 +1,3 @@
-import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/features/profile/presentation/widgets/support_body.dart';
 import 'package:flutter/material.dart';
 
@@ -11,7 +10,6 @@ class SupportView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const CustomAppBar(title: 'Support', showBackButton: true),
-      backgroundColor: AppColors.darkScaffoldBackgroundColor,
       body: const SupportBody(),
     );
   }

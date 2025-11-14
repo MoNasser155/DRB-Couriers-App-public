@@ -1,6 +1,5 @@
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
-import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/widgets/custom_appbar.dart';
 import 'package:courier_app/features/profile/presentation/widgets/terms_section_item.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +11,6 @@ class TermsAndConditionsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkScaffoldBackgroundColor,
       appBar: CustomAppBar(title: 'Terms & Conditions', showBackButton: true),
       body: SingleChildScrollView(
         padding: context.symmetric(horizontal: 20.w, vertical: 20.h),

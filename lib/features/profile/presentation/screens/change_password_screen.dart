@@ -1,7 +1,6 @@
 import 'package:courier_app/core/constants/app_values.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
-import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/widgets/custom_appbar.dart';
 import 'package:courier_app/features/profile/presentation/widgets/change_password_button.dart';
 import 'package:courier_app/features/profile/presentation/widgets/change_password_form.dart';
@@ -32,7 +31,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkScaffoldBackgroundColor,
+  
       appBar: CustomAppBar(title: 'Reset your password', showBackButton: true),
       body: SafeArea(
         child: Padding(

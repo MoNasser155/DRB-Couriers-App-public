@@ -1,6 +1,5 @@
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
-import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/widgets/custom_appbar.dart';
 import 'package:courier_app/features/auth/forget_password/presentation/widgets/resend_code_section.dart';
 import 'package:courier_app/features/auth/forget_password/presentation/widgets/reset_password_description.dart';
@@ -46,7 +45,6 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkScaffoldBackgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(

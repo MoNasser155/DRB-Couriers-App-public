@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'app_colors.dart';
+import 'app_text_styles.dart';
 
 class AppTheme {
   static const double _defaultRadius = 12.0;
@@ -18,7 +19,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: scheme,
       fontFamily: Styles.fontFamily,
-      //  appBarTheme: _appBarTheme(scheme),
+      appBarTheme: _appBarTheme(scheme),
       inputDecorationTheme: _inputDecorationTheme(
         fillColor: scheme.surface,
         borderColor: scheme.secondary,
@@ -163,33 +164,33 @@ class AppTheme {
   );
 
   // dart
-  // static AppBarTheme _appBarTheme(ColorScheme colorScheme) {
-  //   final isDarkBackground =
-  //       ThemeData.estimateBrightnessForColor(colorScheme.surface) ==
-  //       Brightness.dark;
-  //
-  //   return AppBarTheme(
-  //     systemOverlayStyle: SystemUiOverlayStyle(
-  //       statusBarIconBrightness:
-  //           isDarkBackground ? Brightness.light : Brightness.dark,
-  //       statusBarBrightness:
-  //           isDarkBackground ? Brightness.dark : Brightness.light,
-  //     ),
-  //     toolbarHeight: kToolbarHeight, // use default height instead of 0
-  //     backgroundColor: Colors.transparent,
-  //     titleTextStyle: Styles.textStyle22.copyWith(
-  //       color: colorScheme.onPrimaryContainer,
-  //       fontWeight: FontWeight.w600,
-  //       fontFamily: Styles.fontFamily,
-  //     ),
-  //     elevation: 0,
-  //
-  //     scrolledUnderElevation: 0,
-  //     centerTitle: true,
-  //     actionsIconTheme: IconThemeData(color: colorScheme.onPrimaryContainer),
-  //     iconTheme: IconThemeData(color: colorScheme.onPrimaryContainer),
-  //   );
-  // }
+  static AppBarTheme _appBarTheme(ColorScheme colorScheme) {
+    final isDarkBackground =
+        ThemeData.estimateBrightnessForColor(colorScheme.surface) ==
+        Brightness.dark;
+
+    return AppBarTheme(
+      toolbarHeight: 56,
+      systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarIconBrightness:
+            isDarkBackground ? Brightness.light : Brightness.dark,
+        statusBarBrightness:
+            isDarkBackground ? Brightness.dark : Brightness.light,
+      ),
+      surfaceTintColor: Colors.transparent,
+      backgroundColor:
+          isDarkBackground
+              ? AppColors.darkScaffoldBackgroundColor
+              : AppColors.grey100,
+      titleTextStyle: AppTextStyles.avenir14Regular,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      centerTitle: true,
+      toolbarTextStyle: AppTextStyles.appBarTextStyle,
+      actionsIconTheme: IconThemeData(color: colorScheme.onPrimaryContainer),
+      iconTheme: IconThemeData(color: colorScheme.onPrimaryContainer),
+    );
+  }
 
   static InputDecorationTheme _inputDecorationTheme({
     required Color fillColor,

@@ -1,4 +1,6 @@
+import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../core/constants/app_values.dart';
 import '../../../data/models/bottom_sheet_model.dart';
 import 'tap_icon.dart';
@@ -31,6 +33,7 @@ class TabItem extends StatelessWidget {
           children: [
             TabIcon(icon: config.icon, isSelected: isSelected),
             TabLabel(label: config.label, isSelected: isSelected),
+            verticalSpace(2.h),
           ],
         ),
       ),
