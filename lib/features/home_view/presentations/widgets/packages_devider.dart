@@ -8,8 +8,8 @@ class PackagesDevider extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Divider(
       thickness: 1,
-      endIndent: 4,
-      indent: 6,
+      endIndent: 14,
+      indent: 13,
       color: AppColors.primaryColor,
     );
   }

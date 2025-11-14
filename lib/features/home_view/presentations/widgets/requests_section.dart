@@ -8,6 +8,8 @@ class RequestsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       separatorBuilder: (context, index) => PackagesDevider(),
       itemCount: 5,
       itemBuilder: (context, index) => RequestCard(),
