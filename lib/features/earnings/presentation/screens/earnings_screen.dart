@@ -1,4 +1,5 @@
 import 'package:courier_app/features/earnings/presentation/widgets/balance_card.dart';
+import 'package:courier_app/features/earnings/presentation/widgets/custom_app_bar_with_divider.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/date_range_selector.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/info_row.dart';
 import 'package:courier_app/features/earnings/presentation/widgets/earnings_shimmer.dart';
@@ -22,16 +23,7 @@ class EarningsScreen extends StatelessWidget {
       },
       child: Scaffold(
         backgroundColor: Colors.white,
-        appBar: AppBar(
-          title: Text('Earnings', style: TextStyle(fontSize: 14.sp)),
-          centerTitle: false,
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(1),
-            child: Divider(height: 1, color: Colors.grey[300]),
-          ),
-        ),
+        appBar: const CustomAppBarWithDivider(title: 'Earnings'),
         body: Column(
           children: [
             Expanded(
