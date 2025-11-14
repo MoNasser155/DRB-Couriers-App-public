@@ -18,4 +18,6 @@ class Routes {
   static const documentsScreen = '/documents';
   static const supportScreen = '/support';
   static const String mainView = '/mainView';
+
+  static const String editDocumentScreen = '/editDocument';
 }

@@ -9,6 +9,7 @@ import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/support_view.dart';
 import 'package:flutter/material.dart';
 import '../../features/profile/presentation/screens/documents_view.dart';
+import '../../features/profile/presentation/screens/edit_document_screen.dart';
 import '../../features/profile/presentation/screens/profile_view.dart';
 import '../../features/profile/presentation/screens/settings_view.dart';
 import '../languages/local_keys.g.dart';
@@ -36,6 +37,13 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const SettingsView());
       case Routes.documentsScreen:
         return MaterialPageRoute(builder: (_) => const DocumentsView());
+      case Routes.editDocumentScreen:
+        return MaterialPageRoute(
+          builder: (_) {
+            final title = settings.arguments as String;
+            return EditDocumentScreen(title: title);
+          },
+        );
       default:
         return MaterialPageRoute(
           builder:

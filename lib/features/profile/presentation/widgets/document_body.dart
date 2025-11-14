@@ -19,20 +19,18 @@ class DocumentsBody extends StatelessWidget {
             icon: Assets.iconsIdCard1,
             title: 'ID Card',
             isVerified: true,
-            onTap: () {},
           ),
           16.h.boxH,
           DocumentItem(
             icon: Assets.iconsIdCard2,
             title: 'Driver License',
             isVerified: false,
-            onTap: () {},
           ),
           16.h.boxH,
           DocumentItem(
             icon: Assets.iconsTaxDocumentIcon,
             title: 'Tax Number',
-            onTap: () {},
+
             isVerified: false,
           ),
         ],
