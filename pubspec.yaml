@@ -47,6 +47,8 @@ dependencies:
   flutter_svg: ^2.2.2
   # for watching changes in files and directories.
   watcher: ^1.1.4
+  # star reting
+  flutter_rating: ^2.0.2
 
 
 

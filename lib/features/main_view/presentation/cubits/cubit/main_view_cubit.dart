@@ -1,5 +1,6 @@
 import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
+import 'package:courier_app/features/package_request/presentation/screens/package_request_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/profile_view.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
@@ -21,8 +22,8 @@ class MainViewCubit extends Cubit<MainViewState> {
 
   // screen list
   List<Widget> get screens => [
-    HomeScreen(),
-    const Center(child: Text('Packages')),
+    const HomeScreen(),
+    const PackageRequestScreen(),
     const Center(child: Text('Orders')),
     const Center(child: Text('Earnings')),
     // const Center(child: Text('Profile')),
