@@ -1,12 +1,12 @@
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/features/auth/forget_password/presentation/forget_password_screen.dart';
-import 'package:courier_app/features/auth/login/presentation/login_screen.dart';
 import 'package:courier_app/features/auth/login/presentation/screens/login_screen.dart';
 import 'package:courier_app/features/auth/sign_up/presentation/screens/sign_up_screen.dart';
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/support_view.dart';
+import 'package:courier_app/features/profile/presentation/screens/edit_profile_view.dart';
 import 'package:flutter/material.dart';
 import '../../features/profile/presentation/screens/documents_view.dart';
 import '../../features/profile/presentation/screens/edit_document_screen.dart';
@@ -44,6 +44,8 @@ class AppRoutes {
             return EditDocumentScreen(title: title);
           },
         );
+      case Routes.editProfileScreen:
+        return MaterialPageRoute(builder: (_) => const EditProfileView());
       default:
         return MaterialPageRoute(
           builder:
