@@ -67,7 +67,7 @@ class DateRangeSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     final effectiveButtonSize = visualButtonSize ?? 35.w;
     final effectivePadding = touchPadding ?? EdgeInsets.all(4.w);
-    
+
     final effectiveTextStyle =
         textStyle ??
         TextStyle(
