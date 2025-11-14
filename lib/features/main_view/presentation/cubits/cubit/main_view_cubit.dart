@@ -1,3 +1,7 @@
+import 'package:courier_app/core/constants/app_assets.dart';
+import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
+import 'package:courier_app/features/package_request/presentation/screens/package_request_screen.dart';
+import 'package:courier_app/features/profile/presentation/screens/profile_view.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,11 +21,21 @@ class MainViewCubit extends Cubit<MainViewState> {
   // }
 
   // screen list
-  List<Widget> get screens => [SizedBox()];
+  List<Widget> get screens => [
+    const HomeScreen(),
+    const PackageRequestScreen(),
+    const Center(child: Text('Orders')),
+    const Center(child: Text('Earnings')),
+    const ProfileView(),
+  ];
 
   // bottom sheet taps list
   List<BottomSheetModel> get tabs => [
-    // BottomSheetModel(icon: AppIcons.home, label: LocaleKeys.home),
+    BottomSheetModel(icon: Assets.iconsHome, label: 'Home'),
+    BottomSheetModel(icon: Assets.iconsPackages, label: 'Packages'),
+    BottomSheetModel(icon: Assets.iconsOrders, label: 'Orders'),
+    BottomSheetModel(icon: Assets.iconsEarnings, label: 'Earnings'),
+    BottomSheetModel(icon: Assets.iconsProfile, label: 'Profile'),
   ];
 
   void onTabPressed(int index) {

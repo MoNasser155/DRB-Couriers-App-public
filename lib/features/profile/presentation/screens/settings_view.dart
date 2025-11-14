@@ -1,4 +1,3 @@
-import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/features/profile/presentation/widgets/settings_body.dart';
 import 'package:flutter/material.dart';
 
@@ -11,7 +10,7 @@ class SettingsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'Settings', showBackButton: true),
-      backgroundColor: AppColors.darkScaffoldBackgroundColor,
+      //appBar: AppBar(title: Text('Settings')),
       body: SettingsBody(),
     );
   }

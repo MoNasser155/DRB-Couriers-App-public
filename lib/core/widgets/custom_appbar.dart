@@ -1,7 +1,6 @@
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -18,30 +17,28 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: AppColors.darkScaffoldBackgroundColor,
-      leading:
+      automaticallyImplyLeading: false,
+      title: Row(
+        children: [
           showBackButton
-              ? IconButton(
-                onPressed: () {
+              ? InkWell(
+                onTap: () {
                   Navigator.pop(context);
                 },
-                icon: const Icon(
-                  Icons.arrow_back_ios,
-                  color: AppColors.grey400,
+                child: const Icon(
+                  Icons.arrow_back_ios_rounded,
+                  color: AppColors.primaryColor,
                 ),
               )
               : SizedBox(),
-      title:
+          Spacer(),
           title.isNotEmpty
-              ? Text(
-                title,
-                style: AppTextStyles.avenir24Bold.copyWith(
-                  color: AppColors.grey400,
-                  fontSize: 18.sp,
-                ),
-              )
+              ? Text(title, style: AppTextStyles.appBarTextStyle)
               : SizedBox(),
-      actions: actions,
+          Spacer(),
+          actions != null ? Row(children: actions!) : const SizedBox(width: 24),
+        ],
+      ),
     );
   }
 

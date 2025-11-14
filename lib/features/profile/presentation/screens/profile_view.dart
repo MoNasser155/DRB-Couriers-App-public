@@ -1,6 +1,4 @@
-import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:flutter/material.dart';
-
 import '../widgets/profile_body.dart';
 
 class ProfileView extends StatelessWidget {
@@ -9,7 +7,6 @@ class ProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkScaffoldBackgroundColor,
       body: ProfileBody(),
     );
   }

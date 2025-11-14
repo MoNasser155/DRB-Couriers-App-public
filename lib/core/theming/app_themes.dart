@@ -1,10 +1,10 @@
 import 'package:courier_app/core/theming/app_styles.dart';
 import 'package:courier_app/core/constants/app_values.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'app_colors.dart';
+import 'app_text_styles.dart';
 
 class AppTheme {
   static const double _defaultRadius = 12.0;
@@ -99,6 +99,37 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: radius),
       ),
+      expansionTileTheme: ExpansionTileThemeData(
+        backgroundColor: scheme.surface,
+        collapsedBackgroundColor: scheme.surface,
+        collapsedIconColor: scheme.primary,
+        iconColor: scheme.primary,
+        textColor: scheme.onSurface,
+        collapsedTextColor: scheme.onSurface,
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(
+            color: scheme.outline.withValues(alpha: 0.2),
+            width: 1,
+          ),
+        ),
+        collapsedShape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(
+            color: scheme.outline.withValues(alpha: 0.1),
+            width: 1,
+          ),
+        ),
+        tilePadding: EdgeInsets.symmetric(
+          horizontal: AppPadding.p16.w,
+          vertical: AppPadding.p8.h,
+        ),
+        childrenPadding: EdgeInsets.symmetric(
+          horizontal: AppPadding.p16.w,
+          vertical: AppPadding.p12.h,
+        ),
+        expandedAlignment: Alignment.centerLeft,
+      ),
     );
   }
 
@@ -131,28 +162,30 @@ class AppTheme {
     error: AppColors.errorColor,
   );
 
+  // dart
   static AppBarTheme _appBarTheme(ColorScheme colorScheme) {
     final isDarkBackground =
         ThemeData.estimateBrightnessForColor(colorScheme.surface) ==
         Brightness.dark;
 
     return AppBarTheme(
+      toolbarHeight: 56,
       systemOverlayStyle: SystemUiOverlayStyle(
         statusBarIconBrightness:
             isDarkBackground ? Brightness.light : Brightness.dark,
         statusBarBrightness:
             isDarkBackground ? Brightness.dark : Brightness.light,
       ),
-      toolbarHeight: 0,
-      backgroundColor: Colors.transparent,
-      titleTextStyle: Styles.textStyle22.copyWith(
-        color: colorScheme.onPrimaryContainer,
-        fontWeight: FontWeight.w600,
-        fontFamily: Styles.fontFamily,
-      ),
+      surfaceTintColor: Colors.transparent,
+      backgroundColor:
+          isDarkBackground
+              ? AppColors.darkScaffoldBackgroundColor
+              : AppColors.grey100,
+      titleTextStyle: AppTextStyles.avenir14Regular,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: true,
+      toolbarTextStyle: AppTextStyles.appBarTextStyle,
       actionsIconTheme: IconThemeData(color: colorScheme.onPrimaryContainer),
       iconTheme: IconThemeData(color: colorScheme.onPrimaryContainer),
     );

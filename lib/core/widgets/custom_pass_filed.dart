@@ -8,13 +8,16 @@ class PassFieldWithLabel extends StatefulWidget {
     this.validate,
     this.controller,
     this.removeInit = false,
+    this.enabeledBorder,
+    this.iconColor,
   });
-  
-  
+
   final String? hint;
   final String? Function(String?)? validate;
   final TextEditingController? controller;
   final bool removeInit;
+  final Color? enabeledBorder;
+  final Color? iconColor;
 
   @override
   State<PassFieldWithLabel> createState() => _PassFieldWithLabelState();
@@ -33,16 +36,17 @@ class _PassFieldWithLabelState extends State<PassFieldWithLabel> {
       validate: widget.validate,
       isHidden: hidden,
       inputType: TextInputType.visiblePassword,
+      enabeledBorder: widget.enabeledBorder,
       suffix: IconButton(
         onPressed: () {
           setState(() {
             hidden = !hidden;
           });
         },
-        icon:
-            hidden
-                ? Icon(Icons.visibility_outlined, color: Colors.grey)
-                : Icon(Icons.visibility_off_outlined, color: Colors.grey),
+        icon: Icon(
+          hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+          color: widget.iconColor ?? Colors.grey,
+        ),
       ),
     );
   }

@@ -16,9 +16,7 @@ class SignUpInfoSection extends StatelessWidget {
           child: PageView(
             controller: cubit.pageController,
             onPageChanged: cubit.onPageChanged,
-            physics: const AlwaysScrollableScrollPhysics(
-              parent: BouncingScrollPhysics(),
-            ),
+            physics: const NeverScrollableScrollPhysics(),
             children: cubit.signUpPages,
           ),
         );
