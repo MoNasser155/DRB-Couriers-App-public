@@ -10,7 +10,6 @@ class SettingsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'Settings', showBackButton: true),
-      //appBar: AppBar(title: Text('Settings')),
       body: SettingsBody(),
     );
   }
