@@ -56,19 +56,26 @@ class SignUpCubit extends Cubit<SignUpState> {
   }
 
   void nextPage(BuildContext context) {
-    if (state.currentPage < signUpPages.length - 1) {
+    if (state.currentPage < signUpPages.length) {
       if (state.currentPage == 0) {
         if (!personalInfoFormKey.currentState!.validate()) return;
-      }
-      if (state.currentPage == 1) {
+        changePage(1);
+      } else if (state.currentPage == 1) {
         if (!vehicleDocsFormKey.currentState!.validate()) return;
-      }
-      if (state.currentPage == 2) {
+        if (state.vehicleType == null) {
+          return showErrorSnackBar(context, 'Please select vehicle type');
+        }
+        changePage(2);
+      } else if (state.currentPage == 2) {
         if (!personalDocsFormKey.currentState!.validate()) return;
+        if (!state.isAcceptTerms) {
+          return showErrorSnackBar(
+            context,
+            'Please accept terms and conditions',
+          );
+        }
+        signUp(context);
       }
-      changePage(state.currentPage + 1);
-    } else {
-      signUp(context);
     }
   }
 
@@ -86,6 +93,10 @@ class SignUpCubit extends Cubit<SignUpState> {
     emit(state.copyWith(vehicleType: vehicleType));
   }
 
+  void toggleAcceptTerms() {
+    emit(state.copyWith(isAcceptTerms: !state.isAcceptTerms));
+  }
+
   SignUpParams signUpParams() {
     return SignUpParams(
       username: usernameController.text,
@@ -96,7 +107,7 @@ class SignUpCubit extends Cubit<SignUpState> {
       role: UserType.courier,
       nationalID: nationalIdController.text,
       nationalIDImageUrl: 'nationalIDImageUrl',
-      vehicleType: state.vehicleType,
+      vehicleType: state.vehicleType!,
       vehicleNumber: 'vehicleNumber',
       licenseNumber: licenseNumberController.text,
       licenseImageUrl: 'licenseImageUrl',

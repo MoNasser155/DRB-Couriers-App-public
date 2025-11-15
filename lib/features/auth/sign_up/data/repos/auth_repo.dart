@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:convert';
 import 'package:courier_app/core/errors/failures.dart';
@@ -55,19 +53,16 @@ class AuthRepoImpl implements AuthRepo {
         totalEarnings: 0,
       );
       final addUserResult = await addUser(userModel: userModel);
-      log('========================${userModel.toFireStore().toString()}');
+
       return addUserResult.fold(
         (failure) {
-          log(failure.message);
           return Left(failure);
         },
         (_) {
-          log('User added successfully');
           return Right(credential.user!);
         },
       );
     } catch (e, stack) {
-      log(e.toString());
       return Left(FirebaseFailure.from(e, stack));
     }
   }

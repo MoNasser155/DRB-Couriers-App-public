@@ -16,6 +16,9 @@ class SignUpPersonalDocs extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: AppPadding.pf20),
       child: BlocBuilder<SignUpCubit, SignUpState>(
+        buildWhen: (previous, current) {
+          return previous.currentPage != current.currentPage;
+        },
         builder: (context, state) {
           final cubit = SignUpCubit.get(context);
           return Form(
@@ -53,7 +56,11 @@ class SignUpPersonalDocs extends StatelessWidget {
                   title: 'Upload license paper',
                   onTap: () {},
                 ),
-                TermsCondCheckBox(onChanged: (val) {}),
+                TermsCondCheckBox(
+                  onChanged: (val) {
+                    cubit.toggleAcceptTerms();
+                  },
+                ),
               ],
             ),
           );

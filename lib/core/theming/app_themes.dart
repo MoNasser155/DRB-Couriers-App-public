@@ -65,6 +65,7 @@ class AppTheme {
       ),
       buttonTheme: ButtonThemeData(
         shape: RoundedRectangleBorder(borderRadius: radius),
+        alignedDropdown: true,
         buttonColor: scheme.primary,
         padding: EdgeInsets.symmetric(
           horizontal: AppPadding.p16.w,
@@ -96,9 +97,9 @@ class AppTheme {
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.darkScaffoldBackgroundColor,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: radius),
+        // shape: RoundedRectangleBorder(borderRadius: radius),
       ),
       expansionTileTheme: ExpansionTileThemeData(
         backgroundColor: scheme.surface,
