@@ -16,6 +16,9 @@ abstract class LocaleKeys {
   static const String _pleaseEnterAValidCardNumber = 'please_enter_a_valid_card_number';
   static String get pleaseEnterAValidCardNumber => _pleaseEnterAValidCardNumber.tr();
 
+  static const String _pleaseEnterAValidNationalId = 'please_enter_a_valid_national_id';
+  static String get pleaseEnterAValidNationalId => _pleaseEnterAValidNationalId.tr();
+
   static const String _pleaseEnterYourEmail = 'please_enter_your_email';
   static String get pleaseEnterYourEmail => _pleaseEnterYourEmail.tr();
 
