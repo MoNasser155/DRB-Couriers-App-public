@@ -93,12 +93,13 @@ class NotificationScreenBody extends StatelessWidget {
                 size: 15.sp,
               ),
             ),
+            verticalSpace(12),
             NotificationDetails(
               time: '5 hours ago',
               title: 'Package Delivered',
               subtitle:
                   'Your package PKG-2024-11-14-0847 has been successfully delivered to the recipient.',
-              isRead: true,
+              isRead: false,
               icon: Icon(Icons.check_circle_outline, color: Color(0xff00c896)),
             ),
           ],
