@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/routing/routes.dart';
+import '../../../../core/widgets/custom_list_tile.dart';
 
 class DocumentItem extends StatelessWidget {
   final String icon;
@@ -17,14 +18,12 @@ class DocumentItem extends StatelessWidget {
     super.key,
     required this.icon,
     required this.title,
-
     required this.isVerified,
   });
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      tileColor: AppColors.grey300,
+    return CustomListTile(
       onTap: () {
         Navigator.pushNamed(
           context,
@@ -32,13 +31,12 @@ class DocumentItem extends StatelessWidget {
           arguments: title,
         );
       },
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
-      contentPadding: context.symmetric(horizontal: 16.w, vertical: 8.h),
       leading: SvgPicture.asset(icon, width: 32.w, height: 32.h),
-      title: Text(
-        title,
-        style: AppTextStyles.avenir16Regular.copyWith(color: AppColors.grey700),
-      ),
+      title: title,
+      backgroundColor: AppColors.darkSurface,
+      padding: context.all(16),
+
+      titleStyle: AppTextStyles.avenir16Regular,
       trailing: SvgPicture.asset(
         isVerified ? Assets.iconsVerified : Assets.iconsWarning,
         width: 24.w,

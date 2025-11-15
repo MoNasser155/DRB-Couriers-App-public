@@ -1,9 +1,8 @@
-import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/theming/app_colors.dart';
+import '../../../../core/widgets/custom_list_tile.dart';
 
 class ProfileMenuItem extends StatelessWidget {
   final IconData icon;
@@ -21,26 +20,14 @@ class ProfileMenuItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        ListTile(
-          onTap: onTap,
-          enabled: enabled ?? true,
-          hoverColor: AppColors.primaryColor.withValues(alpha: 0.1),
-          splashColor: AppColors.primaryColor.withValues(alpha: 0.2),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8.r),
-          ),
-          contentPadding: context.symmetric(horizontal: 10.w, vertical: 3.h),
-          leading: Icon(icon, color: AppColors.icons, size: 24.sp),
-          title: Text(
-            titleKey,
-            style: AppTextStyles.avenir16Regular.copyWith(
-              color: AppColors.icons,
-            ),
-          ),
-        ),
-      ],
+    return CustomListTile(
+      icon: icon,
+      title: titleKey,
+      onTap: enabled == true ? onTap : null,
+      titleStyle: AppTextStyles.avenir16Regular.copyWith(
+        color: AppColors.icons,
+      ),
+      dense: true,
     );
   }
 }
