@@ -19,7 +19,7 @@ class ProfileBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
-        padding: context.symmetric(horizontal: 20.w, vertical: 40.h),
+        padding: context.symmetric(horizontal: 20.w, vertical: 35.h),
         child: Column(
           children: [
             ProfileAvatar(firstName: 'Nourhan', lastName: 'Ayman'),
@@ -59,6 +59,13 @@ class ProfileBody extends StatelessWidget {
               },
             ),
             ProfileMenuItem(
+              icon: Icons.password_sharp,
+              titleKey: 'change password',
+              onTap: () {
+                context.pushNamed(Routes.changePasswordScreen);
+              },
+            ),
+            ProfileMenuItem(
               titleKey: 'Payments',
               icon: Icons.payment_outlined,
               onTap: () {
@@ -94,13 +101,7 @@ class ProfileBody extends StatelessWidget {
                 context.pushNamed(Routes.termsAndConditionsScreen);
               },
             ),
-            ProfileMenuItem(
-              titleKey: 'Invite Friends',
-              icon: Icons.group_add_outlined,
-              enabled: false,
-              onTap: () {},
-            ),
-            20.h.boxH,
+            10.h.boxH,
             AppTextButton(
               buttonText: 'logo out',
               onPressed: () {},
