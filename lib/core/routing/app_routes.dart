@@ -4,7 +4,9 @@ import 'package:courier_app/features/auth/login/presentation/screens/login_scree
 import 'package:courier_app/features/auth/sign_up/presentation/screens/sign_up_screen.dart';
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
+import 'package:courier_app/features/notification_screen/presentation/screens/notification_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
+import 'package:courier_app/features/package_details/presentation/screens/package_details_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/change_password_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/support_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/terms_and_conditions_screen.dart';
@@ -28,6 +30,11 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const MainViewScreen());
       case Routes.homeScreen:
         return MaterialPageRoute(builder: (_) => const HomeScreen());
+      case Routes.packageDetailsScreen:
+        return MaterialPageRoute(builder: (_) => const PackageDetailsScreen());
+
+      case Routes.notificationsScreen:
+        return MaterialPageRoute(builder: (_) => const NotificationScreen());
       case Routes.registerScreen:
         return MaterialPageRoute(builder: (_) => const SignUpScreen());
       case Routes.forgetPasswordScreen:

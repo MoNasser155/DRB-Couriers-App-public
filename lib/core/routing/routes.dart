@@ -7,6 +7,8 @@ class Routes {
   static const String forgetPasswordScreen = '/forgetPassword';
   static const String settingsScreen = '/settings';
   static const String accountScreen = '/account';
+  static const String notificationsScreen = '/notifications';
+  static const String packageDetailsScreen = '/ packageDetails';
 
   static const editProfileScreen = '/editProfile';
   static const vehicleInfoScreen = '/vehicleInfo';
