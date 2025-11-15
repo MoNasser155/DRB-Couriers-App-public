@@ -31,6 +31,17 @@ dependencies:
   shared_preferences: null
   url_launcher: ^6.3.2
   watcher: ^1.1.4
+  # Freezed + JSON annotations for generated immutable models
+  freezed_annotation: ^2.3.2
+  json_annotation: ^4.8.1
+  # for skeleton loading effect.
+  skeletonizer: ^2.1.0+1
+  # for charts.
+  fl_chart: ^0.69.0
+  # star reting
+  flutter_rating: ^2.0.2
+
+
 
 dev_dependencies:
   # for generating launcher icons.
@@ -39,6 +50,10 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  # Code generation for Freezed models
+  build_runner: ^2.4.6
+  freezed: ^2.3.2
+  json_serializable: ^6.6.1
 
 flutter_launcher_icons:
   android: "launcher_icon"

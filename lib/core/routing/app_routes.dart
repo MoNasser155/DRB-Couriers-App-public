@@ -3,14 +3,18 @@ import 'package:courier_app/features/auth/forget_password/presentation/forget_pa
 import 'package:courier_app/features/auth/login/presentation/screens/login_screen.dart';
 import 'package:courier_app/features/auth/sign_up/presentation/screens/sign_up_screen.dart';
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
+import 'package:courier_app/features/earnings/presentation/screens/earnings_screen.dart';
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
+import 'package:courier_app/features/payment/presentation/screens/payment_method_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/change_password_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/support_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/terms_and_conditions_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/edit_profile_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/vehicle_info_view.dart';
 import 'package:flutter/material.dart';
+import '../../features/earnings/data/models/earnings_summary_model.dart';
+import '../../features/earnings/presentation/screens/earinings_details_screen.dart';
 import '../../features/profile/presentation/screens/documents_view.dart';
 import '../../features/profile/presentation/screens/edit_document_screen.dart';
 import '../../features/profile/presentation/screens/profile_view.dart';
@@ -34,10 +38,37 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const ForgetPasswordScreen());
       case Routes.profileScreen:
         return MaterialPageRoute(builder: (_) => const ProfileView());
+      case Routes.earningsScreen:
+        return MaterialPageRoute(builder: (_) => const EarningsScreen());
+      case Routes.earningsDetailsScreen:
+        final args = settings.arguments as Map<String, dynamic>?;
+        if (args != null) {
+          return MaterialPageRoute(
+            builder:
+                (_) => EarningsDetailsScreen(
+                  startDate: args['startDate'] as DateTime,
+                  endDate: args['endDate'] as DateTime,
+                  currentBalance: args['currentBalance'] as double,
+                  deliveries: args['deliveries'] as int,
+                  readableTime: args['readableTime'] as String,
+                  dailyEarnings: args['dailyEarnings'] as List<DailyEarnings>,
+                ),
+          );
+        }
+        return MaterialPageRoute(
+          builder:
+              (_) => Scaffold(
+                body: Center(
+                  child: Text('Invalid arguments for EarningsDetailsScreen'),
+                ),
+              ),
+        );
       case Routes.supportScreen:
         return MaterialPageRoute(builder: (_) => const SupportView());
       case Routes.settingsScreen:
         return MaterialPageRoute(builder: (_) => const SettingsView());
+      case Routes.paymentMethodsScreen:
+        return MaterialPageRoute(builder: (_) => const PaymentMethodView());
       case Routes.documentsScreen:
         return MaterialPageRoute(builder: (_) => const DocumentsView());
       case Routes.termsAndConditionsScreen:
