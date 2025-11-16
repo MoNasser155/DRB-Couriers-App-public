@@ -1,3 +1,4 @@
+import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -14,10 +15,15 @@ class RequestHeader extends StatelessWidget {
           'Available requests',
           style: AppTextStyles.avenir14Bold.copyWith(color: AppColors.white),
         ),
-        Text(
-          "View all",
-          style: AppTextStyles.avenir12Medium.copyWith(
-            color: AppColors.primaryColor,
+        GestureDetector(
+          onTap: () {
+            Navigator.pushNamed(context, Routes.packageScreen);
+          },
+          child: Text(
+            "View all",
+            style: AppTextStyles.avenir12Medium.copyWith(
+              color: AppColors.primaryColor,
+            ),
           ),
         ),
       ],

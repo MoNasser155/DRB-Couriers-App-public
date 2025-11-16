@@ -1,18 +1,39 @@
 import 'package:courier_app/features/home_view/presentations/widgets/devider.dart';
+import 'package:courier_app/features/packages_screen/presentation/cubits/get_all_packages_cubit/get_all_packages_cubit.dart';
 import 'package:courier_app/features/packages_screen/presentation/widgets/package_card.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class RequestsSection extends StatelessWidget {
   const RequestsSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      separatorBuilder: (context, index) => Devider(),
-      itemCount: 5,
-      itemBuilder: (context, index) => PackageCard(),
+    return BlocBuilder<GetAllPackagesCubit, GetAllPackagesState>(
+      builder: (context, state) {
+        if (state is GetAllPackagesLoading) {
+          return const Center(child: CircularProgressIndicator());
+        } else if (state is GetAllPackagesError) {
+          return Center(child: Text(state.message));
+        } else if (state is GetAllPackagesSuccess) {
+          final packages = state.packages;
+          if (state.packages.isEmpty) {
+            return const Center(child: Text('No requests found'));
+          }
+          final firstThree =
+              packages.length > 3 ? packages.sublist(0, 3) : packages;
+          return ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            separatorBuilder: (context, index) => Devider(),
+            itemCount: firstThree.length,
+            itemBuilder:
+                (context, index) =>
+                    PackageCard(packageEntity: firstThree[index]),
+          );
+        }
+        return const SizedBox.shrink();
+      },
     );
   }
 }

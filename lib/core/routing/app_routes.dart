@@ -7,6 +7,8 @@ import 'package:courier_app/features/main_view/presentation/screens/main_view_sc
 import 'package:courier_app/features/notification_screen/presentation/screens/notification_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:courier_app/features/package_details/presentation/screens/package_details_screen.dart';
+import 'package:courier_app/features/package_request/presentation/screens/package_request_screen.dart';
+import 'package:courier_app/features/packages_screen/data/repos/package_repo_impl.dart';
 import 'package:courier_app/features/packages_screen/presentation/screens/package_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/change_password_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/support_view.dart';
@@ -30,11 +32,18 @@ class AppRoutes {
       case Routes.mainView:
         return MaterialPageRoute(builder: (_) => const MainViewScreen());
       case Routes.homeScreen:
-        return MaterialPageRoute(builder: (_) => const HomeScreen());
+        return MaterialPageRoute(
+          builder: (_) => HomeScreen(packageRepo: PackageRepoImpl()),
+        );
       case Routes.packageDetailsScreen:
         return MaterialPageRoute(builder: (_) => const PackageDetailsScreen());
       case Routes.packageScreen:
-        return MaterialPageRoute(builder: (_) => const PackageScreen());
+        return MaterialPageRoute(
+          builder: (_) => PackageScreen(packageRepo: PackageRepoImpl()),
+        );
+
+      case Routes.packageRequestScreen:
+        return MaterialPageRoute(builder: (_) => const PackageRequestScreen());
 
       case Routes.notificationsScreen:
         return MaterialPageRoute(builder: (_) => const NotificationScreen());
