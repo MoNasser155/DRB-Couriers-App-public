@@ -34,6 +34,7 @@ class PackageRequestScreenBody extends StatelessWidget {
           Spacer(flex: 3),
           ButtonsSection(),
           Spacer(flex: 1),
+          verticalSpace(kBottomNavigationBarHeight * 1.7),
         ],
       ),
     );

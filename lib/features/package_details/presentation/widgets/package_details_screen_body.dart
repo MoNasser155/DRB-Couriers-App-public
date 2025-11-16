@@ -27,6 +27,7 @@ class PackageDetailsScreenBody extends StatelessWidget {
             LocationDetailsSection(),
             verticalSpace(12),
             PaymentInfoSection(),
+            verticalSpace(kBottomNavigationBarHeight * 1.7),
           ],
         ),
       ),
