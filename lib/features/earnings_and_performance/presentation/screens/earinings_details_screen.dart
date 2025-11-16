@@ -1,8 +1,8 @@
-import 'package:courier_app/features/earnings/presentation/widgets/custom_app_bar_with_divider.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/widgets/custom_app_bar_with_divider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:courier_app/features/earnings/presentation/widgets/earnings_stat_card.dart';
-import 'package:courier_app/features/earnings/presentation/widgets/earnings_line_chart.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/widgets/earnings_stat_card.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/widgets/earnings_line_chart.dart';
 import 'package:intl/intl.dart';
 import '../../data/models/earnings_summary_model.dart';
 
@@ -25,7 +25,7 @@ class EarningsDetailsScreen extends StatelessWidget {
   });
 
   String _formatDateRange() {
-    final formatter = DateFormat('MMM d');
+    final formatter = DateFormat('MMM d', 'en_US');
     return '${formatter.format(startDate)} - ${formatter.format(endDate)}';
   }
 
@@ -34,8 +34,8 @@ class EarningsDetailsScreen extends StatelessWidget {
       final date = earning.date;
       return DailyChartData(
         date: date.day.toString(),
-        dayName: DateFormat('E').format(date), // Mon, Tue, etc.
-        monthName: DateFormat('MMM').format(date), // Jan, Feb, etc.
+        dayName: DateFormat('E', 'en_US').format(date), // Mon, Tue, etc.
+        monthName: DateFormat('MMM', 'en_US').format(date), // Jan, Feb, etc.
         amount: earning.amount,
         deliveries: earning.deliveries,
       );

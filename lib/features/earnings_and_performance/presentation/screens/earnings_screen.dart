@@ -1,10 +1,10 @@
-import 'package:courier_app/features/earnings/presentation/widgets/earnings_shimmer.dart';
-import 'package:courier_app/features/earnings/presentation/widgets/earnings_content.dart';
-import 'package:courier_app/features/earnings/presentation/widgets/earnings_tab_bar.dart';
-import 'package:courier_app/features/earnings/presentation/cubit/earnings_cubit.dart';
-import 'package:courier_app/features/earnings/data/repositories/earnings_repository_impl.dart';
-import 'package:courier_app/features/earnings/presentation/cubit/earnings_state.dart';
-import 'package:courier_app/features/earnings/presentation/screens/performance_screen.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/widgets/earnings_shimmer.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/widgets/earnings_content.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/widgets/earnings_tab_bar.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/cubit/earnings_cubit.dart';
+import 'package:courier_app/features/earnings_and_performance/data/repositories/earnings_repository_impl.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/cubit/earnings_state.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/screens/performance_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

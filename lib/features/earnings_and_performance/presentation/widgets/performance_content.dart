@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../widgets/stat_row.dart';
-import '../widgets/review_item.dart';
+import 'stat_row.dart';
+import 'review_item.dart';
 
 class PerformanceContent extends StatelessWidget {
   final String totalDeliveries;
@@ -79,20 +79,34 @@ class PerformanceContent extends StatelessWidget {
 
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
-          child: Column(
-            children: [
-              for (int i = 0; i < reviews.length; i++) ...[
-                ReviewItem(
-                  name: reviews[i].name,
-                  rating: reviews[i].rating,
-                  comment: reviews[i].comment,
-                  time: reviews[i].time,
-                  showDivider: i != reviews.length - 1,
-                ),
-                if (i != reviews.length - 1) SizedBox(height: 8.h),
-              ],
-            ],
-          ),
+          child:
+              reviews.isEmpty
+                  ? Padding(
+                    padding: EdgeInsets.symmetric(vertical: 20.h),
+                    child: Center(
+                      child: Text(
+                        'No reviews yet',
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          color: Colors.white70,
+                        ),
+                      ),
+                    ),
+                  )
+                  : Column(
+                    children: [
+                      for (int i = 0; i < reviews.length; i++) ...[
+                        ReviewItem(
+                          name: reviews[i].name,
+                          rating: reviews[i].rating,
+                          comment: reviews[i].comment,
+                          time: reviews[i].time,
+                          showDivider: i != reviews.length - 1,
+                        ),
+                        if (i != reviews.length - 1) SizedBox(height: 8.h),
+                      ],
+                    ],
+                  ),
         ),
 
         SizedBox(height: 100.h),

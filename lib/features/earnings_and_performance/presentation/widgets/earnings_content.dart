@@ -1,6 +1,6 @@
-import 'package:courier_app/features/earnings/presentation/widgets/balance_card.dart';
-import 'package:courier_app/features/earnings/presentation/widgets/date_range_selector.dart';
-import 'package:courier_app/features/earnings/presentation/widgets/info_row.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/widgets/balance_card.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/widgets/date_range_selector.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/widgets/info_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
