@@ -3,80 +3,77 @@ description: "A new Flutter project."
 
 publish_to: 'none'
 
-
 version: 1.0.0+1
-
 
 # changed from 3.9.2 to 3.7.0 to work with watcher package for localization
 environment:
   sdk: ^3.7.0
 
 dependencies:
+  # plugin for Firebase Firestore, enabling real-time database.
+  cloud_firestore: ^6.1.0
+  # for icons.
+  cupertino_icons: ^1.0.8
+  # for HTTP requests
+  dio: ^5.4.0
+  easy_localization: ^3.0.8
+  # Equatable for equality checking.
+  equatable: ^2.0.7
+  # plugin for Firebase Auth, enabling authentication.
+  firebase_auth: ^6.1.2
+  # plugin for Firebase Core, enabling connecting to multiple Firebase apps.
+  firebase_core: ^4.2.1
+  # for charts.
+  fl_chart: ^0.69.0
   flutter:
     sdk: flutter
   # State management.
   flutter_bloc: ^9.1.1
-  # Equatable for equality checking.
-  equatable: ^2.0.7
-   # plugin for Firebase Core, enabling connecting to multiple Firebase apps.
-  firebase_core: ^4.2.1
-  # plugin for Firebase Auth, enabling authentication.
-  firebase_auth: ^6.1.2
-  # plugin for Firebase Firestore, enabling real-time database.
-  cloud_firestore: ^6.1.0
-  # for dependency injection.
-  get_it: ^9.0.5
-  # for permission handling.
-  permission_handler:
-  # for adapting screen and font size.
-  flutter_screenutil: ^5.9.3
-  # for localization.
-  intl: ^0.20.2
-  easy_localization: ^3.0.8
+  # for map display
+  flutter_map: ^7.0.2
   # for splash screen.
   flutter_native_splash: ^2.4.7
-  # for icons.
-  cupertino_icons: ^1.0.8
-  # reading and writing simple key-value pairs.
-  shared_preferences:
-  # provides API to store data in secure storage.
-  flutter_secure_storage: ^9.2.4
-  # Flutter plugin for launching a URL.
-  url_launcher: ^6.3.2
-  # An SVG rendering and widget library for Flutter, which allows painting.
-  flutter_svg: ^2.2.2
-  # for watching changes in files and directories.
-  watcher: ^1.1.4
-  # Freezed + JSON annotations for generated immutable models
-  freezed_annotation: ^2.3.2
-  json_annotation: ^4.8.1
-  # for skeleton loading effect.
-  skeletonizer: ^2.1.0+1
-  # for charts.
-  fl_chart: ^0.69.0
   # star reting
   flutter_rating: ^2.0.2
-
-
+  # for adapting screen and font size.
+  flutter_screenutil: ^5.9.3
+  # provides API to store data in secure storage.
+  flutter_secure_storage: ^9.2.4
+  # An SVG rendering and widget library for Flutter, which allows painting.
+  flutter_svg: ^2.2.2
+  # Freezed + JSON annotations for generated immutable models
+  freezed_annotation: ^2.3.2
+  # for dependency injection.
+  get_it: ^9.0.5
+  # for localization.
+  intl: ^0.20.2
+  json_annotation: ^4.8.1
+  latlong2: ^0.9.0
+  # for permission handling.
+  permission_handler: null
+  # reading and writing simple key-value pairs.
+  shared_preferences: null
+  # for skeleton loading effect.
+  skeletonizer: ^2.1.0+1
+  # Flutter plugin for launching a URL.
+  url_launcher: ^6.3.2
+  # for watching changes in files and directories.
+  watcher: ^1.1.4
 
 dev_dependencies:
+  build_runner: ^2.4.6
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-  # for linting and formatting.
-  flutter_lints: ^6.0.0
-  # for generating launcher icons.
-  flutter_launcher_icons: ^0.14.4
-  # Code generation for Freezed models
-  build_runner: ^2.4.6
   freezed: ^2.3.2
   json_serializable: ^6.6.1
+  pretty_dio_logger: ^1.4.0
 
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
   image_path: "assets/images/native_splash.png"
-
-
 
 flutter_assets:
   assets_path: assets/
@@ -84,7 +81,6 @@ flutter_assets:
   filename: app_assets.dart
   field_prefix: null
   ignore_comments: true
-
 
 flutter:
 
@@ -108,8 +104,6 @@ flutter:
           weight: 800
         - asset: assets/fonts/Avenir-Black.ttf
           weight: 900
-
-
 
 flutter_native_splash:
   color: "#092325"

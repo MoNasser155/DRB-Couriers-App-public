@@ -24,8 +24,7 @@ DeliveryLocationModel _$DeliveryLocationModelFromJson(
 /// @nodoc
 mixin _$DeliveryLocationModel {
   String get id => throw _privateConstructorUsedError;
-  String get type =>
-      throw _privateConstructorUsedError; // 'pickup', 'dropoff', 'destination'
+  MarkType get type => throw _privateConstructorUsedError;
   double get latitude => throw _privateConstructorUsedError;
   double get longitude => throw _privateConstructorUsedError;
   String? get address => throw _privateConstructorUsedError;
@@ -51,7 +50,7 @@ abstract class $DeliveryLocationModelCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    String type,
+    MarkType type,
     double latitude,
     double longitude,
     String? address,
@@ -97,7 +96,7 @@ class _$DeliveryLocationModelCopyWithImpl<
                 null == type
                     ? _value.type
                     : type // ignore: cast_nullable_to_non_nullable
-                        as String,
+                        as MarkType,
             latitude:
                 null == latitude
                     ? _value.latitude
@@ -140,7 +139,7 @@ abstract class _$$DeliveryLocationModelImplCopyWith<$Res>
   @useResult
   $Res call({
     String id,
-    String type,
+    MarkType type,
     double latitude,
     double longitude,
     String? address,
@@ -183,7 +182,7 @@ class __$$DeliveryLocationModelImplCopyWithImpl<$Res>
             null == type
                 ? _value.type
                 : type // ignore: cast_nullable_to_non_nullable
-                    as String,
+                    as MarkType,
         latitude:
             null == latitude
                 ? _value.latitude
@@ -233,8 +232,7 @@ class _$DeliveryLocationModelImpl implements _DeliveryLocationModel {
   @override
   final String id;
   @override
-  final String type;
-  // 'pickup', 'dropoff', 'destination'
+  final MarkType type;
   @override
   final double latitude;
   @override
@@ -303,7 +301,7 @@ class _$DeliveryLocationModelImpl implements _DeliveryLocationModel {
 abstract class _DeliveryLocationModel implements DeliveryLocationModel {
   const factory _DeliveryLocationModel({
     required final String id,
-    required final String type,
+    required final MarkType type,
     required final double latitude,
     required final double longitude,
     final String? address,
@@ -317,7 +315,7 @@ abstract class _DeliveryLocationModel implements DeliveryLocationModel {
   @override
   String get id;
   @override
-  String get type; // 'pickup', 'dropoff', 'destination'
+  MarkType get type;
   @override
   double get latitude;
   @override

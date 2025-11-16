@@ -1,5 +1,3 @@
-
-
 import '../languages/local_keys.g.dart';
 
 enum VehicleType {

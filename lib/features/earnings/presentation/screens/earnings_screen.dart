@@ -25,7 +25,7 @@ class EarningsScreen extends StatelessWidget {
       },
       child: Scaffold(
         backgroundColor: Colors.white,
-        appBar: const CustomAppBarWithDivider(title: 'Earnings'),
+        appBar: CustomAppBarWithDivider(title: 'Earnings'),
         body: Column(
           children: [
             Expanded(

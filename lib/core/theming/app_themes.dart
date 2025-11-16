@@ -1,6 +1,7 @@
 import 'package:courier_app/core/theming/app_styles.dart';
 import 'package:courier_app/core/constants/app_values.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'app_colors.dart';
@@ -155,6 +156,8 @@ class AppTheme {
     onPrimary: AppColors.darkOnPrimary,
     secondary: AppColors.secondaryColor,
     onSecondary: AppColors.primaryColor,
+    tertiary: AppColors.tertiaryColor,
+    onTertiary: AppColors.primaryColor,
     primaryContainer: AppColors.darkPrimaryContainer,
     onPrimaryContainer: AppColors.darkOnPrimaryContainer,
     surface: AppColors.darkSurface,

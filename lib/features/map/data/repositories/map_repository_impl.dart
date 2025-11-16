@@ -1,16 +1,7 @@
+import 'package:courier_app/features/map/data/repositories/map_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:latlong2/latlong.dart';
 import '../models/delivery_route_model.dart';
-
-abstract class MapRepository {
-  Future<List<LatLng>> fetchRoute({
-    required LatLng start,
-    required LatLng middle,
-    required LatLng end,
-  });
-
-  Future<DeliveryRouteModel> getDeliveryRoute(String deliveryId);
-}
 
 class MapRepositoryImpl implements MapRepository {
   final Dio _dio;

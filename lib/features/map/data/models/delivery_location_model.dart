@@ -8,7 +8,7 @@ part 'delivery_location_model.g.dart';
 class DeliveryLocationModel with _$DeliveryLocationModel {
   const factory DeliveryLocationModel({
     required String id,
-    required String type, // 'pickup', 'dropoff', 'destination'
+    required MarkType type,
     required double latitude,
     required double longitude,
     String? address,
@@ -23,3 +23,5 @@ class DeliveryLocationModel with _$DeliveryLocationModel {
 extension DeliveryLocationModelX on DeliveryLocationModel {
   LatLng get coordinates => LatLng(latitude, longitude);
 }
+
+enum MarkType { pickup, dropoff, destination }

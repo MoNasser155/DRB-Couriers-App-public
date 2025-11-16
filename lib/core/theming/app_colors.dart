@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color primaryColor = Color(0xff18D387);
-  static const secondaryColor = Color(0xFFBCFB6C);
+  static const primaryColor = Color(0xff18D387);
+  static const secondaryColor = Color(0xFF092325);
+  static const tertiaryColor = Color(0xFFB2DFDB);
 
   static const Color errorColor = Color(0xFFF44336);
   static const Color successColor = Color(0xFF4CAF50);
