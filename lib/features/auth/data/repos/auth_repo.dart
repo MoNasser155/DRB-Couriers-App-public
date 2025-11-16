@@ -1,13 +1,15 @@
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:convert';
 import 'package:courier_app/core/errors/failures.dart';
 import 'package:courier_app/core/errors/firebase_failuer.dart';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../../../../../core/constants/app_collections.dart';
-import '../../../../../core/constants/app_constants.dart';
-import '../../../../../core/data_source/local/shared.dart';
-import '../../../../../core/enums/courier_status.dart';
+import '../../../../core/constants/app_collections.dart';
+import '../../../../core/constants/app_constants.dart';
+import '../../../../core/data_source/local/shared.dart';
+import '../../../../core/enums/courier_status.dart';
 import '../models/login_params.dart';
 import '../models/sign_up_params.dart';
 import '../models/user_model.dart';
@@ -44,7 +46,7 @@ class AuthRepoImpl implements AuthRepo {
         vehicleNumber: params.vehicleNumber,
         licenseNumber: params.licenseNumber,
         licenseImageUrl: params.licenseImageUrl,
-        createdAt: DateTime.now().toUtc(),
+        createdAt: DateTime.now().toUtc().toString(),
         fcmToken: 'fcmToken',
         isVerified: false,
         status: CourierStatus.available,
@@ -102,9 +104,8 @@ class AuthRepoImpl implements AuthRepo {
         email: params.email,
         password: params.password,
       );
-
+      log(credential.user!.uid);
       final userResult = await getUserData(userId: credential.user!.uid);
-
       return userResult.fold((failure) => Left(failure), (user) async {
         await saveUserData(userModel: user);
         return Right(user);

@@ -6,52 +6,69 @@ import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/core/widgets/custom_pass_filed.dart';
 import 'package:courier_app/core/widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../../core/helpers/helper_methods/validators.dart';
+import '../cubits/cubit/login_cubit.dart';
 
 class LoginForm extends StatelessWidget {
-  const LoginForm({
-    super.key,
-    required this.emailController,
-    required this.passwordController,
-  });
-
-  final TextEditingController emailController;
-  final TextEditingController passwordController;
+  const LoginForm({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // Email Field
-        CustomTextField(
-          controller: emailController,
-          hint: 'Email Address',
-          inputType: TextInputType.emailAddress,
-        ),
-        verticalSpace(25),
-        // Password Field
-        PassFieldWithLabel(hint: 'Password', controller: passwordController),
-        verticalSpace(8),
-        // Forgot Password Link
-        Align(
-          alignment: Alignment.centerRight,
-          child: TextButton(
-            onPressed: () {
-              context.pushNamed(Routes.forgetPasswordScreen);
-            },
-            style: TextButton.styleFrom(
-              padding: EdgeInsets.zero,
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-            child: Text(
-              'Forgot Password?',
-              style: AppTextStyles.avenir13Regular.copyWith(
-                color: AppColors.primaryColor,
+    return BlocBuilder<LoginCubit, LoginState>(
+      buildWhen: (previous, current) {
+        return previous.status != current.status;
+      },
+      builder: (context, state) {
+        final cubit = LoginCubit.get(context);
+        return Form(
+          key: cubit.formKey,
+          child: Column(
+            children: [
+              // Email Field
+              CustomTextField(
+                controller: cubit.emailController,
+                hint: 'Email Address',
+                inputType: TextInputType.emailAddress,
+                validate: (val) {
+                  return Validators.validateEmail(val);
+                },
               ),
-            ),
+              verticalSpace(25),
+              // Password Field
+              PassFieldWithLabel(
+                hint: 'Password',
+                controller: cubit.passwordController,
+                validate: (val) {
+                  return Validators.validateLoginPassword(val);
+                },
+              ),
+              verticalSpace(8),
+              // Forgot Password Link
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    context.pushNamed(Routes.forgetPasswordScreen);
+                  },
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: Text(
+                    'Forgot Password?',
+                    style: AppTextStyles.avenir13Regular.copyWith(
+                      color: AppColors.primaryColor,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ),
-      ],
+        );
+      },
     );
   }
 }

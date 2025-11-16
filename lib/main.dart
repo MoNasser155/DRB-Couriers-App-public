@@ -1,3 +1,4 @@
+import 'package:courier_app/core/data_source/local/shared.dart';
 import 'package:courier_app/core/di/services_locator.dart';
 import 'package:courier_app/courier_app.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -17,6 +18,7 @@ void main() async {
     Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
     EasyLocalization.ensureInitialized(),
     ScreenUtil.ensureScreenSize(),
+    CacheStorage.init(),
   ]);
 
   runApp(

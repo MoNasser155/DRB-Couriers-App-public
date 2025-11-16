@@ -1,12 +1,12 @@
-import '../../../../../core/enums/user_type.dart';
-import '../../../../../core/enums/vehicle_type.dart';
+import '../../../../core/enums/user_type.dart';
+import '../../../../core/enums/vehicle_type.dart';
 
 class SignUpParams {
   final String username;
   final String email;
   final String phone;
   final String password;
-  final DateTime? createdAt;
+  final String? createdAt;
   final String imageUrl;
   final UserType role;
   final String nationalID;

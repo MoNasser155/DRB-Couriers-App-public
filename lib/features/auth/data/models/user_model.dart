@@ -1,7 +1,7 @@
 import 'package:courier_app/core/enums/courier_status.dart';
 import 'package:courier_app/core/enums/user_type.dart';
 
-import '../../../../../core/enums/vehicle_type.dart';
+import '../../../../core/enums/vehicle_type.dart';
 
 class UserModel {
   final String? userId;
@@ -9,7 +9,7 @@ class UserModel {
   final String? username;
   final String? email;
   final String? phone;
-  final DateTime? createdAt;
+  final String? createdAt;
   final String? imageUrl;
   final UserType? role;
   final String? nationalID;
@@ -53,7 +53,7 @@ class UserModel {
       'username': username,
       'email': email,
       'phone': phone,
-      'createdAt': DateTime.now().toUtc(),
+      'createdAt': DateTime.now().toUtc().toString(),
       'imageUrl': imageUrl,
       'role': UserType.courier.toFirebaseValue,
       'nationalID': nationalID,
@@ -74,7 +74,7 @@ class UserModel {
 
   factory UserModel.fromFireStore(Map<String, dynamic> data) {
     return UserModel(
-      userId: data['userId'],
+      userId: data['id'],
       fcmToken: data['fcmToken'],
       username: data['username'],
       email: data['email'],
