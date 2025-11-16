@@ -1,7 +1,7 @@
 // ignore_for_file: prefer_single_quotes
 class Assets {
   Assets._();
-
+  
   static const String fontsAvenirBlack = "assets/fonts/Avenir-Black.ttf";
 
   static const String fontsAvenirHeavy = "assets/fonts/Avenir-Heavy.ttf";
@@ -19,6 +19,8 @@ class Assets {
   static const String iconsEarnings = "assets/icons/Earnings.svg";
 
   static const String iconsEllipse = "assets/icons/Ellipse.svg";
+
+  static const String iconsGroup = "assets/icons/Group.svg";
 
   static const String iconsHome = "assets/icons/home.svg";
 
@@ -38,8 +40,7 @@ class Assets {
 
   static const String iconsProfile = "assets/icons/profile.svg";
 
-  static const String iconsTaxDocumentIcon =
-      "assets/icons/tax_document_icon.svg";
+  static const String iconsTaxDocumentIcon = "assets/icons/tax_document_icon.svg";
 
   static const String iconsUpladImage = "assets/icons/uplad_image.svg";
 
@@ -59,8 +60,7 @@ class Assets {
 
   static const String imagesOnboarding = "assets/images/onboarding.png";
 
-  static const String imagesOnboardingLogo =
-      "assets/images/onboarding_logo.svg";
+  static const String imagesOnboardingLogo = "assets/images/onboarding_logo.svg";
 
   static const String imagesPath1571 = "assets/images/Path1571.png";
 
@@ -72,3 +72,4 @@ class Assets {
 
   static const String translationsLang = "assets/translations/lang.json";
 }
+

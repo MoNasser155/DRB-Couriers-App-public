@@ -61,11 +61,14 @@ dependencies:
   watcher: ^1.1.4
 
 dev_dependencies:
-  build_runner: ^2.4.6
+  # for generating launcher icons.
   flutter_launcher_icons: ^0.14.4
+  # for linting and formatting.
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  # Code generation for Freezed models
+  build_runner: ^2.4.6
   freezed: ^2.3.2
   json_serializable: ^6.6.1
   pretty_dio_logger: ^1.4.0

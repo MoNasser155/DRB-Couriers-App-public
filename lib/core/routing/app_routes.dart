@@ -9,7 +9,10 @@ import 'package:courier_app/features/main_view/presentation/screens/main_view_sc
 import 'package:courier_app/features/map/presentation/cubit/map_cubit.dart';
 import 'package:courier_app/features/map/presentation/screens/drop_off_process_screen.dart';
 import 'package:courier_app/features/map/presentation/screens/package_map_request_screen.dart';
+import 'package:courier_app/features/notification_screen/presentation/screens/notification_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
+import 'package:courier_app/features/package_details/presentation/screens/package_details_screen.dart';
+import 'package:courier_app/features/payment/presentation/screens/payment_method_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/change_password_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/support_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/terms_and_conditions_screen.dart';
@@ -36,6 +39,11 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const MainViewScreen());
       case Routes.homeScreen:
         return MaterialPageRoute(builder: (_) => const HomeScreen());
+      case Routes.packageDetailsScreen:
+        return MaterialPageRoute(builder: (_) => const PackageDetailsScreen());
+
+      case Routes.notificationsScreen:
+        return MaterialPageRoute(builder: (_) => const NotificationScreen());
       case Routes.registerScreen:
         return MaterialPageRoute(builder: (_) => const SignUpScreen());
       case Routes.forgetPasswordScreen:
@@ -81,6 +89,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const SupportView());
       case Routes.settingsScreen:
         return MaterialPageRoute(builder: (_) => const SettingsView());
+      case Routes.paymentMethodsScreen:
+        return MaterialPageRoute(builder: (_) => const PaymentMethodView());
       case Routes.documentsScreen:
         return MaterialPageRoute(builder: (_) => const DocumentsView());
       case Routes.termsAndConditionsScreen:
