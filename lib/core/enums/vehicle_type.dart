@@ -24,6 +24,21 @@ enum VehicleType {
     }
   }
 
+  String get toFirebaseValue {
+    switch (this) {
+      case VehicleType.truck:
+        return 'truck';
+      case VehicleType.van:
+        return 'van';
+      case VehicleType.car:
+        return 'car';
+      case VehicleType.motorcycle:
+        return 'motorcycle';
+      case VehicleType.bus:
+        return 'bus';
+    }
+  }
+
   static VehicleType fromFirebaseValue(String value) {
     switch (value) {
       case 'truck':

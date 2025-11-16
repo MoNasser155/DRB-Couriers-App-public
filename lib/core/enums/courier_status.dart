@@ -1,6 +1,4 @@
-
 import 'package:flutter/material.dart';
-
 import '../languages/local_keys.g.dart';
 
 enum CourierStatus {
@@ -16,7 +14,16 @@ enum CourierStatus {
     }
   }
 
-  static CourierStatus fromString(String status) {
+  String get toFirebaseValue {
+    switch (this) {
+      case CourierStatus.available:
+        return 'available';
+      case CourierStatus.busy:
+        return 'busy';
+    }
+  }
+
+  static CourierStatus fromFirebaseValue(String status) {
     switch (status) {
       case 'available':
         return CourierStatus.available;

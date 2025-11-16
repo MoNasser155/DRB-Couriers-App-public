@@ -20,6 +20,7 @@ dependencies:
     sdk: flutter
   flutter_bloc: ^9.1.1
   flutter_native_splash: ^2.4.7
+  # flutter_rating: ^2.0.2
   flutter_screenutil: ^5.9.3
   flutter_secure_storage: ^9.2.4
   flutter_svg: ^2.2.2
@@ -29,6 +30,7 @@ dependencies:
   permission_handler: null
   shared_preferences: null
   url_launcher: ^6.3.2
+  dartz: ^0.10.1
   watcher: ^1.1.4
   # Freezed + JSON annotations for generated immutable models
   freezed_annotation: ^2.3.2
@@ -39,6 +41,7 @@ dependencies:
   fl_chart: ^0.69.0
   # star reting
   flutter_rating: ^2.0.2
+  image_picker: ^1.2.1
 
 
 

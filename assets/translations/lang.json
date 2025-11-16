@@ -4,6 +4,7 @@
     "Please enter your card number":"الرجاء ادخال رقم البطاقة",
     "Please enter your card holder name":"الرجاء ادخال اسم صاحب البطاقة",
     "Please enter a valid card number":"الرجاء ادخال رقم بطاقة صالح",
+    "Please enter a valid National ID":"الرجاء ادخال رقم هوية وطنية صالح",
     "Please enter your email":"يرجى ادخال البريد الالكتروني",
     "Please enter a valid email":"يرجى ادخال بريد الكتروني صالح",
     "Phone number must be at least 10 digits":"رقم الهاتف يجب ان يكون على الاقل 10 ارقام",
@@ -34,7 +35,7 @@
     "a number":"رقم",
     "a special character":"حرف خاص",
     "Your password is a bit shy":"كلمة المرور الخاصة بك ناقصة قليلاً",
-    "It's missing\n":"إنها تفتقد إلى\n",
+    "It's missing":"إنها تفتقد إلى",
     "Confirm your password":"تأكيد كلمة المرور",
     "Please enter the OTP":"يرجى إدخال رمز التحقق",
     "The OTP must be 6 digits long":"يجب أن يكون رمز التحقق مكوناً من 6 أرقام"
