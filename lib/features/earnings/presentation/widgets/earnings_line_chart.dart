@@ -1,21 +1,16 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fl_chart/fl_chart.dart';
 
-/// A line chart widget that displays earnings data over a period.
-/// Shows daily earnings with interactive touch functionality and tooltips.
 class EarningsLineChart extends StatelessWidget {
   final List<DailyChartData> dailyData;
 
-  // Chart configuration constants
-  static const _chartColor = Color(0xFF006970);
-  static const _gridColor = Color(0xFFE5E5E5);
+  static const _chartColor = Color(0xFF18D387);
+  static const _gridColor = Color(0xFF1A4A4C);
 
   const EarningsLineChart({super.key, required this.dailyData});
 
   int get _highlightedDayIndex {
-    // Find the day with highest earnings
     if (dailyData.isEmpty) return 0;
     var maxIndex = 0;
     var maxAmount = dailyData[0].amount;
@@ -31,7 +26,6 @@ class EarningsLineChart extends StatelessWidget {
   List<FlSpot> get _chartSpots {
     if (dailyData.isEmpty) return [];
 
-    // Normalize amounts to fit chart (0-8 range)
     final maxAmount = dailyData
         .map((e) => e.amount)
         .reduce((a, b) => a > b ? a : b);
@@ -43,7 +37,7 @@ class EarningsLineChart extends StatelessWidget {
     return dailyData.asMap().entries.map((entry) {
       final index = entry.key;
       final data = entry.value;
-      // Normalize to 2-6 range for better visualization
+
       final normalized =
           range > 0 ? 2.0 + ((data.amount - minAmount) / range) * 4.0 : 4.0;
       return FlSpot(index.toDouble(), normalized);
@@ -64,31 +58,24 @@ class EarningsLineChart extends StatelessWidget {
 
     return LineChart(
       LineChartData(
-        // Grid configuration
         gridData: _buildGridData(),
 
-        // Axis titles configuration
         titlesData: _buildTitlesData(),
 
-        // Border configuration
         borderData: FlBorderData(show: false),
 
-        // Chart bounds
         minX: 0,
         maxX: (dailyData.length - 1).toDouble(),
         minY: 0,
         maxY: _maxY,
 
-        // Line data
         lineBarsData: [_buildLineChartBarData()],
 
-        // Touch interaction
         lineTouchData: _buildLineTouchData(),
       ),
     );
   }
 
-  /// Builds grid configuration for the chart
   FlGridData _buildGridData() {
     return FlGridData(
       show: true,
@@ -100,7 +87,6 @@ class EarningsLineChart extends StatelessWidget {
     );
   }
 
-  /// Builds all axis titles configuration
   FlTitlesData _buildTitlesData() {
     return FlTitlesData(
       show: true,
@@ -125,14 +111,13 @@ class EarningsLineChart extends StatelessWidget {
     );
   }
 
-  /// Builds left axis title widget (Y-axis)
   Widget _buildLeftTitle(double value, TitleMeta meta) {
     return Padding(
       padding: EdgeInsets.only(right: 4.w),
       child: Text(
         '${value.toInt()}k',
         style: TextStyle(
-          color: const Color(0xFFB0B0B0),
+          color: const Color(0xFFE2E8F0),
           fontSize: 10.sp,
           fontWeight: FontWeight.w400,
         ),
@@ -141,7 +126,6 @@ class EarningsLineChart extends StatelessWidget {
     );
   }
 
-  /// Builds bottom axis title widget (X-axis)
   Widget _buildBottomTitle(double value, TitleMeta meta) {
     final index = value.toInt();
 
@@ -159,7 +143,7 @@ class EarningsLineChart extends StatelessWidget {
           Text(
             data.date,
             style: TextStyle(
-              color: const Color(0xFF848484),
+              color: const Color(0xFFE2E8F0),
               fontSize: 10.sp,
               fontWeight: FontWeight.w500,
               height: 1.2,
@@ -169,7 +153,7 @@ class EarningsLineChart extends StatelessWidget {
           Text(
             data.dayName,
             style: TextStyle(
-              color: const Color(0xFF848484),
+              color: const Color(0xFFE2E8F0),
               fontSize: 9.sp,
               fontWeight: FontWeight.w400,
               height: 1.2,
@@ -180,13 +164,12 @@ class EarningsLineChart extends StatelessWidget {
     );
   }
 
-  /// Builds the main line chart data
   LineChartBarData _buildLineChartBarData() {
     return LineChartBarData(
       spots: _chartSpots,
       isCurved: true,
       curveSmoothness: 0.35,
-      color: Colors.black,
+      color: Colors.white,
       barWidth: 2.5,
       isStrokeCapRound: true,
       dotData: FlDotData(show: true, getDotPainter: _buildDotPainter),
@@ -194,7 +177,6 @@ class EarningsLineChart extends StatelessWidget {
     );
   }
 
-  /// Builds dot painter for chart points
   FlDotPainter _buildDotPainter(
     FlSpot spot,
     double percent,
@@ -205,21 +187,23 @@ class EarningsLineChart extends StatelessWidget {
 
     return FlDotCirclePainter(
       radius: isHighlighted ? 5.5 : 3.5,
-      color: isHighlighted ? Colors.white : Colors.white,
+      color: isHighlighted ? Colors.white : _chartColor,
       strokeWidth: isHighlighted ? 8 : 3,
-      strokeColor: isHighlighted ? _chartColor : Colors.black,
+      strokeColor: isHighlighted ? _chartColor : Colors.white,
     );
   }
 
-  /// Builds touch interaction configuration
   LineTouchData _buildLineTouchData() {
     return LineTouchData(
       enabled: true,
       touchTooltipData: LineTouchTooltipData(
-        getTooltipColor: (touchedSpot) => Colors.white.withOpacity(0.9),
+        getTooltipColor: (touchedSpot) => Colors.grey.withOpacity(0.8),
         tooltipRoundedRadius: 8.r,
         tooltipPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-        tooltipBorder: const BorderSide(color: Color(0xFFE0E0E0), width: 1),
+        tooltipBorder: BorderSide(
+          color: Colors.white.withOpacity(0.2),
+          width: 1,
+        ),
         fitInsideHorizontally: true,
         fitInsideVertically: true,
         getTooltipItems: (touchedSpots) {
@@ -234,7 +218,7 @@ class EarningsLineChart extends StatelessWidget {
             return LineTooltipItem(
               'USD${data.amount.toStringAsFixed(2)}\n',
               TextStyle(
-                color: Colors.black,
+                color: Colors.white,
                 fontWeight: FontWeight.w700,
                 fontSize: 13.sp,
               ),
@@ -242,7 +226,7 @@ class EarningsLineChart extends StatelessWidget {
                 TextSpan(
                   text: '${data.monthName} ${data.date}',
                   style: TextStyle(
-                    color: const Color(0xFF757575),
+                    color: const Color(0xFFE2E8F0),
                     fontSize: 10.sp,
                     fontWeight: FontWeight.w400,
                   ),
@@ -279,13 +263,12 @@ class EarningsLineChart extends StatelessWidget {
   }
 }
 
-/// Data class for daily chart points
 class DailyChartData {
-  final String date; // Day number (e.g., "14")
-  final String dayName; // Day name (e.g., "Mon")
-  final String monthName; // Month name (e.g., "Dec")
-  final double amount; // Earnings amount
-  final int deliveries; // Number of deliveries
+  final String date;
+  final String dayName;
+  final String monthName;
+  final double amount;
+  final int deliveries;
 
   const DailyChartData({
     required this.date,
