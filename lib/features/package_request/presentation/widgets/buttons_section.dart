@@ -2,6 +2,8 @@ import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/features/home_view/presentations/widgets/custome_button.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/routing/routes.dart';
+
 class ButtonsSection extends StatelessWidget {
   const ButtonsSection({super.key});
 
@@ -17,7 +19,9 @@ class ButtonsSection extends StatelessWidget {
           textColor: AppColors.primaryColor,
         ),
         CustomeButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pushNamed(context, Routes.mapRequestScreen);
+          },
           text: 'Accept',
           backgroundColor: AppColors.primaryColor,
           textColor: AppColors.white,

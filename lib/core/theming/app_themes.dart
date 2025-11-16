@@ -157,6 +157,8 @@ class AppTheme {
     onPrimary: AppColors.darkOnPrimary,
     secondary: AppColors.secondaryColor,
     onSecondary: AppColors.primaryColor,
+    tertiary: AppColors.tertiaryColor,
+    onTertiary: AppColors.primaryColor,
     primaryContainer: AppColors.darkPrimaryContainer,
     onPrimaryContainer: AppColors.darkOnPrimaryContainer,
     surface: AppColors.darkSurface,

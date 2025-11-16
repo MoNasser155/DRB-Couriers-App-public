@@ -1,3 +1,4 @@
+import 'package:courier_app/core/di/services_locator.dart';
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/features/auth/forget_password/presentation/forget_password_screen.dart';
 import 'package:courier_app/features/auth/login/presentation/screens/login_screen.dart';
@@ -5,6 +6,9 @@ import 'package:courier_app/features/auth/sign_up/presentation/screens/sign_up_s
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
 import 'package:courier_app/features/earnings/presentation/screens/earnings_screen.dart';
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
+import 'package:courier_app/features/map/presentation/cubit/map_cubit.dart';
+import 'package:courier_app/features/map/presentation/screens/drop_off_process_screen.dart';
+import 'package:courier_app/features/map/presentation/screens/package_map_request_screen.dart';
 import 'package:courier_app/features/notification_screen/presentation/screens/notification_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:courier_app/features/package_details/presentation/screens/package_details_screen.dart';
@@ -15,6 +19,7 @@ import 'package:courier_app/features/profile/presentation/screens/terms_and_cond
 import 'package:courier_app/features/profile/presentation/screens/edit_profile_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/vehicle_info_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../features/earnings/data/models/earnings_summary_model.dart';
 import '../../features/earnings/presentation/screens/earinings_details_screen.dart';
 import '../../features/profile/presentation/screens/documents_view.dart';
@@ -47,6 +52,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const ProfileView());
       case Routes.earningsScreen:
         return MaterialPageRoute(builder: (_) => const EarningsScreen());
+      case Routes.deliveryInProgressScreen:
+        return MaterialPageRoute(builder: (_) => const DropOffProcessScreen());
       case Routes.earningsDetailsScreen:
         final args = settings.arguments as Map<String, dynamic>?;
         if (args != null) {
@@ -68,6 +75,14 @@ class AppRoutes {
                 body: Center(
                   child: Text('Invalid arguments for EarningsDetailsScreen'),
                 ),
+              ),
+        );
+      case Routes.mapRequestScreen:
+        return MaterialPageRoute(
+          builder:
+              (_) => BlocProvider(
+                create: (context) => sl<MapCubit>(),
+                child: const PackageMapRequestScreen(),
               ),
         );
       case Routes.supportScreen:
