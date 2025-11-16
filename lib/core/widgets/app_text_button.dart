@@ -16,6 +16,7 @@ class AppTextButton extends StatelessWidget {
   final Color? borderColor;
   final Color? textColor;
   final double? borderWidth;
+  final bool isLoading;
 
   const AppTextButton({
     super.key,
@@ -31,6 +32,7 @@ class AppTextButton extends StatelessWidget {
     this.textStyle,
     required this.onPressed,
     this.textColor,
+    this.isLoading = false,
   });
 
   @override
@@ -59,15 +61,22 @@ class AppTextButton extends StatelessWidget {
           Size(buttonWidth?.w ?? double.maxFinite, buttonHeight ?? 50.h),
         ),
       ),
-      onPressed: onPressed,
-      child: Text(
-        buttonText,
-        style:
-            textStyle ??
-            AppTextStyles.buttonTextStyle.copyWith(
-              color: textColor ?? AppColors.white,
-            ),
-      ),
+      onPressed: isLoading ? null : onPressed,
+      child:
+          isLoading
+              ? SizedBox(
+                width: 24,
+                height: 24,
+                child: const CircularProgressIndicator(color: AppColors.white),
+              )
+              : Text(
+                buttonText,
+                style:
+                    textStyle ??
+                    AppTextStyles.buttonTextStyle.copyWith(
+                      color: textColor ?? AppColors.white,
+                    ),
+              ),
     );
   }
 }

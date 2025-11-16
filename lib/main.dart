@@ -1,3 +1,4 @@
+import 'package:courier_app/core/data_source/local/shared.dart';
 import 'package:courier_app/core/di/services_locator.dart';
 import 'package:courier_app/courier_app.dart';
 import 'package:courier_app/features/packages_screen/data/repos/package_repo_impl.dart';
@@ -19,6 +20,7 @@ void main() async {
     Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
     EasyLocalization.ensureInitialized(),
     ScreenUtil.ensureScreenSize(),
+    CacheStorage.init(),
   ]);
   final addCubit = AddPackageCubit(PackageRepoImpl());
   await addCubit.addPackage();

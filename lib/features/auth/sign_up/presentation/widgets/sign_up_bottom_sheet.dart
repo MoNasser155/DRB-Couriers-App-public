@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/enums/state_status.dart';
 import '../../../../../core/helpers/helper_methods/spacing.dart';
 import '../../../../../core/routing/routes.dart';
 import '../../../../../core/theming/app_colors.dart';
@@ -17,7 +18,9 @@ class SignUpBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<SignUpCubit, SignUpState>(
       buildWhen:
-          (previous, current) => previous.currentPage != current.currentPage,
+          (previous, current) =>
+              previous.currentPage != current.currentPage ||
+              previous.status != current.status,
       builder: (context, state) {
         final cubit = context.read<SignUpCubit>();
         return Container(
@@ -35,6 +38,7 @@ class SignUpBottomSheet extends StatelessWidget {
                     visible: state.currentPage != 0,
                     child: Expanded(
                       child: AppTextButton(
+                        isLoading: state.status == StateStatus.loading,
                         buttonText: 'Previous',
                         onPressed: () {
                           cubit.previousPage();
@@ -48,6 +52,7 @@ class SignUpBottomSheet extends StatelessWidget {
                   ),
                   Expanded(
                     child: AppTextButton(
+                      isLoading: state.status == StateStatus.loading,
                       buttonText: 'Continue',
                       onPressed: () {
                         cubit.nextPage(context);

@@ -1,5 +1,3 @@
-
-
 import '../languages/local_keys.g.dart';
 
 enum VehicleType {
@@ -21,6 +19,21 @@ enum VehicleType {
         return LocaleKeys.motorcycle;
       case VehicleType.bus:
         return LocaleKeys.bus;
+    }
+  }
+
+  String get toFirebaseValue {
+    switch (this) {
+      case VehicleType.truck:
+        return 'truck';
+      case VehicleType.van:
+        return 'van';
+      case VehicleType.car:
+        return 'car';
+      case VehicleType.motorcycle:
+        return 'motorcycle';
+      case VehicleType.bus:
+        return 'bus';
     }
   }
 

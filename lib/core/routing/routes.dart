@@ -2,6 +2,8 @@ class Routes {
   static const String onboardingScreen = '/onboarding';
   static const String homeScreen = '/home';
   static const String profileScreen = '/profile';
+  static const String earningsScreen = '/earnings';
+  static const String earningsDetailsScreen = '/earningsDetails';
   static const String loginScreen = '/login';
   static const String registerScreen = '/register';
   static const String forgetPasswordScreen = '/forgetPassword';
@@ -12,13 +14,15 @@ class Routes {
   static const String packageScreen = '/PackageScreen';
   static const String packageRequestScreen = '/packageRequest';
 
+  static const String mapRequestScreen = '/mapRequest';
+  static const String deliveryInProgressScreen = '/deliveryInProgress';
+
   static const editProfileScreen = '/editProfile';
   static const vehicleInfoScreen = '/vehicleInfo';
 
   static const contactUsScreen = '/contactUs';
 
   static const termsAndConditionsScreen = '/termsAndConditions';
-
   static const paymentMethodsScreen = '/paymentMethods';
   static const documentsScreen = '/documents';
   static const supportScreen = '/support';

@@ -4,6 +4,11 @@ import 'package:courier_app/core/theming/app_themes.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'core/di/services_locator.dart';
+import 'features/auth/data/repos/auth_repo.dart';
+
+final authRepo = sl<AuthRepo>();
+final user = authRepo.getCurrentUser();
 
 class CourierApp extends StatelessWidget {
   const CourierApp({super.key});
@@ -21,7 +26,10 @@ class CourierApp extends StatelessWidget {
           locale: context.locale,
           navigatorKey: AppNavigator.navigatorKey,
           debugShowCheckedModeBanner: false,
-          initialRoute: Routes.onboardingScreen,
+          initialRoute:
+              user.userId!.isNotEmpty
+                  ? Routes.mainView
+                  : Routes.onboardingScreen,
           theme: AppTheme.darkTheme,
           onGenerateRoute: AppRoutes.onGenerateRoute,
         );
