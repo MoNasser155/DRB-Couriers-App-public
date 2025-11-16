@@ -12,6 +12,7 @@ import 'package:courier_app/features/map/presentation/screens/package_map_reques
 import 'package:courier_app/features/notification_screen/presentation/screens/notification_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:courier_app/features/package_details/presentation/screens/package_details_screen.dart';
+import 'package:courier_app/features/packages_screen/presentation/screens/package_screen.dart';
 import 'package:courier_app/features/payment/presentation/screens/payment_method_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/change_password_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/support_view.dart';
@@ -41,6 +42,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const HomeScreen());
       case Routes.packageDetailsScreen:
         return MaterialPageRoute(builder: (_) => const PackageDetailsScreen());
+      case Routes.packageScreen:
+        return MaterialPageRoute(builder: (_) => const PackageScreen());
 
       case Routes.notificationsScreen:
         return MaterialPageRoute(builder: (_) => const NotificationScreen());

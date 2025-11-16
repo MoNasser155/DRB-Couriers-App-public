@@ -12,21 +12,24 @@ class HomeScreenBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: context.symmetric(horizontal: 20),
-      child: Column(
-        children: [
-          verticalSpace(12),
-          const HomeHeader(),
-          verticalSpace(12),
-          const BalanceSection(),
-          verticalSpace(12),
-          const SearchSection(),
-          verticalSpace(12),
-          const RequestHeader(),
-          verticalSpace(12),
-          Expanded(child: const RequestsSection()),
-        ],
+    return SingleChildScrollView(
+      child: Padding(
+        padding: context.symmetric(horizontal: 20),
+        child: Column(
+          children: [
+            verticalSpace(12),
+            const HomeHeader(),
+            verticalSpace(12),
+            const BalanceSection(),
+            verticalSpace(12),
+            const SearchSection(),
+            verticalSpace(12),
+            const RequestHeader(),
+            verticalSpace(12),
+            const RequestsSection(),
+            verticalSpace(kBottomNavigationBarHeight * 1.7),
+          ],
+        ),
       ),
     );
   }
