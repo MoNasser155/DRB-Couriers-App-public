@@ -2,6 +2,7 @@ import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/screens/earnings_screen.dart';
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
 import 'package:courier_app/features/package_details/presentation/screens/package_details_screen.dart';
+import 'package:courier_app/features/packages_screen/data/repos/package_repo_impl.dart';
 import 'package:courier_app/features/packages_screen/presentation/screens/package_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/profile_view.dart';
 import 'package:equatable/equatable.dart';
@@ -24,8 +25,8 @@ class MainViewCubit extends Cubit<MainViewState> {
 
   // screen list
   List<Widget> get screens => [
-    const HomeScreen(),
-    const PackageScreen(),
+    HomeScreen(packageRepo: PackageRepoImpl()),
+    PackageScreen(packageRepo: PackageRepoImpl()),
     const PackageDetailsScreen(),
     const EarningsScreen(),
     const ProfileView(),

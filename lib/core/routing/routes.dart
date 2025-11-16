@@ -12,6 +12,7 @@ class Routes {
   static const String notificationsScreen = '/notifications';
   static const String packageDetailsScreen = '/ packageDetails';
   static const String packageScreen = '/PackageScreen';
+  static const String packageRequestScreen = '/packageRequest';
 
   static const String mapRequestScreen = '/mapRequest';
   static const String deliveryInProgressScreen = '/deliveryInProgress';
