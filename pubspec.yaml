@@ -1,8 +1,6 @@
 name: courier_app
 description: "A new Flutter project."
-
 publish_to: 'none'
-
 version: 1.0.0+1
 
 # changed from 3.9.2 to 3.7.0 to work with watcher package for localization
@@ -10,72 +8,45 @@ environment:
   sdk: ^3.7.0
 
 dependencies:
-  # plugin for Firebase Firestore, enabling real-time database.
   cloud_firestore: ^6.1.0
-  # for icons.
   cupertino_icons: ^1.0.8
-  # for HTTP requests
+  dartz: ^0.10.1
   dio: ^5.4.0
   easy_localization: ^3.0.8
-  # Equatable for equality checking.
   equatable: ^2.0.7
-  # plugin for Firebase Auth, enabling authentication.
   firebase_auth: ^6.1.2
-  # plugin for Firebase Core, enabling connecting to multiple Firebase apps.
   firebase_core: ^4.2.1
-  # for charts.
   fl_chart: ^0.69.0
   flutter:
     sdk: flutter
-  # State management.
   flutter_bloc: ^9.1.1
-  # for map display
   flutter_map: ^7.0.2
-  # for splash screen.
   flutter_native_splash: ^2.4.7
-  # flutter_rating: ^2.0.2
+  flutter_rating: ^2.0.2
   flutter_screenutil: ^5.9.3
-  # provides API to store data in secure storage.
   flutter_secure_storage: ^9.2.4
-  # An SVG rendering and widget library for Flutter, which allows painting.
   flutter_svg: ^2.2.2
-  # Freezed + JSON annotations for generated immutable models
+  font_awesome_flutter: ^10.12.0
   freezed_annotation: ^2.3.2
-  # for dependency injection.
   get_it: ^9.0.5
-  # for localization.
+  image_picker: ^1.2.1
   intl: ^0.20.2
   json_annotation: ^4.8.1
   latlong2: ^0.9.0
-  # for permission handling.
-  permission_handler: null
-  # reading and writing simple key-value pairs.
-  shared_preferences: null
-  url_launcher: ^6.3.2
-  dartz: ^0.10.1
-  watcher: ^1.1.4
-  # Freezed + JSON annotations for generated immutable models
-  freezed_annotation: ^2.3.2
-  json_annotation: ^4.8.1
-  # for skeleton loading effect.
+  permission_handler: ^12.0.0+1
+  shared_preferences: ^2.2.3
   skeletonizer: ^2.1.0+1
-  # for charts.
-  fl_chart: ^0.69.0
-  # star reting
-  flutter_rating: ^2.0.2
-  image_picker: ^1.2.1
-
-
+  url_launcher: ^6.3.2
+  watcher: ^1.1.4
 
 dev_dependencies:
-  # for generating launcher icons.
+  # Code generation for Freezed models
+  build_runner: ^2.4.6
   flutter_launcher_icons: ^0.14.4
   # for linting and formatting.
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-  # Code generation for Freezed models
-  build_runner: ^2.4.6
   freezed: ^2.3.2
   json_serializable: ^6.6.1
   pretty_dio_logger: ^1.4.0
@@ -93,7 +64,6 @@ flutter_assets:
   ignore_comments: true
 
 flutter:
-
   uses-material-design: true
 
   assets:
