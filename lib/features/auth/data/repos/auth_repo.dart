@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:convert';
 import 'package:courier_app/core/errors/failures.dart';
@@ -20,6 +18,8 @@ abstract class AuthRepo {
   Future<Either<Failure, void>> addUser({required UserModel userModel});
   Future<Either<Failure, UserModel>> getUserData({required String userId});
   Future<void> saveUserData({required UserModel userModel});
+  Future<Either<Failure, void>> sendPasswordResetEmail({required String email});
+  UserModel getCurrentUser();
 }
 
 class AuthRepoImpl implements AuthRepo {
@@ -33,6 +33,10 @@ class AuthRepoImpl implements AuthRepo {
         email: params.email,
         password: params.password,
       );
+      // send email verification
+      await credential.user!.sendEmailVerification();
+
+      // save user data to firestore
       final userModel = UserModel(
         userId: credential.user!.uid,
         email: params.email,
@@ -104,7 +108,7 @@ class AuthRepoImpl implements AuthRepo {
         email: params.email,
         password: params.password,
       );
-      log(credential.user!.uid);
+
       final userResult = await getUserData(userId: credential.user!.uid);
       return userResult.fold((failure) => Left(failure), (user) async {
         await saveUserData(userModel: user);
@@ -120,5 +124,23 @@ class AuthRepoImpl implements AuthRepo {
     final userData = userModel.toFireStore();
     final encodedData = jsonEncode(userData);
     await CacheStorage.write(AppConstants.userKey, encodedData);
+  }
+
+  @override
+  Future<Either<Failure, void>> sendPasswordResetEmail({
+    required String email,
+  }) async {
+    try {
+      await _firebaseAuth.sendPasswordResetEmail(email: email);
+      return const Right(null);
+    } catch (e, stack) {
+      return Left(FirebaseFailure.from(e, stack));
+    }
+  }
+
+  @override
+  UserModel getCurrentUser() {
+    final userData = CacheStorage.read(AppConstants.userKey, isDecoded: true);
+    return UserModel.fromFireStore(userData);
   }
 }
