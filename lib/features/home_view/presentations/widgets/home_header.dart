@@ -1,4 +1,5 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
+import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +30,12 @@ class HomeHeader extends StatelessWidget {
           ],
         ),
         Spacer(),
-        Icon(Icons.notifications, size: 32, color: AppColors.white),
+        GestureDetector(
+          onTap: () {
+            Navigator.pushNamed(context, Routes.notificationsScreen);
+          },
+          child: Icon(Icons.notifications, size: 32, color: AppColors.white),
+        ),
         16.w.boxW,
         CircleAvatar(
           radius: 16.r,
