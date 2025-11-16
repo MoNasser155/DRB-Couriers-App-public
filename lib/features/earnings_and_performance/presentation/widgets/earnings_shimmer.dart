@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import 'package:courier_app/features/earnings/presentation/widgets/earnings_content.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/widgets/earnings_content.dart';
 
 class EarningsShimmer extends StatelessWidget {
   const EarningsShimmer({super.key});

@@ -4,7 +4,7 @@ import 'package:courier_app/features/auth/forget_password/presentation/forget_pa
 import 'package:courier_app/features/auth/login/presentation/screens/login_screen.dart';
 import 'package:courier_app/features/auth/sign_up/presentation/screens/sign_up_screen.dart';
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
-import 'package:courier_app/features/earnings/presentation/screens/earnings_screen.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/screens/earnings_screen.dart';
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
 import 'package:courier_app/features/map/presentation/cubit/map_cubit.dart';
 import 'package:courier_app/features/map/presentation/screens/drop_off_process_screen.dart';
@@ -20,8 +20,8 @@ import 'package:courier_app/features/profile/presentation/screens/edit_profile_v
 import 'package:courier_app/features/profile/presentation/screens/vehicle_info_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../features/earnings/data/models/earnings_summary_model.dart';
-import '../../features/earnings/presentation/screens/earinings_details_screen.dart';
+import '../../features/earnings_and_performance/data/models/earnings_summary_model.dart';
+import '../../features/earnings_and_performance/presentation/screens/earinings_details_screen.dart';
 import '../../features/profile/presentation/screens/documents_view.dart';
 import '../../features/profile/presentation/screens/edit_document_screen.dart';
 import '../../features/profile/presentation/screens/profile_view.dart';

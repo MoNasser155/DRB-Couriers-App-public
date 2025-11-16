@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:courier_app/features/earnings/data/models/earnings_summary_model.dart';
-import 'package:courier_app/features/earnings/data/models/earnings_stats_model.dart';
-import 'package:courier_app/features/earnings/data/models/payout_model.dart';
+import 'package:courier_app/features/earnings_and_performance/data/models/earnings_summary_model.dart';
+import 'package:courier_app/features/earnings_and_performance/data/models/earnings_stats_model.dart';
+import 'package:courier_app/features/earnings_and_performance/data/models/payout_model.dart';
 
 part 'earnings_state.freezed.dart';
 

@@ -35,11 +35,9 @@ class DateRangeSelector extends StatelessWidget {
   String _formatDate(BuildContext context, DateTime date) {
     try {
       if (dateFormat != null && dateFormat!.isNotEmpty) {
-        return DateFormat(dateFormat).format(date);
+        return DateFormat(dateFormat, 'en_US').format(date);
       } else {
-        return DateFormat.MMMd(
-          Localizations.localeOf(context).toString(),
-        ).format(date);
+        return DateFormat.MMMd('en_US').format(date);
       }
     } catch (e) {
       final months = [
