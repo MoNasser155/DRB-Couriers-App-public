@@ -1,3 +1,4 @@
+import 'package:courier_app/core/routing/routes.dart' show Routes;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -91,7 +92,12 @@ class MapViewWidget extends StatelessWidget {
               packageType: 'Electronics/Gadgets',
               recipientName: 'Paul Pogba',
               recipientPhone: '+41686869641',
-              onStartDelivery: () {},
+              onStartDelivery: () {
+                // push to delivery in progress screen
+                Navigator.of(
+                  context,
+                ).pushNamed(Routes.deliveryInProgressScreen);
+              },
             ),
           ),
         ],

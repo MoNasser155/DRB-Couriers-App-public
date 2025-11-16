@@ -11,6 +11,7 @@ class Routes {
   static const String accountScreen = '/account';
 
   static const String mapRequestScreen = '/mapRequest';
+  static const String deliveryInProgressScreen = '/deliveryInProgress';
 
   static const editProfileScreen = '/editProfile';
   static const vehicleInfoScreen = '/vehicleInfo';

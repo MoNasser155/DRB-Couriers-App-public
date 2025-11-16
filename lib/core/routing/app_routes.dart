@@ -7,6 +7,7 @@ import 'package:courier_app/features/home_view/presentations/screens/home_screen
 import 'package:courier_app/features/earnings/presentation/screens/earnings_screen.dart';
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
 import 'package:courier_app/features/map/presentation/cubit/map_cubit.dart';
+import 'package:courier_app/features/map/presentation/screens/drop_off_process_screen.dart';
 import 'package:courier_app/features/map/presentation/screens/package_map_request_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/change_password_screen.dart';
@@ -43,6 +44,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const ProfileView());
       case Routes.earningsScreen:
         return MaterialPageRoute(builder: (_) => const EarningsScreen());
+      case Routes.deliveryInProgressScreen:
+        return MaterialPageRoute(builder: (_) => const DropOffProcessScreen());
       case Routes.earningsDetailsScreen:
         final args = settings.arguments as Map<String, dynamic>?;
         if (args != null) {
