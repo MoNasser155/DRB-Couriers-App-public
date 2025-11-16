@@ -1,4 +1,5 @@
 import 'package:courier_app/core/constants/app_assets.dart';
+import 'package:courier_app/features/earnings_and_performance/presentation/screens/earnings_screen.dart';
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
 import 'package:courier_app/features/package_details/presentation/screens/package_details_screen.dart';
 import 'package:courier_app/features/packages_screen/presentation/screens/package_screen.dart';
@@ -26,7 +27,7 @@ class MainViewCubit extends Cubit<MainViewState> {
     const HomeScreen(),
     const PackageScreen(),
     const PackageDetailsScreen(),
-    const Center(child: Text('Earnings')),
+    const EarningsScreen(),
     const ProfileView(),
   ];
 

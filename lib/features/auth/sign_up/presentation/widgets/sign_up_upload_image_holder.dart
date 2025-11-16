@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../core/constants/app_assets.dart';
@@ -6,6 +5,7 @@ import '../../../../../core/constants/app_values.dart';
 import '../../../../../core/helpers/helper_methods/spacing.dart';
 import '../../../../../core/theming/app_colors.dart';
 import '../../../../../core/theming/app_text_styles.dart';
+import '../../../../../core/widgets/choose_image_source_sheet.dart';
 import '../../../../../core/widgets/dashed_container.dart';
 
 class SignUpUploadImageHolder extends StatelessWidget {
@@ -16,7 +16,14 @@ class SignUpUploadImageHolder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onTap,
+      onTap: () {
+        showModalBottomSheet(
+          context: context,
+          builder: (context) {
+            return ChooseImageSourceSheet();
+          },
+        );
+      },
       child: DashedBorderContainer(
         child: Center(
           child: Column(
