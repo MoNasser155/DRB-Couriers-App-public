@@ -108,6 +108,16 @@ class Validators {
     }
     return null;
   }
+  static String? validateNationalID(String? value) {
+    if (value == null || value.isEmpty) {
+      return LocaleKeys.thisFieldIsRequired;
+    }
+    final visaRegex = RegExp(r'^\d{14}$');
+    if (!visaRegex.hasMatch(value)) {
+      return LocaleKeys.pleaseEnterAValidNationalId;
+    }
+    return null;
+  }
 
   static String? validateCvv(String? value) {
     if (value == null || value.isEmpty) {

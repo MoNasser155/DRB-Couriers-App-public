@@ -1,3 +1,4 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -9,8 +10,6 @@ class DateRangeSelector extends StatelessWidget {
   final VoidCallback? onNext;
   final String? dateFormat;
   final TextStyle? textStyle;
-  final Color buttonColor;
-  final Color iconColor;
   final double? visualButtonSize;
   final EdgeInsets? touchPadding;
   final Duration step;
@@ -26,8 +25,6 @@ class DateRangeSelector extends StatelessWidget {
     this.onNext,
     this.dateFormat,
     this.textStyle,
-    this.buttonColor = const Color(0xFFD1E5E6),
-    this.iconColor = const Color(0xFF006970),
     this.visualButtonSize,
     this.touchPadding,
     this.step = const Duration(days: 7),
@@ -73,7 +70,7 @@ class DateRangeSelector extends StatelessWidget {
         TextStyle(
           fontSize: 15.sp,
           fontWeight: FontWeight.w500,
-          color: Color(0xFF636363),
+          color: Colors.white,
           letterSpacing: 0.14,
         );
 
@@ -83,8 +80,8 @@ class DateRangeSelector extends StatelessWidget {
         _CircularArrowButton(
           icon: Icons.arrow_back_ios_new,
           onTap: enabledPrevious ? onPrevious : null,
-          color: buttonColor,
-          iconColor: iconColor,
+          color: Colors.white.withValues(alpha: 0.10),
+          iconColor: context.colorScheme.primary,
           visualSize: effectiveButtonSize,
           touchPadding: effectivePadding,
           semanticLabel: 'Previous range by ${step.inDays} days',
@@ -102,8 +99,8 @@ class DateRangeSelector extends StatelessWidget {
         _CircularArrowButton(
           icon: Icons.arrow_forward_ios,
           onTap: enabledNext ? onNext : null,
-          color: buttonColor,
-          iconColor: iconColor,
+          color: Colors.white.withValues(alpha: 0.10),
+          iconColor: context.colorScheme.primary,
           visualSize: effectiveButtonSize,
           touchPadding: effectivePadding,
           semanticLabel: 'Next range by ${step.inDays} days',

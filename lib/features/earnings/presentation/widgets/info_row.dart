@@ -25,7 +25,7 @@ class InfoRow extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
-                color: Colors.black,
+                color: Colors.white,
               ),
             ),
             Text(
@@ -33,7 +33,7 @@ class InfoRow extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
-                color: Colors.black,
+                color: Colors.white,
               ),
             ),
           ],
@@ -57,7 +57,7 @@ class _DashedLine extends StatelessWidget {
       builder: (context, constraints) {
         final dashWidth = 5.0.w;
         final dashSpace = 3.0.w;
-        const color = Color(0xFFA2A0A0);
+        const color = Color(0xFFE2E8F0);
         final height = 1.0.h;
 
         final boxWidth = constraints.constrainWidth();

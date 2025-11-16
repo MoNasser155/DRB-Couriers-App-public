@@ -25,7 +25,7 @@ class EarningsStatCard extends StatelessWidget {
         ),
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
-          color: const Color(0xFFF5F5F5),
+          color: Colors.white.withOpacity(0.1),
           borderRadius: BorderRadius.circular(8.r),
         ),
         child: Column(
@@ -36,12 +36,12 @@ class EarningsStatCard extends StatelessWidget {
             Container(
               width: 40.w,
               height: 40.w,
-              decoration: const BoxDecoration(
-                color: Color(0xFF006970),
+              decoration: BoxDecoration(
+                color: const Color(0xFF18D387).withOpacity(0.2),
                 shape: BoxShape.circle,
               ),
               child: Center(
-                child: Icon(icon, color: Colors.white, size: 20.sp),
+                child: Icon(icon, color: const Color(0xFF18D387), size: 20.sp),
               ),
             ),
 
@@ -57,7 +57,7 @@ class EarningsStatCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
-                      color: const Color(0xFF111111),
+                      color: Colors.white,
                       height: 1.2,
                     ),
                     maxLines: 1,
@@ -69,7 +69,7 @@ class EarningsStatCard extends StatelessWidget {
                   Text(
                     value,
                     style: TextStyle(
-                      color: const Color(0xFF111111),
+                      color: const Color(0xFFE2E8F0),
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w400,
                     ),

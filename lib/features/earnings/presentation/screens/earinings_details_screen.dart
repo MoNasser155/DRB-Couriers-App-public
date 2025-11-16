@@ -45,7 +45,7 @@ class EarningsDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFF092325),
       appBar: CustomAppBarWithDivider(title: _formatDateRange()),
 
       body: SingleChildScrollView(
@@ -58,7 +58,7 @@ class EarningsDetailsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 48.sp,
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFF111111),
+                color: Colors.white,
               ),
             ),
 

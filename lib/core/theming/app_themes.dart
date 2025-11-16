@@ -65,6 +65,7 @@ class AppTheme {
       ),
       buttonTheme: ButtonThemeData(
         shape: RoundedRectangleBorder(borderRadius: radius),
+        alignedDropdown: true,
         buttonColor: scheme.primary,
         padding: EdgeInsets.symmetric(
           horizontal: AppPadding.p16.w,
@@ -96,9 +97,9 @@ class AppTheme {
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.darkScaffoldBackgroundColor,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: radius),
+        // shape: RoundedRectangleBorder(borderRadius: radius),
       ),
       expansionTileTheme: ExpansionTileThemeData(
         backgroundColor: scheme.surface,
@@ -212,23 +213,23 @@ class AppTheme {
       filled: true,
       fillColor: fillColor,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: BorderRadius.circular(5.r),
         borderSide: BorderSide.none,
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: BorderRadius.circular(5.r),
         borderSide: BorderSide(color: borderColor, width: 1.5),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: BorderRadius.circular(5.r),
         borderSide: BorderSide.none,
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: BorderRadius.circular(5.r),
         borderSide: const BorderSide(color: AppColors.errorColor, width: 1.5),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: BorderRadius.circular(5.r),
         borderSide: const BorderSide(color: AppColors.errorColor, width: 1.5),
       ),
       labelStyle: Styles.textStyle12.copyWith(

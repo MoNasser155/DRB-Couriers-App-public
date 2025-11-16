@@ -33,9 +33,7 @@ dependencies:
   flutter_map: ^7.0.2
   # for splash screen.
   flutter_native_splash: ^2.4.7
-  # star reting
-  flutter_rating: ^2.0.2
-  # for adapting screen and font size.
+  # flutter_rating: ^2.0.2
   flutter_screenutil: ^5.9.3
   # provides API to store data in secure storage.
   flutter_secure_storage: ^9.2.4
@@ -53,12 +51,21 @@ dependencies:
   permission_handler: null
   # reading and writing simple key-value pairs.
   shared_preferences: null
+  url_launcher: ^6.3.2
+  dartz: ^0.10.1
+  watcher: ^1.1.4
+  # Freezed + JSON annotations for generated immutable models
+  freezed_annotation: ^2.3.2
+  json_annotation: ^4.8.1
   # for skeleton loading effect.
   skeletonizer: ^2.1.0+1
-  # Flutter plugin for launching a URL.
-  url_launcher: ^6.3.2
-  # for watching changes in files and directories.
-  watcher: ^1.1.4
+  # for charts.
+  fl_chart: ^0.69.0
+  # star reting
+  flutter_rating: ^2.0.2
+  image_picker: ^1.2.1
+
+
 
 dev_dependencies:
   # for generating launcher icons.

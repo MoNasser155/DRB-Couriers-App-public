@@ -17,11 +17,11 @@ class CustomAppBarWithDivider extends StatelessWidget
     return AppBar(
       title: Text(title, style: TextStyle(fontSize: 14.sp)),
       centerTitle: false,
-      backgroundColor: Colors.white,
-      foregroundColor: Colors.black,
+      backgroundColor: const Color(0xFF092325),
+      foregroundColor: Colors.white,
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(1),
-        child: Divider(height: 1, color: Colors.grey[300]),
+        child: Divider(height: 1, color: Colors.white.withOpacity(0.1)),
       ),
     );
   }
