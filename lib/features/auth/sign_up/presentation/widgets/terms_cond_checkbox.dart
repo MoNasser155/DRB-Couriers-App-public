@@ -1,3 +1,5 @@
+import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
+import 'package:courier_app/core/routing/routes.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import '../../../../../core/helpers/helper_methods/spacing.dart';
@@ -57,7 +59,13 @@ class _TermsCondCheckBoxState extends State<TermsCondCheckBox> {
                         decoration: TextDecoration.underline,
                         decorationColor: AppColors.primaryColor,
                       ),
-                      recognizer: TapGestureRecognizer()..onTap = () {},
+                      recognizer:
+                          TapGestureRecognizer()
+                            ..onTap = () {
+                              context.pushNamed(
+                                Routes.termsAndConditionsScreen,
+                              );
+                            },
                     ),
                     TextSpan(
                       text:
