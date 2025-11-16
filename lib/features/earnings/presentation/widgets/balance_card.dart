@@ -20,7 +20,7 @@ class BalanceCard extends StatelessWidget {
       height: 103.h,
       padding: EdgeInsets.all(15.w),
       decoration: BoxDecoration(
-        color: const Color(0xFFD1E5E6),
+        color: Colors.white.withOpacity(0.1),
         borderRadius: BorderRadius.circular(5.r),
       ),
       child: Row(
@@ -35,7 +35,7 @@ class BalanceCard extends StatelessWidget {
                 'Current Balance ($currency)',
                 style: TextStyle(
                   fontSize: 10.sp,
-                  color: Color(0xFF111111),
+                  color: Colors.white,
                   fontWeight: FontWeight.w400,
                 ),
               ),
@@ -44,7 +44,7 @@ class BalanceCard extends StatelessWidget {
                 'As at $asAtDate',
                 style: TextStyle(
                   fontSize: 12.sp,
-                  color: Color(0xFF111111),
+                  color: Colors.white,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -61,7 +61,7 @@ class BalanceCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 15.sp,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF111111),
+                      color: Colors.white,
                       height: 1,
                     ),
                   ),
@@ -70,7 +70,7 @@ class BalanceCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 32.sp,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF111111),
+                      color: Colors.white,
                       height: 1,
                     ),
                   ),
