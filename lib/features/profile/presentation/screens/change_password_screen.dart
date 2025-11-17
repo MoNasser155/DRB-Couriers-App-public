@@ -31,7 +31,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-  
       appBar: CustomAppBar(title: 'Reset your password', showBackButton: true),
       body: SafeArea(
         child: Padding(

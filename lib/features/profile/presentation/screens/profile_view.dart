@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../edit_profile/cubits/profile_cubit.dart';
 import '../widgets/profile_body.dart';
 
 class ProfileView extends StatelessWidget {
@@ -6,8 +8,9 @@ class ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: ProfileBody(),
+    return BlocProvider(
+      create: (context) => ProfileCubit()..loadUserProfile(),
+      child: const Scaffold(body: ProfileBody()),
     );
   }
 }
