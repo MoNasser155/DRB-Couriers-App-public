@@ -1,0 +1,141 @@
+import 'package:courier_app/core/extensions/custom_sizedbox.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/theming/app_colors.dart';
+import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:courier_app/features/profile/presentation/support/presentation/widgets/socail_icon.dart';
+import 'package:courier_app/features/profile/presentation/support/presentation/widgets/support_option_card.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'faq_item.dart';
+
+class SupportBody extends StatelessWidget {
+  const SupportBody({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: context.symmetric(horizontal: 24.0, vertical: 20.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'How can we help you?',
+              style: AppTextStyles.avenir24Bold.copyWith(
+                color: AppColors.white,
+                fontSize: 22.sp,
+              ),
+            ),
+            8.h.boxH,
+            Text(
+              'Get in touch with our support team',
+              style: AppTextStyles.avenir16Regular.copyWith(
+                color: AppColors.grey400,
+                fontSize: 14.sp,
+              ),
+            ),
+            25.h.boxH,
+            Text(
+              'Contact Us',
+              style: AppTextStyles.avenir18Medium.copyWith(
+                color: AppColors.white,
+                fontSize: 18.sp,
+              ),
+            ),
+            16.h.boxH,
+
+            SupportOptionCard(
+              icon: Icons.email_outlined,
+              title: 'Email Support',
+              subtitle: 'support@courierapp.com',
+              description: 'We\'ll respond within 24 hours',
+              onTap: () {},
+            ),
+            16.h.boxH,
+
+            SupportOptionCard(
+              icon: Icons.phone_outlined,
+              title: 'Phone Support',
+              subtitle: '+1 (234) 567-890',
+              description: 'Available Mon-Fri, 9AM-6PM',
+              onTap: () {},
+            ),
+            16.h.boxH,
+
+            SupportOptionCard(
+              icon: Icons.chat_bubble_outline,
+              title: 'Live Chat',
+              subtitle: 'Chat with us now',
+              description: 'Average response time: 5 mins',
+              onTap: () {},
+            ),
+            32.h.boxH,
+
+            Text(
+              'Frequently Asked Questions',
+              style: AppTextStyles.avenir18Medium.copyWith(
+                color: AppColors.white,
+                fontSize: 18.sp,
+              ),
+            ),
+            16.h.boxH,
+            FaqItem(
+              question: 'How do I update my profile?',
+              answer:
+                  'Go to Profile > Edit Profile to update your personal information, vehicle details, and contact information.',
+            ),
+            FaqItem(
+              question: 'How do I track my earnings?',
+              answer:
+                  'Navigate to Earnings & Performance section to view detailed analytics of your earnings, completed orders, and performance metrics.',
+            ),
+
+            FaqItem(
+              question: 'What payment methods are supported?',
+              answer:
+                  'We support Cash on Delivery and Visa/Mastercard payments. You can manage your payment methods in the Payment section.',
+            ),
+            FaqItem(
+              question: 'How do I upload required documents?',
+              answer:
+                  'Go to Documents section in your profile to upload and manage all required documents like ID, driver\'s license, and vehicle registration.',
+            ),
+
+            12.h.boxH,
+
+            Text(
+              'Follow Us',
+              style: AppTextStyles.avenir18Medium.copyWith(
+                color: AppColors.white,
+                fontSize: 18.sp,
+              ),
+            ),
+            16.h.boxH,
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 10.w,
+
+              children: [
+                const SocialIcon(icon: Icons.facebook),
+                const SocialIcon(icon: Icons.telegram),
+              ],
+            ),
+            20.h.boxH,
+            Center(
+              child: Text(
+                'App Version 1.0.0',
+                style: AppTextStyles.avenir14Regular.copyWith(
+                  color: AppColors.grey500,
+                  fontSize: 12.sp,
+                ),
+              ),
+            ),
+            10.h.boxH,
+          ],
+        ),
+      ),
+    );
+  }
+}
