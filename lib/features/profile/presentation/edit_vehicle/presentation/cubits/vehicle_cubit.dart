@@ -32,6 +32,7 @@ class VehicleCubit extends Cubit<VehicleState> {
 
   void setVehicleType(VehicleType type) {
     _selectedVehicleType = type;
+    emit(VehicleTypeChanged(type: type));
   }
 
   void setLicenseImagePath(String? path) {

@@ -2,6 +2,12 @@ part of 'vehicle_cubit.dart';
 
 abstract class VehicleState {}
 
+class VehicleTypeChanged extends VehicleState {
+  final VehicleType type;
+
+  VehicleTypeChanged({required this.type});
+}
+
 class VehicleInitial extends VehicleState {}
 
 class VehicleLoading extends VehicleState {}
