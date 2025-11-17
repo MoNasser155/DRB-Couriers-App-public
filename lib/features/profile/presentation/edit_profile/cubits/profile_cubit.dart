@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/di/services_locator.dart';
 import '../../../../../core/widgets/custom_snakbar.dart';
+import '../../../../../core/routing/routes.dart';
+import '../../../../../core/helpers/base_extensions/context/navigation.dart';
 import '../../../../auth/data/models/user_model.dart';
+import '../../../../auth/data/repos/auth_repo.dart';
 import '../../../data/models/update_profile_params.dart';
 import '../../../data/repos/profile_repo.dart';
 
@@ -13,6 +16,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   ProfileCubit() : super(ProfileInitial());
 
   final _profileRepo = sl<ProfileRepo>();
+  final _authRepo = sl<AuthRepo>();
 
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
@@ -115,6 +119,29 @@ class ProfileCubit extends Cubit<ProfileState> {
     if (context.mounted) {
       showErrorSnackBar(context, message);
     }
+  }
+
+  Future<void> logout(BuildContext context) async {
+    emit(ProfileLoading());
+
+    final result = await _authRepo.logout();
+
+    result.fold(
+      (failure) {
+        emit(ProfileError(message: failure.message));
+        if (context.mounted) {
+          showErrorSnackBar(context, failure.message);
+        }
+      },
+      (_) {
+        if (context.mounted) {
+          context.pushNamedAndRemoveUntil(
+            Routes.loginScreen,
+            predicate: (_) => false,
+          );
+        }
+      },
+    );
   }
 
   @override

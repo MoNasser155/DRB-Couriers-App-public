@@ -26,3 +26,5 @@ class ProfileError extends ProfileState {
 
   ProfileError({required this.message});
 }
+
+class ProfileLoggedOut extends ProfileState {}

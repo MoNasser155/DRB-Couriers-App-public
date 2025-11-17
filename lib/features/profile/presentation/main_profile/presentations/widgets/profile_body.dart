@@ -12,6 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../core/constants/app_values.dart';
+import '../../../../../../core/widgets/custom_dialog.dart';
 import '../../../edit_profile/cubits/profile_cubit.dart';
 
 class ProfileBody extends StatelessWidget {
@@ -26,7 +27,7 @@ class ProfileBody extends StatelessWidget {
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         child: Padding(
-          padding: context.symmetric(horizontal: 20.w, vertical: 35.h),
+          padding: context.symmetric(horizontal: 20.w, vertical: 40.h),
           child: Column(
             children: [
               BlocBuilder<ProfileCubit, ProfileState>(
@@ -129,7 +130,21 @@ class ProfileBody extends StatelessWidget {
               10.h.boxH,
               AppTextButton(
                 buttonText: 'logo out',
-                onPressed: () {},
+                onPressed: () {
+                  CustomDialog.show(
+                    context: context,
+                    title: 'Logout',
+                    message:
+                        'Are you sure you want to logout from your account?',
+                    confirmText: 'Logout',
+                    cancelText: 'Cancel',
+                    isDanger: true,
+                    icon: Icons.logout_rounded,
+                    onConfirm: () {
+                      cubit.logout(context);
+                    },
+                  );
+                },
                 buttonHeight: 56.h,
                 borderRadius: AppRadius.kRadius12,
                 backgroundColor: Colors.transparent,
