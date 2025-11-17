@@ -7,12 +7,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'core/di/services_locator.dart';
 import 'features/auth/data/repos/auth_repo.dart';
 
-final authRepo = sl<AuthRepo>();
-final user = authRepo.getCurrentUser();
+
 
 class CourierApp extends StatelessWidget {
   const CourierApp({super.key});
+  String _getInitialRoute() {
+    final authRepo = sl<AuthRepo>();
+    final user = authRepo.getCurrentUser();
+    final userId = user?.userId;
 
+    return (userId != null && userId.isNotEmpty)
+        ? Routes.mainView
+        : Routes.onboardingScreen;
+  }
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
@@ -20,6 +27,7 @@ class CourierApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
+
         return MaterialApp(
           localizationsDelegates: context.localizationDelegates,
           supportedLocales: context.supportedLocales,
@@ -27,9 +35,7 @@ class CourierApp extends StatelessWidget {
           navigatorKey: AppNavigator.navigatorKey,
           debugShowCheckedModeBanner: false,
           initialRoute:
-              user.userId!.isNotEmpty
-                  ? Routes.mainView
-                  : Routes.onboardingScreen,
+              _getInitialRoute(),
           theme: AppTheme.darkTheme,
           onGenerateRoute: AppRoutes.onGenerateRoute,
         );

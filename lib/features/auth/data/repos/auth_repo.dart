@@ -19,7 +19,7 @@ abstract class AuthRepo {
   Future<Either<Failure, UserModel>> getUserData({required String userId});
   Future<void> saveUserData({required UserModel userModel});
   Future<Either<Failure, void>> sendPasswordResetEmail({required String email});
-  UserModel getCurrentUser();
+  UserModel? getCurrentUser();
 }
 
 class AuthRepoImpl implements AuthRepo {
@@ -139,8 +139,9 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  UserModel getCurrentUser() {
+  UserModel? getCurrentUser() {
     final userData = CacheStorage.read(AppConstants.userKey, isDecoded: true);
+    if (userData == null) return null;
     return UserModel.fromFireStore(userData);
   }
 }
