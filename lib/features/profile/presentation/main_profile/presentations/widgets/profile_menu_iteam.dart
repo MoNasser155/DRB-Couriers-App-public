@@ -1,8 +1,9 @@
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theming/app_colors.dart';
-import '../../../../core/widgets/custom_list_tile.dart';
+import '../../../../../../core/theming/app_colors.dart';
+import '../../../../../../core/widgets/custom_list_tile.dart';
+
 
 class ProfileMenuItem extends StatelessWidget {
   final IconData icon;

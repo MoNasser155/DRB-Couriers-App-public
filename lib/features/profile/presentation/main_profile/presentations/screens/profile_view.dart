@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../edit_profile/cubits/profile_cubit.dart';
+import '../../../edit_profile/cubits/profile_cubit.dart';
 import '../widgets/profile_body.dart';
 
 class ProfileView extends StatelessWidget {

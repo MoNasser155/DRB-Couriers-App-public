@@ -1,11 +1,11 @@
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../../../core/constants/app_assets.dart';
-import '../../../../core/constants/app_values.dart';
-import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/app_text_styles.dart';
-import '../../../../core/widgets/app_text_button.dart';
+import '../../../../../../core/constants/app_assets.dart';
+import '../../../../../../core/constants/app_values.dart';
+import '../../../../../../core/theming/app_colors.dart';
+import '../../../../../../core/theming/app_text_styles.dart';
+import '../../../../../../core/widgets/app_text_button.dart';
 
 class EditDocumentBody extends StatelessWidget {
   const EditDocumentBody({super.key});

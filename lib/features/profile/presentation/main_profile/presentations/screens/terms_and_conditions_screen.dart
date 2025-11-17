@@ -1,9 +1,10 @@
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/core/widgets/custom_appbar.dart';
-import 'package:courier_app/features/profile/presentation/widgets/terms_section_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../widgets/terms_section_item.dart';
 
 class TermsAndConditionsScreen extends StatelessWidget {
   const TermsAndConditionsScreen({super.key});

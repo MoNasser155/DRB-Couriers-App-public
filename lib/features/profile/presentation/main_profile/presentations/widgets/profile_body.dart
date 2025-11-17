@@ -5,13 +5,14 @@ import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:courier_app/core/widgets/custom_refresh_indicator.dart';
-import 'package:courier_app/features/profile/presentation/widgets/profile_header.dart';
-import 'package:courier_app/features/profile/presentation/widgets/profile_menu_iteam.dart';
+import 'package:courier_app/features/profile/presentation/main_profile/presentations/widgets/profile_header.dart';
+import 'package:courier_app/features/profile/presentation/main_profile/presentations/widgets/profile_menu_iteam.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/constants/app_values.dart';
-import '../edit_profile/cubits/profile_cubit.dart';
+
+import '../../../../../../core/constants/app_values.dart';
+import '../../../edit_profile/cubits/profile_cubit.dart';
 
 class ProfileBody extends StatelessWidget {
   const ProfileBody({super.key});

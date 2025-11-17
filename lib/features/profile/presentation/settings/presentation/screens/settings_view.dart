@@ -1,7 +1,8 @@
-import 'package:courier_app/features/profile/presentation/widgets/settings_body.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/widgets/custom_appbar.dart';
+import '../../../../../../core/widgets/custom_appbar.dart';
+import '../widgets/settings_body.dart';
+
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});

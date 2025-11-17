@@ -4,9 +4,10 @@ import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/constants/app_values.dart';
-import '../../../../core/extensions/custom_sizedbox.dart';
-import '../../../../core/widgets/custom_list_tile.dart';
+import '../../../../../../core/constants/app_values.dart';
+import '../../../../../../core/extensions/custom_sizedbox.dart';
+import '../../../../../../core/widgets/custom_list_tile.dart';
+
 
 class SettingsBody extends StatelessWidget {
   const SettingsBody({super.key});

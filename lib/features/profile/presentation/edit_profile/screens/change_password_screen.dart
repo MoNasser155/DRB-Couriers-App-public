@@ -2,9 +2,9 @@ import 'package:courier_app/core/constants/app_values.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/core/widgets/custom_appbar.dart';
-import 'package:courier_app/features/profile/presentation/widgets/change_password_button.dart';
-import 'package:courier_app/features/profile/presentation/widgets/change_password_form.dart';
-import 'package:courier_app/features/profile/presentation/widgets/password_requirement_text.dart';
+import 'package:courier_app/features/profile/presentation/edit_profile/widgets/change_password_button.dart';
+import 'package:courier_app/features/profile/presentation/edit_profile/widgets/change_password_form.dart';
+import 'package:courier_app/features/profile/presentation/edit_profile/widgets/password_requirement_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

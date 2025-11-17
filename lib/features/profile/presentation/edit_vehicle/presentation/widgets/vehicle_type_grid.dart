@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:courier_app/core/enums/vehicle_type.dart';
-import 'package:courier_app/features/profile/presentation/widgets/vehicle_type_card.dart';
+import 'package:courier_app/features/profile/presentation/edit_vehicle/presentation/widgets/vehicle_type_card.dart';
 
 class VehicleTypeGrid extends StatelessWidget {
   final VehicleType selected;

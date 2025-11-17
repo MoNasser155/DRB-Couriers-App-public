@@ -5,9 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../core/constants/app_assets.dart';
-import '../../../../core/routing/routes.dart';
-import '../../../../core/widgets/custom_list_tile.dart';
+import '../../../../../../core/constants/app_assets.dart';
+import '../../../../../../core/routing/routes.dart';
+import '../../../../../../core/widgets/custom_list_tile.dart';
+
 
 class DocumentItem extends StatelessWidget {
   final String icon;

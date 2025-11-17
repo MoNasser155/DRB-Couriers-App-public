@@ -3,7 +3,7 @@ import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/constants/app_assets.dart';
+import '../../../../../../core/constants/app_assets.dart';
 import 'document_iteam.dart';
 
 class DocumentsBody extends StatelessWidget {

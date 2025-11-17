@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/extensions/custom_sizedbox.dart';
-import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/app_text_styles.dart';
-import '../../../auth/data/models/user_model.dart';
+import '../../../../../../core/extensions/custom_sizedbox.dart';
+import '../../../../../../core/theming/app_colors.dart';
+import '../../../../../../core/theming/app_text_styles.dart';
+import '../../../../../auth/data/models/user_model.dart';
 import 'profile_avatar.dart';
 
 class ProfileHeader extends StatelessWidget {

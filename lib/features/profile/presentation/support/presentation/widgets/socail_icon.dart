@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/theming/app_colors.dart';
+import '../../../../../../core/theming/app_colors.dart';
 
 class SocialIcon extends StatelessWidget {
   const SocialIcon({super.key, required this.icon, this.onTap});

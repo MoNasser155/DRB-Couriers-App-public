@@ -2,11 +2,12 @@ import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
-import 'package:courier_app/features/profile/presentation/widgets/faq_item.dart';
-import 'package:courier_app/features/profile/presentation/widgets/socail_icon.dart';
-import 'package:courier_app/features/profile/presentation/widgets/support_option_card.dart';
+import 'package:courier_app/features/profile/presentation/support/presentation/widgets/socail_icon.dart';
+import 'package:courier_app/features/profile/presentation/support/presentation/widgets/support_option_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'faq_item.dart';
 
 class SupportBody extends StatelessWidget {
   const SupportBody({super.key});

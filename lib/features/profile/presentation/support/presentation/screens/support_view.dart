@@ -1,7 +1,7 @@
-import 'package:courier_app/features/profile/presentation/widgets/support_body.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/widgets/custom_appbar.dart';
+import '../../../../../../core/widgets/custom_appbar.dart';
+import '../widgets/support_body.dart';
 
 class SupportView extends StatelessWidget {
   const SupportView({super.key});
