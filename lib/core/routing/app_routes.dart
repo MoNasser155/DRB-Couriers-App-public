@@ -19,12 +19,12 @@ import 'package:courier_app/features/payment/presentation/screens/payment_method
 import 'package:courier_app/features/profile/presentation/screens/change_password_screen.dart';
 import 'package:courier_app/features/profile/presentation/screens/support_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/terms_and_conditions_screen.dart';
-import 'package:courier_app/features/profile/presentation/screens/edit_profile_view.dart';
 import 'package:courier_app/features/profile/presentation/screens/vehicle_info_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../features/earnings_and_performance/data/models/earnings_summary_model.dart';
 import '../../features/earnings_and_performance/presentation/screens/earinings_details_screen.dart';
+import '../../features/profile/presentation/edit_profile/screens/edit_profile_view.dart';
 import '../../features/profile/presentation/screens/documents_view.dart';
 import '../../features/profile/presentation/screens/edit_document_screen.dart';
 import '../../features/profile/presentation/screens/profile_view.dart';
