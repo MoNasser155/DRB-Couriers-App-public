@@ -1,0 +1,128 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter/material.dart';
+
+import '../../../../../core/di/services_locator.dart';
+import '../../../../../core/widgets/custom_snakbar.dart';
+import '../../../../auth/data/models/user_model.dart';
+import '../../../data/models/update_profile_params.dart';
+import '../../../data/repos/profile_repo.dart';
+
+part 'profile_state.dart';
+
+class ProfileCubit extends Cubit<ProfileState> {
+  ProfileCubit() : super(ProfileInitial());
+
+  final _profileRepo = sl<ProfileRepo>();
+
+  final firstNameController = TextEditingController();
+  final lastNameController = TextEditingController();
+  final emailController = TextEditingController();
+  final phoneController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+
+  String? selectedImagePath;
+
+  void setImagePath(String? path) {
+    selectedImagePath = path;
+  }
+
+  Future<void> loadUserProfile() async {
+    emit(ProfileLoading());
+
+    final cachedUser = _profileRepo.getCachedUser();
+
+    if (cachedUser == null) {
+      emit(ProfileError(message: 'No user data found'));
+      return;
+    }
+
+    _fillControllers(cachedUser);
+    emit(ProfileLoaded(user: cachedUser));
+
+    final result = await _profileRepo.getUserProfile(
+      userId: cachedUser.userId!,
+    );
+
+    result.fold((failure) => emit(ProfileLoaded(user: cachedUser)), (user) {
+      _fillControllers(user);
+      emit(ProfileLoaded(user: user));
+    });
+  }
+
+  void _fillControllers(UserModel user) {
+    final nameParts = (user.username ?? '').split(' ');
+    firstNameController.text = nameParts.isNotEmpty ? nameParts[0] : '';
+    lastNameController.text =
+        nameParts.length > 1 ? nameParts.sublist(1).join(' ') : '';
+    emailController.text = user.email ?? '';
+    phoneController.text = user.phone ?? '';
+  }
+
+  Future<void> updateProfile(BuildContext context) async {
+    if (!formKey.currentState!.validate()) return;
+
+    final user = _profileRepo.getCachedUser();
+    if (user?.userId == null) {
+      _showError(context, 'User not found');
+      return;
+    }
+
+    emit(ProfileUpdating());
+
+    final params = UpdateProfileParams(
+      userId: user!.userId!,
+      username: '${firstNameController.text} ${lastNameController.text}',
+      email: emailController.text,
+      phone: phoneController.text,
+      imageUrl: selectedImagePath ?? user.imageUrl,
+    );
+
+    final result = await _profileRepo.updateProfile(params: params);
+
+    result.fold(
+      (failure) => _showError(context, failure.message),
+      (_) => _refreshAndNavigateBack(context, user.userId!),
+    );
+  }
+
+  Future<void> _refreshAndNavigateBack(
+    BuildContext context,
+    String userId,
+  ) async {
+    final result = await _profileRepo.getUserProfile(userId: userId);
+
+    result.fold(
+      (failure) => _showError(context, 'Updated but failed to refresh'),
+      (updatedUser) {
+        _fillControllers(updatedUser);
+        emit(
+          ProfileUpdateSuccess(
+            message: 'Profile updated successfully',
+            user: updatedUser,
+          ),
+        );
+
+        if (context.mounted) {
+          showSuccessSnackBar(context, 'Profile updated successfully');
+          Navigator.pop(context, true);
+        }
+      },
+    );
+  }
+
+  void _showError(BuildContext context, String message) {
+    emit(ProfileError(message: message));
+    if (context.mounted) {
+      showErrorSnackBar(context, message);
+    }
+  }
+
+  @override
+  Future<void> close() {
+    firstNameController.dispose();
+    lastNameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    return super.close();
+  }
+}
