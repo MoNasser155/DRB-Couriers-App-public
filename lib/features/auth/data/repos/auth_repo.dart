@@ -20,6 +20,9 @@ abstract class AuthRepo {
   Future<void> saveUserData({required UserModel userModel});
   Future<Either<Failure, void>> sendPasswordResetEmail({required String email});
   UserModel? getCurrentUser();
+  User? getCurrentFirebaseUser();
+  Future<Either<Failure, void>> logout();
+  Future<Either<Failure, void>> deleteAccount();
 }
 
 class AuthRepoImpl implements AuthRepo {
@@ -64,7 +67,9 @@ class AuthRepoImpl implements AuthRepo {
         (failure) {
           return Left(failure);
         },
-        (_) {
+        (_) async {
+          // Save user data to cache after successful signup
+          await saveUserData(userModel: userModel);
           return Right(credential.user!);
         },
       );
@@ -143,5 +148,46 @@ class AuthRepoImpl implements AuthRepo {
     final userData = CacheStorage.read(AppConstants.userKey, isDecoded: true);
     if (userData == null) return null;
     return UserModel.fromFireStore(userData);
+  }
+
+  @override
+  User? getCurrentFirebaseUser() {
+    return _firebaseAuth.currentUser;
+  }
+
+  @override
+  Future<Either<Failure, void>> logout() async {
+    try {
+      await _firebaseAuth.signOut();
+      await CacheStorage.deleteAll();
+      return const Right(null);
+    } catch (e, stack) {
+      return Left(FirebaseFailure.from(e, stack));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> deleteAccount() async {
+    try {
+      final currentUser = _firebaseAuth.currentUser;
+      if (currentUser == null) {
+        return Left(
+          FirebaseFailure(
+            code: 'NO_USER',
+            message: 'No user is currently signed in',
+          ),
+        );
+      }
+
+      final userId = currentUser.uid;
+
+      await _firestore.collection(AppCollections.courier).doc(userId).delete();
+      await currentUser.delete();
+      await CacheStorage.deleteAll();
+
+      return const Right(null);
+    } catch (e, stack) {
+      return Left(FirebaseFailure.from(e, stack));
+    }
   }
 }

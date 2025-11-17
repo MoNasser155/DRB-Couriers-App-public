@@ -16,19 +16,19 @@ import 'package:courier_app/features/package_request/presentation/screens/packag
 import 'package:courier_app/features/packages_screen/data/repos/package_repo_impl.dart';
 import 'package:courier_app/features/packages_screen/presentation/screens/package_screen.dart';
 import 'package:courier_app/features/payment/presentation/screens/payment_method_view.dart';
-import 'package:courier_app/features/profile/presentation/screens/change_password_screen.dart';
-import 'package:courier_app/features/profile/presentation/screens/support_view.dart';
-import 'package:courier_app/features/profile/presentation/screens/terms_and_conditions_screen.dart';
-import 'package:courier_app/features/profile/presentation/screens/edit_profile_view.dart';
-import 'package:courier_app/features/profile/presentation/screens/vehicle_info_view.dart';
+import 'package:courier_app/features/profile/presentation/edit_profile/screens/change_password_screen.dart';
+import 'package:courier_app/features/profile/presentation/edit_vehicle/presentation/screens/vehicle_info_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../features/earnings_and_performance/data/models/earnings_summary_model.dart';
 import '../../features/earnings_and_performance/presentation/screens/earinings_details_screen.dart';
-import '../../features/profile/presentation/screens/documents_view.dart';
-import '../../features/profile/presentation/screens/edit_document_screen.dart';
-import '../../features/profile/presentation/screens/profile_view.dart';
-import '../../features/profile/presentation/screens/settings_view.dart';
+import '../../features/profile/presentation/edit_profile/screens/edit_profile_view.dart';
+import '../../features/profile/presentation/doucuments/presentations/screens/documents_view.dart';
+import '../../features/profile/presentation/doucuments/presentations/screens/edit_document_screen.dart';
+import '../../features/profile/presentation/main_profile/presentations/screens/profile_view.dart';
+import '../../features/profile/presentation/main_profile/presentations/screens/terms_and_conditions_screen.dart';
+import '../../features/profile/presentation/settings/presentation/screens/settings_view.dart';
+import '../../features/profile/presentation/support/presentation/screens/support_view.dart';
 import '../languages/local_keys.g.dart';
 
 class AppRoutes {
