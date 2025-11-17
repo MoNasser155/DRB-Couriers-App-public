@@ -33,11 +33,31 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<void> loadUserProfile() async {
     emit(ProfileLoading());
 
-    final cachedUser = _profileRepo.getCachedUser();
+    var cachedUser = _profileRepo.getCachedUser();
 
+    // If no cached user, try to get current user from Firebase Auth and fetch from Firestore
     if (cachedUser == null) {
-      emit(ProfileError(message: 'No user data found'));
-      return;
+      final authUser = _authRepo.getCurrentUser();
+      if (authUser != null) {
+        cachedUser = authUser;
+      } else {
+        final firebaseUser = _authRepo.getCurrentFirebaseUser();
+        if (firebaseUser != null) {
+          final result = await _profileRepo.getUserProfile(
+            userId: firebaseUser.uid,
+          );
+          result.fold(
+            (failure) => emit(ProfileError(message: failure.message)),
+            (user) {
+              _fillControllers(user);
+              emit(ProfileLoaded(user: user));
+            },
+          );
+          return;
+        }
+        emit(ProfileError(message: 'No user data found'));
+        return;
+      }
     }
 
     _fillControllers(cachedUser);
@@ -47,7 +67,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       userId: cachedUser.userId!,
     );
 
-    result.fold((failure) => emit(ProfileLoaded(user: cachedUser)), (user) {
+    result.fold((failure) => emit(ProfileLoaded(user: cachedUser!)), (user) {
       _fillControllers(user);
       emit(ProfileLoaded(user: user));
     });

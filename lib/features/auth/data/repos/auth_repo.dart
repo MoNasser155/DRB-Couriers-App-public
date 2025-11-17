@@ -20,6 +20,7 @@ abstract class AuthRepo {
   Future<void> saveUserData({required UserModel userModel});
   Future<Either<Failure, void>> sendPasswordResetEmail({required String email});
   UserModel? getCurrentUser();
+  User? getCurrentFirebaseUser();
   Future<Either<Failure, void>> logout();
 }
 
@@ -65,7 +66,9 @@ class AuthRepoImpl implements AuthRepo {
         (failure) {
           return Left(failure);
         },
-        (_) {
+        (_) async {
+          // Save user data to cache after successful signup
+          await saveUserData(userModel: userModel);
           return Right(credential.user!);
         },
       );
@@ -144,6 +147,11 @@ class AuthRepoImpl implements AuthRepo {
     final userData = CacheStorage.read(AppConstants.userKey, isDecoded: true);
     if (userData == null) return null;
     return UserModel.fromFireStore(userData);
+  }
+
+  @override
+  User? getCurrentFirebaseUser() {
+    return _firebaseAuth.currentUser;
   }
 
   @override
