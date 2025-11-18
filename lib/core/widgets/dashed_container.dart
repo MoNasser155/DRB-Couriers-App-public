@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import '../constants/app_values.dart';
 import '../theming/app_colors.dart';
@@ -26,8 +27,7 @@ class DashedBorderContainer extends StatelessWidget {
     return Center(
       child: CustomPaint(
         painter: DashedBorderPainter(
-          
-          color: color,
+          color: context.colorScheme.secondaryFixed,
           strokeWidth: strokeWidth,
           dashWidth: dashWidth,
           dashSpace: dashSpace,

@@ -1,5 +1,6 @@
 import 'package:courier_app/core/constants/app_values.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/size_extension.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -34,29 +35,23 @@ class ExpandedDropdown<T> extends StatelessWidget {
       child: DropdownButtonFormField<T>(
         decoration: InputDecoration(
           contentPadding: EdgeInsets.symmetric(
-            horizontal: AppSpacing.h16,
+            horizontal: AppPadding.p4,
             vertical: AppPadding.p12,
           ),
           filled: false,
 
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(AppRadius.kRadius4),
-            borderSide: BorderSide(color: AppColors.grey400),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(AppRadius.kRadius4),
-            borderSide: BorderSide(color: AppColors.primaryColor),
-          ),
-
+          // enabledBorder: OutlineInputBorder(
+          //   borderRadius: BorderRadius.circular(AppRadius.kRadius4),
+          //   borderSide: BorderSide(color: AppColors.grey400),
+          // ),
+          // focusedBorder: OutlineInputBorder(
+          //   borderRadius: BorderRadius.circular(AppRadius.kRadius4),
+          //   borderSide: BorderSide(color: AppColors.primaryColor),
+          // ),
           hintText: hint,
-          labelStyle: AppTextStyles.avenir14Regular,
-          border: OutlineInputBorder(
-            borderSide: BorderSide(color: AppColors.grey400),
-            borderRadius: BorderRadius.circular(AppRadius.kRadius4),
-          ),
+          // labelStyle: AppTextStyles.avenir14Regular,
         ),
-
-        dropdownColor: AppColors.darkScaffoldBackgroundColor,
+        dropdownColor: context.colorScheme.inversePrimary,
         menuMaxHeight: context.height / 2,
         isExpanded: true,
         elevation: 8,
