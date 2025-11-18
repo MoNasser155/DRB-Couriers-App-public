@@ -461,8 +461,8 @@ class AppTheme {
         labelMedium: AppTextStyles.avenir12Medium.copyWith(
           color: scheme.onSurface.withValues(alpha: 0.87),
         ),
-        labelSmall: AppTextStyles.avenir10Regular.copyWith(
-          color: scheme.onSurface.withValues(alpha: 0.6),
+        labelSmall: AppTextStyles.selectedNavBar.copyWith(
+          color: scheme.onPrimaryFixed,
         ),
       ),
 
@@ -593,6 +593,7 @@ class AppTheme {
     onPrimary: AppColors.black,
     secondary: AppColors.secondaryColor,
     onSecondary: AppColors.primaryColor,
+    onPrimaryFixed: AppColors.secondaryColor,
     tertiary: AppColors.tertiaryColor,
     onTertiary: AppColors.secondaryColor,
     primaryContainer: AppColors.lightPrimaryContainer,
@@ -615,6 +616,7 @@ class AppTheme {
     onPrimary: AppColors.white,
     secondary: AppColors.secondaryColor,
     onSecondary: AppColors.white,
+    onPrimaryFixed: AppColors.primaryColor,
     tertiary: AppColors.tertiaryColor,
     onTertiary: AppColors.primaryColor,
     primaryContainer: AppColors.darkPrimaryContainer,
