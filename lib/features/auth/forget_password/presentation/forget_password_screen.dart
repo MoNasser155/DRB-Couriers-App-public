@@ -59,7 +59,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                       buttonText: 'Send',
                       textStyle: AppTextStyles.buttonTextStyle,
                       onPressed: () {
-                        cubit.sendResetPasswordEmail();
+                        cubit.sendResetPasswordEmail(context);
                       },
                     ),
                     verticalSpace(20),
