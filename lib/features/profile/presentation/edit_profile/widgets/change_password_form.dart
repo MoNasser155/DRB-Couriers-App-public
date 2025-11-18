@@ -1,4 +1,5 @@
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
+import 'package:courier_app/core/helpers/helper_methods/validators.dart';
 import 'package:courier_app/core/widgets/custom_pass_filed.dart';
 import 'package:flutter/material.dart';
 
@@ -23,6 +24,9 @@ class ChangePasswordForm extends StatelessWidget {
           controller: oldPasswordController,
           enabeledBorder: Colors.white.withValues(alpha: 0.6),
           iconColor: Colors.white.withValues(alpha: 0.6),
+          validate: (value) {
+            return Validators.validateLoginPassword(value);
+          },
         ),
         verticalSpace(16),
         PassFieldWithLabel(
@@ -30,6 +34,9 @@ class ChangePasswordForm extends StatelessWidget {
           controller: newPasswordController,
           enabeledBorder: Colors.white.withValues(alpha: 0.6),
           iconColor: Colors.white.withValues(alpha: 0.6),
+          validate: (value) {
+            return Validators.validatePassword(value);
+          },
         ),
         verticalSpace(16),
         PassFieldWithLabel(
@@ -37,6 +44,12 @@ class ChangePasswordForm extends StatelessWidget {
           controller: confirmPasswordController,
           enabeledBorder: Colors.white.withValues(alpha: 0.6),
           iconColor: Colors.white.withValues(alpha: 0.6),
+          validate: (value) {
+            return Validators.validateConfirmPassword(
+              value,
+              newPasswordController.text,
+            );
+          },
         ),
       ],
     );
