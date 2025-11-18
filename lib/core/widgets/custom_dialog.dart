@@ -177,6 +177,7 @@ class CustomDialog extends StatelessWidget {
     return showDialog<bool>(
       context: context,
       barrierDismissible: false,
+      
       builder:
           (context) => CustomDialog(
             title: title,

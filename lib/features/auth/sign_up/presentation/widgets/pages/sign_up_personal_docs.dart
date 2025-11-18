@@ -56,11 +56,7 @@ class SignUpPersonalDocs extends StatelessWidget {
                   title: 'Upload license paper',
                   onTap: () {},
                 ),
-                TermsCondCheckBox(
-                  onChanged: (val) {
-                    cubit.toggleAcceptTerms();
-                  },
-                ),
+                TermsCondCheckBox(),
               ],
             ),
           );

@@ -30,7 +30,7 @@ class ResendCodeSection extends StatelessWidget {
                   onTap:
                       state.timerSeconds == 0
                           ? () {
-                            cubit.sendResetPasswordEmail();
+                            cubit.sendResetPasswordEmail( context);
                           }
                           : null,
                   child: Text(
