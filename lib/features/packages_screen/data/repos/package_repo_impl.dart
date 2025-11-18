@@ -65,7 +65,7 @@ class PackageRepoImpl implements PackageRepo {
       final snapshot =
           await firestore
               .collection('packages')
-              .where('packageId', isEqualTo: trackingId)
+              .where('package_id', isEqualTo: trackingId)
               .limit(1)
               .get();
 

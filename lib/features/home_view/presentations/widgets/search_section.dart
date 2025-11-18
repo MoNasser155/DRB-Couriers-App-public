@@ -26,7 +26,12 @@ class SearchSection extends StatelessWidget {
             if (state is GetPackageByIdLoading) {
               CircularProgressIndicator();
             } else if (state is GetPackageByIdSuccess) {
-              Navigator.pushNamed(context, Routes.packageRequestScreen);
+              searchController.clear();
+              Navigator.pushNamed(
+                context,
+                Routes.packageRequestScreen,
+                arguments: state.package,
+              );
             } else if (state is GetPackageByIdFailure) {
               Center(child: Text('No Packages Found'));
             }
