@@ -2,12 +2,12 @@ import 'dart:math';
 
 import 'package:courier_app/features/earnings_and_performance/data/models/earnings_stats_model.dart';
 import 'package:courier_app/features/earnings_and_performance/data/models/payout_model.dart';
-import 'package:courier_app/features/earnings_and_performance/data/repositories/earnings_repository_impl.dart';
+import 'package:courier_app/features/earnings_and_performance/data/repositories/earnings_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'earnings_state.dart';
 
 class EarningsCubit extends Cubit<EarningsState> {
-  final EarningsRepositoryImpl _repo;
+  final EarningsRepository _repo;
   late int _year;
   late int _month;
 

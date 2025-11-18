@@ -8,10 +8,12 @@ import 'package:courier_app/features/package_request/presentation/widgets/images
 import 'package:courier_app/features/package_request/presentation/widgets/location_section.dart';
 import 'package:courier_app/features/package_request/presentation/widgets/payment_details_section.dart';
 import 'package:courier_app/features/package_request/presentation/widgets/receipient_section.dart';
+import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
 
 class PackageRequestScreenBody extends StatelessWidget {
-  const PackageRequestScreenBody({super.key});
+  const PackageRequestScreenBody({super.key, required this.packageEntity});
+  final PackageEntity packageEntity;
 
   @override
   Widget build(BuildContext context) {
@@ -22,17 +24,17 @@ class PackageRequestScreenBody extends StatelessWidget {
         children: [
           CourierDetailsSection(),
           verticalSpace(12),
-          LocationSection(),
+          LocationSection(packageEntity: packageEntity),
           verticalSpace(24),
-          ContentSection(),
+          ContentSection(packageEntity: packageEntity),
           verticalSpace(24),
-          ReceipientSection(),
+          ReceipientSection(packageEntity: packageEntity),
           verticalSpace(24),
-          PaymentDetailsSection(),
+          PaymentDetailsSection(packageEntity: packageEntity),
           verticalSpace(24),
           ImagesSection(),
           Spacer(flex: 3),
-          ButtonsSection(),
+          ButtonsSection(packageEntity: packageEntity),
           Spacer(flex: 1),
           verticalSpace(kBottomNavigationBarHeight * 1.7),
         ],

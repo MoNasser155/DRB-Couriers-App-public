@@ -6,10 +6,12 @@ import 'package:courier_app/features/package_details/presentation/widgets/packag
 import 'package:courier_app/features/package_details/presentation/widgets/package_info_section.dart';
 import 'package:courier_app/features/package_details/presentation/widgets/payment_info_section.dart';
 import 'package:courier_app/features/package_details/presentation/widgets/receiver_info_section.dart';
+import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
 
 class PackageDetailsScreenBody extends StatelessWidget {
-  const PackageDetailsScreenBody({super.key});
+  const PackageDetailsScreenBody({super.key, required this.packageEntity});
+  final PackageEntity packageEntity;
 
   @override
   Widget build(BuildContext context) {
@@ -18,15 +20,15 @@ class PackageDetailsScreenBody extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            PackageIdDetailsSection(),
+            PackageIdDetailsSection(packageEntity: packageEntity),
             verticalSpace(12),
-            PackageInfoSection(),
+            PackageInfoSection(packageEntity: packageEntity),
             verticalSpace(12),
-            ReceiverInfoSection(),
+            ReceiverInfoSection(packageEntity: packageEntity),
             verticalSpace(12),
-            LocationDetailsSection(),
+            LocationDetailsSection(packageEntity: packageEntity),
             verticalSpace(12),
-            PaymentInfoSection(),
+            PaymentInfoSection(packageEntity: packageEntity),
             verticalSpace(kBottomNavigationBarHeight * 1.7),
           ],
         ),

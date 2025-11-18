@@ -19,11 +19,16 @@ class AddPackageCubit extends Cubit<AddPackageState> {
       if (snapshot.docs.isEmpty) {
         final samplePackages = [
           PackageModel(
+            recipientInfo: RecipientInfo(
+              name: 'Oliver',
+              phone: '123456789',
+              address: '123 Main St',
+            ),
             packageId: 'PKG_1001',
             userId: 'USER_123',
             courierId: 'COURIER_10',
             deliveryType: 'Standard',
-            status: 'Shipped',
+            status: 'pending',
             pickupLocation: {
               'address': '123 Main St',
               'city': 'New York',
@@ -43,11 +48,16 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             createdAt: DateTime.now().toString(),
           ),
           PackageModel(
+            recipientInfo: RecipientInfo(
+              name: 'Emma',
+              phone: '987654321',
+              address: '456 Elm St',
+            ),
             packageId: 'PKG_1002',
             userId: 'USER_555',
             courierId: 'COURIER_11',
             deliveryType: 'Express',
-            status: 'Delivered',
+            status: 'pending',
             pickupLocation: {'address': '89 Oak Ave', 'city': 'Los Angeles'},
             dropOffLocation: {
               'address': '17 Sunset Blvd',
@@ -65,11 +75,16 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             createdAt: DateTime.now().toString(),
           ),
           PackageModel(
+            recipientInfo: RecipientInfo(
+              name: 'Liam',
+              phone: '111-222-3333',
+              address: '789 Pine St, Anytown, USA',
+            ),
             packageId: 'PKG_1003',
             userId: 'USER_777',
             courierId: 'COURIER_15',
             deliveryType: 'Same Day',
-            status: 'In Transit',
+            status: 'pending',
             pickupLocation: {
               'address': '42 Market St',
               'city': 'San Francisco',
@@ -90,11 +105,16 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             createdAt: DateTime.now().toString(),
           ),
           PackageModel(
+            recipientInfo: RecipientInfo(
+              name: 'John Doe',
+              phone: '555-1234',
+              address: '123 Main St, Anytown, USA',
+            ),
             packageId: 'PKG_1004',
             userId: 'USER_901',
             courierId: 'COURIER_10',
             deliveryType: 'Standard',
-            status: 'Shipped',
+            status: 'pending',
             pickupLocation: {'address': '77 Green Road', 'city': 'Seattle'},
             dropOffLocation: {'address': '991 Pine Ave', 'city': 'Seattle'},
             isFragile: true,
@@ -109,11 +129,16 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             createdAt: DateTime.now().toString(),
           ),
           PackageModel(
+            recipientInfo: RecipientInfo(
+              name: 'Jane Smith',
+              phone: '555-5678',
+              address: '456 Elm St, Anytown, USA',
+            ),
             packageId: 'PKG_1005',
             userId: 'USER_404',
             courierId: 'COURIER_20',
             deliveryType: 'Express',
-            status: 'Delivered',
+            status: 'pending',
             pickupLocation: {'address': '11 Kingsway', 'city': 'Chicago'},
             dropOffLocation: {'address': '710 Lake St', 'city': 'Chicago'},
             isFragile: false,
@@ -128,11 +153,16 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             createdAt: DateTime.now().toString(),
           ),
           PackageModel(
+            recipientInfo: RecipientInfo(
+              name: 'Michael',
+              phone: '777-888-9999',
+              address: '789 Pine St, Anytown, USA',
+            ),
             packageId: 'PKG_1006',
             userId: 'USER_222',
             courierId: 'COURIER_12',
             deliveryType: 'Standard',
-            status: 'In Transit',
+            status: 'pending',
             pickupLocation: {'address': '501 River St', 'city': 'Miami'},
             dropOffLocation: {'address': '78 Coral Dr', 'city': 'Miami'},
             isFragile: true,
@@ -147,11 +177,16 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             createdAt: DateTime.now().toString(),
           ),
           PackageModel(
+            recipientInfo: RecipientInfo(
+              name: 'Isabella',
+              phone: '444-555-6666',
+              address: '789 Pine St, Anytown, USA',
+            ),
             packageId: 'PKG_1007',
             userId: 'USER_888',
             courierId: 'COURIER_18',
             deliveryType: 'Same Day',
-            status: 'Shipped',
+            status: 'pending',
             pickupLocation: {'address': '70 Elm Street', 'city': 'Houston'},
             dropOffLocation: {'address': '120 Baker St', 'city': 'Houston'},
             isFragile: false,
@@ -166,11 +201,16 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             createdAt: DateTime.now().toString(),
           ),
           PackageModel(
+            recipientInfo: RecipientInfo(
+              name: 'Emily',
+              phone: '333-444-5555',
+              address: '901 Pine St, Anytown, USA',
+            ),
             packageId: 'PKG_1008',
             userId: 'USER_333',
             courierId: 'COURIER_30',
             deliveryType: 'Express',
-            status: 'Delivered',
+            status: 'pending',
             pickupLocation: {'address': '902 Lake View', 'city': 'Boston'},
             dropOffLocation: {'address': '12 Smith Lane', 'city': 'Boston'},
             isFragile: true,

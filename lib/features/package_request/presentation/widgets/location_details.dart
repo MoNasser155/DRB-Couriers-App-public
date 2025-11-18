@@ -1,15 +1,26 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
+import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LocationDetails extends StatelessWidget {
-  const LocationDetails({super.key});
+  const LocationDetails({super.key, required this.packageEntity});
+  final PackageEntity packageEntity;
 
   @override
   Widget build(BuildContext context) {
+    final dropOffAddress =
+        packageEntity.dropOffLocation['address'] ?? 'No Address';
+    final dropOffCity = packageEntity.dropOffLocation['city'] ?? '';
+
+    final pickUpAddress =
+        packageEntity.pickupLocation['address'] ?? 'No Address';
+    final pickUpCity = packageEntity.pickupLocation['city'] ?? '';
+
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -20,23 +31,31 @@ class LocationDetails extends StatelessWidget {
             children: [
               Text('Pickup Location', style: AppTextStyles.avenir15Bold),
 
-              Text(
-                'View on map',
-                style: AppTextStyles.avenir15Medium.copyWith(
-                  color: AppColors.primaryColor,
-                  decoration: TextDecoration.underline,
-                  decorationColor: AppColors.primaryColor,
+              GestureDetector(
+                onTap: () {
+                  Navigator.pushNamed(context, Routes.mapRequestScreen);
+                },
+                child: Text(
+                  'View on map',
+                  style: AppTextStyles.avenir15Medium.copyWith(
+                    color: AppColors.primaryColor,
+                    decoration: TextDecoration.underline,
+                    decorationColor: AppColors.primaryColor,
+                  ),
                 ),
               ),
             ],
           ),
           8.h.boxH,
-          Text('32 Samwell Sq, Chevron', style: AppTextStyles.avenir14Regular),
+          Text(
+            "$pickUpAddress, $pickUpCity",
+            style: AppTextStyles.avenir14Regular,
+          ),
           verticalSpace(12),
           Text('Delivery Location', style: AppTextStyles.avenir15Bold),
           8.h.boxH,
           Text(
-            '21b, Karimu Kotun Street, Victoria \n Island',
+            "$dropOffAddress, $dropOffCity",
             style: AppTextStyles.avenir14Regular,
           ),
         ],

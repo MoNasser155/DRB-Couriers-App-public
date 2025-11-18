@@ -56,4 +56,29 @@ class PackageRepoImpl implements PackageRepo {
       return Left(ServerFailure("Failed to get packages: $e"));
     }
   }
+
+  @override
+  Future<Either<Failures, PackageEntity>> getPackageByTrackingId(
+    String trackingId,
+  ) async {
+    try {
+      final snapshot =
+          await firestore
+              .collection('packages')
+              .where('packageId', isEqualTo: trackingId)
+              .limit(1)
+              .get();
+
+      if (snapshot.docs.isNotEmpty) {
+        final package = PackageModel.fromMap(snapshot.docs.first.data());
+        return Right(package);
+      } else {
+        return Left(
+          ServerFailure('No package found for tracking ID: $trackingId'),
+        );
+      }
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
 }

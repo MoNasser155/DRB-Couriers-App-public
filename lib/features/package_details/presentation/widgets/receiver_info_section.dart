@@ -4,12 +4,14 @@ import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/home_view/presentations/widgets/devider.dart';
+import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class ReceiverInfoSection extends StatelessWidget {
-  const ReceiverInfoSection({super.key});
+  const ReceiverInfoSection({super.key, required this.packageEntity});
+  final PackageEntity packageEntity;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +61,10 @@ class ReceiverInfoSection extends StatelessWidget {
                     ),
                   ),
                   8.h.boxH,
-                  Text('Sarah Johnson', style: AppTextStyles.avenir15Bold),
+                  Text(
+                    packageEntity.recipientInfo.name,
+                    style: AppTextStyles.avenir15Bold,
+                  ),
                 ],
               ),
             ],
@@ -81,7 +86,10 @@ class ReceiverInfoSection extends StatelessWidget {
                     ),
                   ),
                   8.h.boxH,
-                  Text('+1 (555) 123-4567', style: AppTextStyles.avenir15Bold),
+                  Text(
+                    packageEntity.recipientInfo.phone,
+                    style: AppTextStyles.avenir15Bold,
+                  ),
                 ],
               ),
             ],

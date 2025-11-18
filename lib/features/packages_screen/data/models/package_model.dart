@@ -20,46 +20,54 @@ class PackageModel extends PackageEntity {
     required super.notes,
     required super.createdAt,
     super.deliveredAt,
-    super.recipientInfo,
+    required super.recipientInfo,
     super.reviewId,
   });
 
-  /// FROM FIREBASE
   factory PackageModel.fromMap(Map<String, dynamic> map) {
     return PackageModel(
-      packageId: map['packageId'] ?? '',
-      userId: map['userId'] ?? '',
-      courierId: map['courierId'] ?? '',
-      deliveryType: map['deliveryType'] ?? '',
+      packageId: map['package_id'] ?? '',
+      userId: map['user_id'] ?? '',
+      courierId: map['courier_id'] ?? '',
+      deliveryType: map['delivery_type'] ?? '',
       status: map['status'] ?? '',
-      pickupLocation: map['pickupLocation'] ?? {},
-      dropOffLocation: map['dropOffLocation'] ?? {},
+
+      pickupLocation: map['pickup_location'] ?? {},
+      dropOffLocation: map['drop_off_location'] ?? {},
+
       isFragile: map['package_details']?['is_fragile'] ?? false,
       size: map['package_details']?['size'] ?? '',
       weight: map['package_details']?['weight'] ?? '',
       packageContent: map['package_details']?['package_content'] ?? '',
+
       paymentMethod: map['payment']?['payment_method'] ?? '',
       paymentId: map['payment']?['payment_id'] ?? '',
       paymentStatus: map['payment']?['payment_status'] ?? '',
+
       price: (map['price'] ?? 0).toDouble(),
       notes: map['notes'] ?? '',
       createdAt: map['created_at'] ?? '',
       deliveredAt: map['delivered_at'],
-      recipientInfo: map['recipient_info'],
+
+      recipientInfo:
+          map['recipient_info'] != null
+              ? RecipientInfo.fromMap(map['recipient_info'])
+              : RecipientInfo(name: '', phone: '', address: ''),
+
       reviewId: map['review_id'],
     );
   }
 
-  /// TO FIREBASE
   Map<String, dynamic> toMap() {
     return {
-      "packageId": packageId,
-      "userId": userId,
-      "courierid": courierId,
-      "deliveryIype": deliveryType,
+      "package_id": packageId,
+      "user_id": userId,
+      "courier_id": courierId,
+      "delivery_type": deliveryType,
       "status": status,
-      "pickupLocation": pickupLocation,
-      "dropOffLocation": dropOffLocation,
+
+      "pickup_location": pickupLocation,
+      "drop_off_location": dropOffLocation,
 
       "package_details": {
         "is_fragile": isFragile,
@@ -78,7 +86,8 @@ class PackageModel extends PackageEntity {
       "notes": notes,
       "created_at": createdAt,
       "delivered_at": deliveredAt,
-      "recipient_info": recipientInfo,
+
+      "recipient_info": recipientInfo.toMap(),
       "review_id": reviewId,
     };
   }
