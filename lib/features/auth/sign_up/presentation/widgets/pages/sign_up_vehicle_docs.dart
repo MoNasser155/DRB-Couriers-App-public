@@ -1,12 +1,12 @@
-import 'package:courier_app/features/auth/sign_up/presentation/cubits/cubit/sign_up_cubit.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../core/constants/app_values.dart';
 import '../../../../../../core/enums/vehicle_type.dart';
 import '../../../../../../core/helpers/helper_methods/validators.dart';
-import '../../../../../../core/theming/app_text_styles.dart';
 import '../../../../../../core/widgets/custom_text_field.dart';
 import '../../../../../../core/widgets/expanded_drop_down.dart';
+import '../../cubits/cubit/sign_up_cubit.dart';
 import '../sign_up_upload_image_holder.dart';
 
 class SignUpVehicleDocs extends StatelessWidget {
@@ -27,7 +27,7 @@ class SignUpVehicleDocs extends StatelessWidget {
                 Center(
                   child: Text(
                     'Vehicle Documents',
-                    style: AppTextStyles.avenir25Black,
+                    style: context.textTheme.displaySmall,
                   ),
                 ),
                 CustomTextField(

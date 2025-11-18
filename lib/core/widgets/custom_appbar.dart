@@ -1,5 +1,4 @@
-import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -25,15 +24,15 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 onTap: () {
                   Navigator.pop(context);
                 },
-                child: const Icon(
+                child: Icon(
                   Icons.arrow_back_ios_rounded,
-                  color: AppColors.primaryColor,
+                  color: context.colorScheme.onPrimary,
                 ),
               )
               : SizedBox(),
           Spacer(),
           title.isNotEmpty
-              ? Text(title, style: AppTextStyles.appBarTextStyle)
+              ? Text(title, style: context.textTheme.bodyLarge)
               : SizedBox(),
           Spacer(),
           actions != null ? Row(children: actions!) : const SizedBox(width: 24),

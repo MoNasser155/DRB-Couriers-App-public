@@ -1,13 +1,12 @@
 import 'package:courier_app/core/routing/app_routes.dart';
 import 'package:courier_app/core/routing/routes.dart';
-import 'package:courier_app/core/theming/app_themes.dart';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'core/di/services_locator.dart';
+import 'core/theming/test_theme.dart';
 import 'features/auth/data/repos/auth_repo.dart';
-
-
 
 class CourierApp extends StatelessWidget {
   const CourierApp({super.key});
@@ -20,6 +19,7 @@ class CourierApp extends StatelessWidget {
         ? Routes.mainView
         : Routes.onboardingScreen;
   }
+
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
@@ -27,15 +27,14 @@ class CourierApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-
         return MaterialApp(
           localizationsDelegates: context.localizationDelegates,
           supportedLocales: context.supportedLocales,
           locale: context.locale,
           navigatorKey: AppNavigator.navigatorKey,
           debugShowCheckedModeBanner: false,
-          initialRoute:
-              _getInitialRoute(),
+          initialRoute: _getInitialRoute(),
+          // theme: AppTheme.lightTheme,
           theme: AppTheme.darkTheme,
           onGenerateRoute: AppRoutes.onGenerateRoute,
         );

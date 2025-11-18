@@ -1,10 +1,8 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../helpers/helper_methods/image_picker_service.dart';
 import '../helpers/helper_methods/spacing.dart';
-import '../theming/app_colors.dart';
-import '../theming/app_text_styles.dart';
 import 'default_sheet_body.dart';
 
 class ChooseImageSourceSheet extends StatelessWidget {
@@ -20,7 +18,7 @@ class ChooseImageSourceSheet extends StatelessWidget {
             width: 80.w,
             height: 5.h,
             decoration: BoxDecoration(
-              color: AppColors.secondaryColor,
+              color: context.colorScheme.onSecondary,
               borderRadius: BorderRadius.circular(20.r),
             ),
           ),
@@ -37,24 +35,21 @@ class ChooseImageSourceSheet extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: AppColors.grey100.withValues(alpha: 0.1),
+                    color: context.colorScheme.onSecondary.withValues(
+                      alpha: 0.1,
+                    ),
                     borderRadius: BorderRadius.circular(4.r),
                   ),
                   child: Icon(
                     Icons.image,
                     size: 24,
-                    color: AppColors.primaryColor,
+                    color: context.colorScheme.onSecondary,
                   ),
                 ),
                 horizontalSpace(8.w),
-                Text(
-                  'Pick image',
-                  style: AppTextStyles.avenir16Regular.copyWith(
-                    color: AppColors.primaryColor,
-                  ),
-                ),
+                Text('Pick image', style: context.textTheme.titleSmall),
               ],
             ),
           ),
@@ -69,24 +64,21 @@ class ChooseImageSourceSheet extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: AppColors.grey100.withValues(alpha: 0.1),
+                    color: context.colorScheme.onSecondary.withValues(
+                      alpha: 0.1,
+                    ),
                     borderRadius: BorderRadius.circular(4.r),
                   ),
                   child: Icon(
                     Icons.camera_alt,
                     size: 24,
-                    color: AppColors.primaryColor,
+                    color: context.colorScheme.onSecondary,
                   ),
                 ),
                 horizontalSpace(8.w),
-                Text(
-                  'Take photo',
-                  style: AppTextStyles.avenir16Regular.copyWith(
-                    color: AppColors.primaryColor,
-                  ),
-                ),
+                Text('Take photo', style: context.textTheme.titleSmall),
               ],
             ),
           ),

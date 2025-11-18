@@ -1,4 +1,5 @@
 import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -7,7 +8,6 @@ import '../../../../../core/enums/state_status.dart';
 import '../../../../../core/helpers/helper_methods/spacing.dart';
 import '../../../../../core/routing/routes.dart';
 import '../../../../../core/theming/app_colors.dart';
-import '../../../../../core/theming/app_text_styles.dart';
 import '../../../../../core/widgets/app_text_button.dart';
 import '../cubits/cubit/sign_up_cubit.dart';
 
@@ -67,7 +67,7 @@ class SignUpBottomSheet extends StatelessWidget {
                 children: [
                   Text(
                     'Already have an account?',
-                    style: AppTextStyles.avenir14Regular,
+                    style: context.textTheme.bodyMedium,
                   ),
                   InkWell(
                     onTap: () {
@@ -75,7 +75,7 @@ class SignUpBottomSheet extends StatelessWidget {
                     },
                     child: Text(
                       'Sign In',
-                      style: AppTextStyles.avenir14Regular.copyWith(
+                      style: context.textTheme.bodyMedium!.copyWith(
                         color: AppColors.primaryColor,
                       ),
                     ),

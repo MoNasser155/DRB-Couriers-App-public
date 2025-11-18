@@ -1,9 +1,9 @@
 import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
-import 'package:flutter/material.dart';
 
+import 'package:flutter/material.dart';
 
 class NeedAnAccountQuestionText extends StatelessWidget {
   const NeedAnAccountQuestionText({super.key});
@@ -13,13 +13,7 @@ class NeedAnAccountQuestionText extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(
-          'Need an account? ',
-          style: AppTextStyles.avenir14Regular.copyWith(
-            color: const Color(0xFFF2F2F7),
-            fontWeight: FontWeight.w400,
-          ),
-        ),
+        Text('Need an account? ', style: context.textTheme.titleSmall),
         TextButton(
           onPressed: () {
             context.pushNamed(Routes.registerScreen);
@@ -31,7 +25,7 @@ class NeedAnAccountQuestionText extends StatelessWidget {
           ),
           child: Text(
             'Sign up',
-            style: AppTextStyles.avenir14ExtraBold.copyWith(
+            style: context.textTheme.titleSmall?.copyWith(
               color: AppColors.primaryColor,
             ),
           ),
