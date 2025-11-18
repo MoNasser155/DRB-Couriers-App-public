@@ -1,5 +1,6 @@
 import 'package:courier_app/core/di/services_locator.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
@@ -20,17 +21,10 @@ class HomeHeader extends StatelessWidget {
       children: [
         Column(
           children: [
-            Text(
-              'Welcome Back',
-              style: AppTextStyles.ttNorms12Regular.copyWith(
-                color: AppColors.white,
-              ),
-            ),
+            Text('Welcome Back', style: context.textTheme.bodySmall),
             Text(
               username,
-              style: AppTextStyles.avenir16Regular.copyWith(
-                color: AppColors.white,
-              ),
+              style: context.textTheme.headlineSmall,
             ),
           ],
         ),
@@ -39,7 +33,11 @@ class HomeHeader extends StatelessWidget {
           onTap: () {
             Navigator.pushNamed(context, Routes.notificationsScreen);
           },
-          child: Icon(Icons.notifications, size: 32, color: AppColors.white),
+          child: Icon(
+            Icons.notifications,
+            size: 32,
+            color: context.colorScheme.onPrimary,
+          ),
         ),
         16.w.boxW,
         CircleAvatar(
