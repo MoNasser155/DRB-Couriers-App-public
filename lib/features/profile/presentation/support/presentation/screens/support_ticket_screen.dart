@@ -1,7 +1,8 @@
-import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../../../core/di/services_locator.dart';
+import '../../../../../../core/theming/app_colors.dart';
 import '../../../../../../core/theming/app_text_styles.dart';
 import '../../../../../../core/widgets/custom_appbar.dart';
 import '../cubit/support_cubit.dart';
@@ -14,32 +15,37 @@ class SupportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => sl<SupportCubit>()..loadUserTickets(),
+      create: (_) => sl<SupportCubit>()..loadUserTickets(),
       child: Builder(
-        builder:
-            (context) => Scaffold(
-              appBar: const CustomAppBar(
-                title: 'Support Tickets',
-                showBackButton: true,
-              ),
-              body: const SupportTicketBody(),
-              floatingActionButton: FloatingActionButton.extended(
-                onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (dialogContext) => const CreateTicketDialog(),
-                  );
-                },
-                backgroundColor: AppColors.primaryColor,
-                icon: const Icon(Icons.add, color: Colors.white),
-                label: Text(
-                  'New Ticket',
-                  style: AppTextStyles.avenir14Bold.copyWith(
-                    color: AppColors.white,
-                  ),
+        builder: (BuildContext context) {
+          return Scaffold(
+            appBar: const CustomAppBar(
+              title: 'Support Tickets',
+              showBackButton: true,
+            ),
+            body: const SupportTicketBody(),
+            floatingActionButton: FloatingActionButton.extended(
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder:
+                      (_) => BlocProvider.value(
+                        value: context.read<SupportCubit>(),
+                        child: const CreateTicketDialog(),
+                      ),
+                );
+              },
+              backgroundColor: AppColors.primaryColor,
+              icon: const Icon(Icons.add, color: Colors.white),
+              label: Text(
+                'New Ticket',
+                style: AppTextStyles.avenir14Bold.copyWith(
+                  color: AppColors.white,
                 ),
               ),
             ),
+          );
+        },
       ),
     );
   }

@@ -17,94 +17,88 @@ class CreateTicketDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<SupportCubit>();
 
-    return BlocListener<SupportCubit, SupportState>(
-      listener: (context, state) {
-        if (state is SupportTicketCreated) {
-          Navigator.pop(context);
-        }
-      },
-      child: Dialog(
-        backgroundColor: AppColors.darkSurface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.all(24.w),
-            child: Form(
-              key: cubit.formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.support_agent,
-                        color: AppColors.primaryColor,
-                        size: 28.sp,
+    return Dialog(
+      backgroundColor: AppColors.darkSurface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.all(24.w),
+          child: Form(
+            key: cubit.formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.support_agent,
+                      color: AppColors.primaryColor,
+                      size: 28.sp,
+                    ),
+                    12.w.boxW,
+                    Text(
+                      'Create Support Ticket',
+                      style: AppTextStyles.avenir18Medium.copyWith(
+                        color: AppColors.white,
                       ),
-                      12.w.boxW,
-                      Text(
-                        'Create Support Ticket',
-                        style: AppTextStyles.avenir18Medium.copyWith(
-                          color: AppColors.white,
-                        ),
-                      ),
-                    ],
-                  ),
-                  24.h.boxH,
-                  CustomTextField(
-                    controller: cubit.subjectController,
-                    hint: 'Subject',
-                    validate: (value) => Validators.validateEmpty(value),
-                  ),
-                  16.h.boxH,
-                  CustomTextField(
-                    controller: cubit.messageController,
-                    hint: 'Describe your issue',
-                    maxlines: 5,
-                    validate: (value) => Validators.validateEmpty(value),
-                  ),
-                  24.h.boxH,
-                  BlocBuilder<SupportCubit, SupportState>(
-                    builder: (context, state) {
-                      final isLoading = state is SupportCreatingTicket;
+                    ),
+                  ],
+                ),
+                24.h.boxH,
+                CustomTextField(
+                  controller: cubit.subjectController,
+                  hint: 'Subject',
+                  validate: Validators.validateEmpty,
+                ),
+                16.h.boxH,
+                CustomTextField(
+                  controller: cubit.messageController,
+                  hint: 'Describe your issue',
+                  maxlines: 5,
+                  validate: Validators.validateEmpty,
+                ),
+                24.h.boxH,
+                BlocConsumer<SupportCubit, SupportState>(
+                  listener: (context, state) {
+                    if (state is SupportTicketCreated) {
+                      Navigator.pop(context);
+                    }
+                  },
+                  builder: (context, state) {
+                    final isLoading = state is SupportCreatingTicket;
 
-                      return Row(
-                        children: [
-                          Expanded(
-                            child: TextButton(
-                              onPressed:
-                                  isLoading
-                                      ? null
-                                      : () => Navigator.pop(context),
-                              child: Text(
-                                'Cancel',
-                                style: AppTextStyles.avenir14Regular.copyWith(
-                                  color: AppColors.grey400,
-                                ),
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: TextButton(
+                            onPressed:
+                                isLoading ? null : () => Navigator.pop(context),
+                            child: Text(
+                              'Cancel',
+                              style: AppTextStyles.avenir14Regular.copyWith(
+                                color: AppColors.grey400,
                               ),
                             ),
                           ),
-                          12.w.boxW,
-                          Expanded(
-                            child: AppTextButton(
-                              isLoading: isLoading,
-                              buttonText: 'Submit',
-                              onPressed: () {
-                                if (!isLoading) {
-                                  cubit.createTicket(context);
-                                }
-                              },
-                            ),
+                        ),
+                        12.w.boxW,
+                        Expanded(
+                          child: AppTextButton(
+                            isLoading: isLoading,
+                            buttonText: 'Submit',
+
+                            onPressed:
+                                isLoading
+                                    ? () {}
+                                    : () => cubit.createTicket(context),
                           ),
-                        ],
-                      );
-                    },
-                  ),
-                ],
-              ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ],
             ),
           ),
         ),
