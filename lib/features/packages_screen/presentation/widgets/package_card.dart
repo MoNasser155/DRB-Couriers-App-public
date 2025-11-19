@@ -11,6 +11,7 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../core/constants/app_values.dart';
 import '../../../../core/widgets/app_text_button.dart';
 
+
 class PackageCard extends StatelessWidget {
   const PackageCard({super.key, required this.packageEntity});
   final PackageEntity packageEntity;
@@ -64,7 +65,7 @@ class PackageCard extends StatelessWidget {
                   width: 32.w,
                   height: 32.h,
                   decoration: BoxDecoration(
-                    color: context.secondaryContainer,
+                    color: context.secondaryContainer,                    color: context.secondaryContainer,
                     shape: BoxShape.rectangle,
                     borderRadius: BorderRadius.circular(4.r),
                   ),
@@ -76,6 +77,7 @@ class PackageCard extends StatelessWidget {
                         BlendMode.srcIn,
                       ),
                     ),
+                   
                   ),
                 ),
                 8.w.boxW,
@@ -98,12 +100,27 @@ class PackageCard extends StatelessWidget {
                             color: context.colorScheme.secondaryFixed,
                           ),
                         ),
+                        SvgPicture.asset(
+                          Assets.iconsLocation,
+                          colorFilter: ColorFilter.mode(
+                            AppColors.primaryColor,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                        4.w.boxW,
+                        Text(
+                          'Drop off',
+                          style: context.textTheme.labelSmall!.copyWith(
+                            color: context.colorScheme.secondaryFixed,
+                          ),
+                        ),
                       ],
                     ),
                     8.h.boxH,
                     Text(
                       "$dropOffAddress, $dropOffCity",
                       style: context.textTheme.bodySmall,
+                      
                     ),
                   ],
                 ),

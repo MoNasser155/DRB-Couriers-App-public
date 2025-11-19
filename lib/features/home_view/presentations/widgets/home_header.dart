@@ -1,6 +1,7 @@
 import 'package:courier_app/core/di/services_locator.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
@@ -40,6 +41,7 @@ class HomeHeader extends StatelessWidget {
             size: 32,
             color: context.colorScheme.onPrimary,
           ),
+          
         ),
         16.w.boxW,
         CircleAvatar(
