@@ -5,6 +5,7 @@ import '../../features/profile/di.dart';
 import '../../features/main_view/presentation/cubits/cubit/main_view_cubit.dart';
 import '../../features/map/di/map_di.dart';
 import '../data_source/remote/dio_factory.dart';
+import '../shared/global_theming_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -21,4 +22,5 @@ initSharedDebendencies() {
 
   // Register other shared dependencies
   sl.registerFactory<MainViewCubit>(() => MainViewCubit());
+  sl.registerFactory<GlobalThemingCubit>(() => GlobalThemingCubit());
 }
