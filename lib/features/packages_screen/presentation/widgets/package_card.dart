@@ -11,7 +11,6 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../core/constants/app_values.dart';
 import '../../../../core/widgets/app_text_button.dart';
 
-
 class PackageCard extends StatelessWidget {
   const PackageCard({super.key, required this.packageEntity});
   final PackageEntity packageEntity;
@@ -56,7 +55,7 @@ class PackageCard extends StatelessWidget {
 
             Text(
               "Recipient: ${packageEntity.recipientInfo.name}",
-             style: context.textTheme.bodySmall,
+              style: context.textTheme.bodySmall,
             ),
             8.h.boxH,
             Row(
@@ -65,7 +64,7 @@ class PackageCard extends StatelessWidget {
                   width: 32.w,
                   height: 32.h,
                   decoration: BoxDecoration(
-                    color: context.secondaryContainer,                    color: context.secondaryContainer,
+                    color: context.secondaryContainer,
                     shape: BoxShape.rectangle,
                     borderRadius: BorderRadius.circular(4.r),
                   ),
@@ -77,7 +76,6 @@ class PackageCard extends StatelessWidget {
                         BlendMode.srcIn,
                       ),
                     ),
-                   
                   ),
                 ),
                 8.w.boxW,
@@ -100,27 +98,12 @@ class PackageCard extends StatelessWidget {
                             color: context.colorScheme.secondaryFixed,
                           ),
                         ),
-                        SvgPicture.asset(
-                          Assets.iconsLocation,
-                          colorFilter: ColorFilter.mode(
-                            AppColors.primaryColor,
-                            BlendMode.srcIn,
-                          ),
-                        ),
-                        4.w.boxW,
-                        Text(
-                          'Drop off',
-                          style: context.textTheme.labelSmall!.copyWith(
-                            color: context.colorScheme.secondaryFixed,
-                          ),
-                        ),
                       ],
                     ),
                     8.h.boxH,
                     Text(
                       "$dropOffAddress, $dropOffCity",
                       style: context.textTheme.bodySmall,
-                      
                     ),
                   ],
                 ),
@@ -131,7 +114,7 @@ class PackageCard extends StatelessWidget {
               spacing: AppSpacing.h16,
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-               Expanded(
+                Expanded(
                   child: AppTextButton(
                     buttonText: "Reject",
                     onPressed: () {},
@@ -140,16 +123,18 @@ class PackageCard extends StatelessWidget {
                     borderColor: Colors.transparent,
                   ),
                 ),
-                 Expanded(
-                  child: AppTextButton(buttonText: "Accept", onPressed: () {
-                     Navigator.pushNamed(
-                      context,
-                      Routes.packageRequestScreen,
-                      arguments: packageEntity, // Pass the selected package
-                    );
-                  }),
+                Expanded(
+                  child: AppTextButton(
+                    buttonText: "Accept",
+                    onPressed: () {
+                      Navigator.pushNamed(
+                        context,
+                        Routes.packageRequestScreen,
+                        arguments: packageEntity, // Pass the selected package
+                      );
+                    },
+                  ),
                 ),
-              
               ],
             ),
 

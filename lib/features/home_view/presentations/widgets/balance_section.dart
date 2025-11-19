@@ -2,7 +2,6 @@ import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
-import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -29,12 +28,11 @@ class BalanceSection extends StatelessWidget {
         shape: BoxShape.rectangle,
         borderRadius: BorderRadius.circular(4),
         color: context.primaryContainer,
-        color: context.primaryContainer,
+        
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Available balance', style: context.textTheme.bodySmall),
           Text('Available balance', style: context.textTheme.bodySmall),
           // SizedBox(height: 8.h),
           8.h.boxH,

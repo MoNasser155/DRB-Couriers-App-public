@@ -1,6 +1,5 @@
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
-import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/cubit/earnings_cubit.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/cubit/earnings_state.dart';
@@ -57,7 +56,7 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
                 );
               },
             ),
-              Divider(
+            Divider(
               color: context.colorScheme.onSecondaryFixed,
               thickness: 0.8,
               height: 28.h,
