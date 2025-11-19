@@ -4,8 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../core/extensions/custom_sizedbox.dart';
+import '../../../../../../core/helpers/base_extensions/context/theme_extensions.dart';
 import '../../../../../../core/theming/app_colors.dart';
-import '../../../../../../core/theming/app_text_styles.dart';
 import '../../../../../../core/widgets/custom_refresh_indicator.dart';
 import '../cubit/support_cubit.dart';
 
@@ -31,13 +31,13 @@ class SupportTicketBody extends StatelessWidget {
                 Icon(
                   Icons.error_outline,
                   size: 64,
-                  color: AppColors.errorColor,
+                  color: context.colorScheme.error,
                 ),
                 16.h.boxH,
                 Text(
                   state.message,
-                  style: AppTextStyles.avenir16Regular.copyWith(
-                    color: AppColors.white,
+                  style: context.textTheme.titleMedium?.copyWith(
+                    color: context.colorScheme.onSurface,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -45,7 +45,7 @@ class SupportTicketBody extends StatelessWidget {
                 ElevatedButton(
                   onPressed: () => cubit.loadUserTickets(),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primaryColor,
+                    backgroundColor: context.colorScheme.primary,
                   ),
                   child: const Text('Retry'),
                 ),
@@ -59,19 +59,23 @@ class SupportTicketBody extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.support_agent, size: 64, color: AppColors.grey400),
+                Icon(
+                  Icons.support_agent,
+                  size: 64,
+                  color: context.colorScheme.onSurface.withValues(alpha: 0.4),
+                ),
                 16.h.boxH,
                 Text(
                   'No support tickets yet',
-                  style: AppTextStyles.avenir16Regular.copyWith(
-                    color: AppColors.grey400,
+                  style: context.textTheme.titleMedium?.copyWith(
+                    color: context.colorScheme.onSurface.withValues(alpha: 0.6),
                   ),
                 ),
                 8.h.boxH,
                 Text(
                   'Create a ticket to get help',
-                  style: AppTextStyles.avenir14Regular.copyWith(
-                    color: AppColors.grey500,
+                  style: context.textTheme.bodyMedium?.copyWith(
+                    color: context.colorScheme.secondaryFixed,
                   ),
                 ),
               ],

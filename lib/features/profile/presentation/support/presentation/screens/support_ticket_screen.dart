@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../core/di/services_locator.dart';
 import '../../../../../../core/theming/app_colors.dart';
-import '../../../../../../core/theming/app_text_styles.dart';
 import '../../../../../../core/widgets/custom_appbar.dart';
+import '../../../../../../core/helpers/base_extensions/context/theme_extensions.dart';
 import '../cubit/support_cubit.dart';
 import '../widgets/create_ticket_dialog.dart';
 import '../widgets/support_ticket_body.dart';
@@ -39,8 +39,8 @@ class SupportScreen extends StatelessWidget {
               icon: const Icon(Icons.add, color: Colors.white),
               label: Text(
                 'New Ticket',
-                style: AppTextStyles.avenir14Bold.copyWith(
-                  color: AppColors.white,
+                style: context.textTheme.titleSmall?.copyWith(
+                  color: context.colorScheme.onPrimary,
                 ),
               ),
             ),

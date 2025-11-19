@@ -6,8 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../../../core/helpers/base_extensions/context/padding.dart';
-import '../../../../../../core/theming/app_colors.dart';
-import '../../../../../../core/theming/app_text_styles.dart';
+import '../../../../../../core/helpers/base_extensions/context/theme_extensions.dart';
 import '../../../../../../core/extensions/custom_sizedbox.dart';
 import '../../../../data/models/support_ticket_model.dart';
 
@@ -33,7 +32,7 @@ class TicketDetailDialog extends StatelessWidget {
     }
 
     return Dialog(
-      backgroundColor: AppColors.darkSurface,
+      backgroundColor: context.containerColors.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       child: SingleChildScrollView(
         child: Padding(
@@ -46,8 +45,8 @@ class TicketDetailDialog extends StatelessWidget {
                 children: [
                   Text(
                     'Ticket Details',
-                    style: AppTextStyles.avenir18Medium.copyWith(
-                      color: AppColors.white,
+                    style: context.textTheme.headlineSmall?.copyWith(
+                      color: context.colorScheme.onSurface,
                     ),
                   ),
                   Container(
@@ -69,7 +68,7 @@ class TicketDetailDialog extends StatelessWidget {
                         4.w.boxW,
                         Text(
                           isResolved ? 'Resolved' : 'Pending',
-                          style: AppTextStyles.avenir12Medium.copyWith(
+                          style: context.textTheme.titleSmall?.copyWith(
                             color: statusColor.shade700,
                           ),
                         ),
@@ -82,25 +81,34 @@ class TicketDetailDialog extends StatelessWidget {
               CustomListTile(
                 title: 'Ticket ID',
                 subtitle: ticket.ticketId ?? 'N/A',
-                leading: Icon(Icons.confirmation_number),
+                leading: Icon(
+                  Icons.confirmation_number,
+                  color: context.colorScheme.onSurface,
+                ),
               ),
               CustomListTile(
                 title: 'Subject',
                 subtitle: ticket.ticketSubject ?? 'No Subject',
-                leading: Icon(Icons.subject),
+                leading: Icon(
+                  Icons.subject,
+                  color: context.colorScheme.onSurface,
+                ),
               ),
               CustomListTile(
                 title: 'Created At',
                 subtitle: formatDate(ticket.createdAt),
-                leading: Icon(Icons.calendar_today),
+                leading: Icon(
+                  Icons.calendar_today,
+                  color: context.colorScheme.onSurface,
+                ),
               ),
 
-              const Divider(color: AppColors.grey700),
+              const Divider(),
 
               Text(
                 'Message',
-                style: AppTextStyles.avenir14Medium.copyWith(
-                  color: AppColors.white,
+                style: context.textTheme.titleMedium?.copyWith(
+                  color: context.colorScheme.onSurface,
                 ),
               ),
 
@@ -110,14 +118,14 @@ class TicketDetailDialog extends StatelessWidget {
                 width: double.infinity,
                 padding: context.all(12.w),
                 decoration: BoxDecoration(
-                  color: AppColors.darkNavy,
+                  color: context.containerColors.primary, // subtle background
                   borderRadius: BorderRadius.circular(8.r),
-                  border: Border.all(color: AppColors.grey700),
+                  border: Border.all(color: context.colorScheme.outline),
                 ),
                 child: Text(
                   ticket.message ?? 'No message',
-                  style: AppTextStyles.avenir14Regular.copyWith(
-                    color: AppColors.white,
+                  style: context.textTheme.bodyMedium?.copyWith(
+                    color: context.colorScheme.onSurface,
                   ),
                 ),
               ),
@@ -125,7 +133,7 @@ class TicketDetailDialog extends StatelessWidget {
               24.h.boxH,
               AppTextButton(
                 buttonText: 'close',
-                borderColor: AppColors.primaryColor,
+                borderColor: context.colorScheme.primary,
                 onPressed: () => context.pop(),
               ),
             ],

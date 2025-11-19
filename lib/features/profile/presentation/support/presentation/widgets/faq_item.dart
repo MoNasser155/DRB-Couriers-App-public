@@ -3,8 +3,6 @@ import 'package:courier_app/core/helpers/base_extensions/context/theme_extension
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../../../core/theming/app_colors.dart';
-
 class FaqItem extends StatefulWidget {
   final String question;
   final String answer;
@@ -26,7 +24,7 @@ class _FaqItemState extends State<FaqItem> {
         color: context.secondaryContainer,
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color: _isExpanded ? AppColors.primaryColor : Colors.transparent,
+          color: _isExpanded ? context.colorScheme.primary : Colors.transparent,
           width: _isExpanded ? 2 : 1,
         ),
       ),
@@ -50,7 +48,7 @@ class _FaqItemState extends State<FaqItem> {
                         child: Text(
                           widget.question,
                           style: context.textTheme.titleMedium?.copyWith(
-                            color: context.colorScheme.onPrimary,
+                            color: context.colorScheme.onSurface,
                           ),
                         ),
                       ),

@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../../../core/theming/app_colors.dart';
-import '../../../../../../core/theming/app_text_styles.dart';
+import '../../../../../../core/helpers/base_extensions/context/theme_extensions.dart';
 import '../../../../../../core/extensions/custom_sizedbox.dart';
 import '../../../../../../core/helpers/helper_methods/validators.dart';
 import '../../../../../../core/widgets/custom_text_field.dart';
@@ -18,7 +17,7 @@ class CreateTicketDialog extends StatelessWidget {
     final cubit = context.read<SupportCubit>();
 
     return Dialog(
-      backgroundColor: AppColors.darkSurface,
+      backgroundColor: context.containerColors.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       child: SingleChildScrollView(
         child: Padding(
@@ -33,14 +32,14 @@ class CreateTicketDialog extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.support_agent,
-                      color: AppColors.primaryColor,
+                      color: context.colorScheme.primary,
                       size: 28.sp,
                     ),
                     12.w.boxW,
                     Text(
                       'Create Support Ticket',
-                      style: AppTextStyles.avenir18Medium.copyWith(
-                        color: AppColors.white,
+                      style: context.textTheme.headlineSmall?.copyWith(
+                        color: context.colorScheme.onSurface,
                       ),
                     ),
                   ],
@@ -76,8 +75,8 @@ class CreateTicketDialog extends StatelessWidget {
                                 isLoading ? null : () => Navigator.pop(context),
                             child: Text(
                               'Cancel',
-                              style: AppTextStyles.avenir14Regular.copyWith(
-                                color: AppColors.grey400,
+                              style: context.textTheme.bodyMedium?.copyWith(
+                                color: context.colorScheme.secondaryFixed,
                               ),
                             ),
                           ),

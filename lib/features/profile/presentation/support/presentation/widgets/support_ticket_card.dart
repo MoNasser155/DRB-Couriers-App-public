@@ -2,8 +2,9 @@ import 'package:courier_app/features/profile/presentation/support/presentation/w
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+
 import '../../../../../../core/helpers/base_extensions/context/padding.dart';
-import '../../../../../../core/theming/app_colors.dart';
+import '../../../../../../core/helpers/base_extensions/context/theme_extensions.dart';
 import '../../../../../../core/theming/app_text_styles.dart';
 import '../../../../../../core/widgets/custom_list_tile.dart';
 import '../../../../data/models/support_ticket_model.dart';
@@ -35,9 +36,9 @@ class SupportTicketCard extends StatelessWidget {
               context: context,
               builder: (_) => TicketDetailDialog(ticket: ticket),
             ),
-        backgroundColor: AppColors.darkSurface,
+        backgroundColor: context.containerColors.card,
         showBorder: true,
-        borderColor: AppColors.grey700.withValues(alpha: 0.3),
+        borderColor: context.colorScheme.onSurface.withValues(alpha: 0.12),
         borderRadius: 12.0,
         padding: context.symmetric(horizontal: 16.w, vertical: 12.h),
         showArrow: false,
@@ -57,13 +58,13 @@ class SupportTicketCard extends StatelessWidget {
         ),
 
         title: ticket.ticketSubject ?? 'No Subject',
-        titleStyle: AppTextStyles.avenir16Medium.copyWith(
-          color: AppColors.white,
+        titleStyle: context.textTheme.titleMedium!.copyWith(
+          color: context.colorScheme.onSurface,
         ),
 
         subtitle: subtitle,
-        subtitleStyle: AppTextStyles.avenir14Regular.copyWith(
-          color: AppColors.grey500,
+        subtitleStyle: context.textTheme.bodyMedium!.copyWith(
+          color: context.colorScheme.secondaryFixed,
         ),
 
         trailing: Container(

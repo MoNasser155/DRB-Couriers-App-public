@@ -2,8 +2,6 @@ import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/routing/routes.dart';
-import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/profile/presentation/support/presentation/widgets/socail_icon.dart';
 import 'package:courier_app/features/profile/presentation/support/presentation/widgets/support_option_card.dart';
 import 'package:flutter/material.dart';
@@ -88,8 +86,8 @@ class SupportBody extends StatelessWidget {
 
             Text(
               'Frequently Asked Questions',
-              style: AppTextStyles.avenir18Medium.copyWith(
-                color: AppColors.white,
+              style: context.textTheme.headlineSmall?.copyWith(
+                color: context.colorScheme.onSurface,
                 fontSize: 18.sp,
               ),
             ),
