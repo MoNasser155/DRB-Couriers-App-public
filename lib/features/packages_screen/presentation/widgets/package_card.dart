@@ -1,15 +1,15 @@
 import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
-import 'package:courier_app/features/home_view/presentations/widgets/custome_button.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import '../../../../core/constants/app_values.dart';
+import '../../../../core/widgets/app_text_button.dart';
 
 class PackageCard extends StatelessWidget {
   const PackageCard({super.key, required this.packageEntity});
@@ -33,25 +33,29 @@ class PackageCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              packageEntity.packageContent.isNotEmpty
-                  ? packageEntity.packageContent
-                  : "No Item",
-              style: AppTextStyles.avenir14Medium.copyWith(
-                color: AppColors.primaryColor,
-              ),
-            ),
-            Align(
-              alignment: AlignmentDirectional.topEnd,
-              child: Text(
-                packageEntity.status,
-                style: AppTextStyles.avenir10Regular,
-              ),
+            Row(
+              children: [
+                Text(
+                  packageEntity.packageContent.isNotEmpty
+                      ? packageEntity.packageContent
+                      : "No Item",
+                  style: context.textTheme.titleSmall!.copyWith(
+                    color: context.colorScheme.onPrimaryFixed,
+                  ),
+                ),
+                Spacer(),
+                Text(
+                  packageEntity.status,
+                  style: context.textTheme.labelSmall!.copyWith(
+                    color: context.colorScheme.secondaryFixed,
+                  ),
+                ),
+              ],
             ),
 
             Text(
               "Recipient: ${packageEntity.recipientInfo.name}",
-              style: AppTextStyles.avenir12Regular,
+              style: context.textTheme.bodySmall,
             ),
             8.h.boxH,
             Row(
@@ -60,12 +64,18 @@ class PackageCard extends StatelessWidget {
                   width: 32.w,
                   height: 32.h,
                   decoration: BoxDecoration(
-                    color: AppColors.white,
+                    color: context.secondaryContainer,
                     shape: BoxShape.rectangle,
                     borderRadius: BorderRadius.circular(4.r),
                   ),
                   child: Center(
-                    child: SvgPicture.asset(Assets.iconsMotorcycle),
+                    child: SvgPicture.asset(
+                      Assets.iconsMotorcycle,
+                      colorFilter: ColorFilter.mode(
+                        context.colorScheme.onPrimary,
+                        BlendMode.srcIn,
+                      ),
+                    ),
                   ),
                 ),
                 8.w.boxW,
@@ -74,15 +84,26 @@ class PackageCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        SvgPicture.asset(Assets.iconsLocation),
-                        8.w.boxW,
-                        Text('Drop off', style: AppTextStyles.avenir10Light),
+                        SvgPicture.asset(
+                          Assets.iconsLocation,
+                          colorFilter: ColorFilter.mode(
+                            AppColors.primaryColor,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                        4.w.boxW,
+                        Text(
+                          'Drop off',
+                          style: context.textTheme.labelSmall!.copyWith(
+                            color: context.colorScheme.secondaryFixed,
+                          ),
+                        ),
                       ],
                     ),
                     8.h.boxH,
                     Text(
                       "$dropOffAddress, $dropOffCity",
-                      style: AppTextStyles.avenir12Regular,
+                      style: context.textTheme.bodySmall,
                     ),
                   ],
                 ),
@@ -90,27 +111,29 @@ class PackageCard extends StatelessWidget {
             ),
             12.h.boxH,
             Row(
+              spacing: AppSpacing.h16,
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                CustomeButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  text: "Reject",
-                  backgroundColor: AppColors.darkGray,
-                  textColor: AppColors.primaryColor,
+                Expanded(
+                  child: AppTextButton(
+                    buttonText: "Reject",
+                    onPressed: () {},
+                    textColor: context.colorScheme.onPrimaryFixed,
+                    backgroundColor: context.secondaryContainer,
+                    borderColor: Colors.transparent,
+                  ),
                 ),
-                CustomeButton(
-                  onPressed: () {
-                    Navigator.pushNamed(
-                      context,
-                      Routes.packageRequestScreen,
-                      arguments: packageEntity, // Pass the selected package
-                    );
-                  },
-                  text: "Accept",
-                  backgroundColor: AppColors.primaryColor,
-                  textColor: AppColors.white,
+                Expanded(
+                  child: AppTextButton(
+                    buttonText: "Accept",
+                    onPressed: () {
+                      Navigator.pushNamed(
+                        context,
+                        Routes.packageRequestScreen,
+                        arguments: packageEntity, // Pass the selected package
+                      );
+                    },
+                  ),
                 ),
               ],
             ),

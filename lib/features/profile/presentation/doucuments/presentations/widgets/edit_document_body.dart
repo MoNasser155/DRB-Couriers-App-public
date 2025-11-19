@@ -1,10 +1,9 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../../core/constants/app_assets.dart';
 import '../../../../../../core/constants/app_values.dart';
-import '../../../../../../core/theming/app_colors.dart';
-import '../../../../../../core/theming/app_text_styles.dart';
 import '../../../../../../core/widgets/app_text_button.dart';
 
 class EditDocumentBody extends StatelessWidget {
@@ -21,20 +20,20 @@ class EditDocumentBody extends StatelessWidget {
           verticalSpace(0),
           Text(
             'Make sure the entire ID and all the details are VISIBLE',
-            style: AppTextStyles.avenir12Regular.copyWith(
-              color: AppColors.white,
+            style: context.textTheme.labelMedium!.copyWith(
+              color: context.colorScheme.onPrimary,
             ),
           ),
           Text(
             'Take a Photo',
-            style: AppTextStyles.avenir12Regular.copyWith(
-              color: AppColors.white,
+            style: context.textTheme.labelMedium!.copyWith(
+              color: context.colorScheme.onPrimary,
             ),
           ),
           Text(
             'Upload a Photo',
-            style: AppTextStyles.avenir12Regular.copyWith(
-              color: AppColors.white,
+            style: context.textTheme.labelMedium!.copyWith(
+              color: context.colorScheme.onPrimary,
             ),
           ),
           verticalSpace(70),

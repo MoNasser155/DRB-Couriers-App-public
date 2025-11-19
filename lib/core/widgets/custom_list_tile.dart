@@ -1,3 +1,4 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,7 @@ class CustomListTile extends StatelessWidget {
   final bool dense;
 
   const CustomListTile({
-    Key? key,
+    super.key,
     this.icon,
     this.leading,
     required this.title,
@@ -42,7 +43,7 @@ class CustomListTile extends StatelessWidget {
     this.showBorder = false,
     this.borderColor,
     this.dense = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +55,7 @@ class CustomListTile extends StatelessWidget {
       leadingWidget = Container(
         padding: EdgeInsets.all(10.r),
         decoration: BoxDecoration(
-          color: iconBackgroundColor ?? AppColors.darkSurface,
+          color: iconBackgroundColor ?? context.secondaryContainer,
           borderRadius: BorderRadius.circular(10.r),
         ),
         child: Icon(
@@ -72,7 +73,7 @@ class CustomListTile extends StatelessWidget {
     } else if (showArrow && onTap != null) {
       trailingWidget = Icon(
         Icons.arrow_forward_ios,
-        color: AppColors.grey400,
+        color: context.colorScheme.secondaryFixed,
         size: 16.sp,
       );
     }
@@ -84,8 +85,7 @@ class CustomListTile extends StatelessWidget {
         border:
             showBorder
                 ? Border.all(
-                  color:
-                      borderColor ?? AppColors.grey400.withValues(alpha: 0.2),
+                  color: borderColor ?? context.secondaryContainer,
                   width: 1,
                 )
                 : null,
@@ -119,8 +119,8 @@ class CustomListTile extends StatelessWidget {
                         title,
                         style:
                             titleStyle ??
-                            AppTextStyles.avenir16Regular.copyWith(
-                              color: AppColors.white,
+                            context.textTheme.titleMedium!.copyWith(
+                              color: context.colorScheme.onPrimary,
                             ),
                       ),
                       if (subtitle != null) ...[

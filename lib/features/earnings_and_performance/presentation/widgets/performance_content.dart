@@ -1,5 +1,7 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/theming/app_colors.dart';
 import 'stat_row.dart';
 import 'review_item.dart';
 
@@ -43,7 +45,7 @@ class PerformanceContent extends StatelessWidget {
           ),
         ),
 
-        SizedBox(height: 32.h),
+        SizedBox(height: 20.h),
 
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
@@ -52,22 +54,16 @@ class PerformanceContent extends StatelessWidget {
             children: [
               Text(
                 'Recent reviews',
-                style: TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.w900,
-                  color: Colors.white,
+                style: context.textTheme.titleSmall!.copyWith(
+                  color: context.colorScheme.onPrimary,
                 ),
               ),
               GestureDetector(
                 onTap: onViewAllReviews,
                 child: Text(
                   'View All',
-                  style: TextStyle(
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w400,
-                    color: const Color(0xFF18D387),
-                    decoration: TextDecoration.underline,
-                    decorationColor: const Color(0xFF18D387),
+                  style: context.textTheme.bodySmall!.copyWith(
+                    color: AppColors.primaryColor,
                   ),
                 ),
               ),
@@ -86,9 +82,8 @@ class PerformanceContent extends StatelessWidget {
                     child: Center(
                       child: Text(
                         'No reviews yet',
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                          color: Colors.white70,
+                        style: context.textTheme.titleLarge!.copyWith(
+                          color: context.colorScheme.secondaryFixed,
                         ),
                       ),
                     ),

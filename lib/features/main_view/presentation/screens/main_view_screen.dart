@@ -17,7 +17,6 @@ class MainViewScreen extends StatelessWidget {
       child: Scaffold(
         resizeToAvoidBottomInset: false,
         key: ValueKey(context.locale.toString()),
-        appBar: AppBar(toolbarHeight: 0),
         bottomSheet: MainViewBottomSheet(),
         body: MainViewBody(),
       ),

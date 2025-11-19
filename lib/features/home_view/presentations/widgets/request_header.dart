@@ -1,5 +1,5 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,7 +15,9 @@ class RequestHeader extends StatelessWidget {
       children: [
         Text(
           'Available requests',
-          style: AppTextStyles.avenir14Bold.copyWith(color: AppColors.white),
+          style: context.textTheme.titleSmall!.copyWith(
+            color: context.colorScheme.onPrimary,
+          ),
         ),
         GestureDetector(
           onTap: () {
@@ -23,7 +25,7 @@ class RequestHeader extends StatelessWidget {
           },
           child: Text(
             "View all",
-            style: AppTextStyles.avenir12Medium.copyWith(
+            style: context.textTheme.bodySmall!.copyWith(
               color: AppColors.primaryColor,
             ),
           ),

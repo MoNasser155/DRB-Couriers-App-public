@@ -1,11 +1,8 @@
 import 'dart:ui' as ui;
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../theming/app_colors.dart';
-import '../theming/app_text_styles.dart';
-
 
 class CustomTextField extends StatelessWidget {
   const CustomTextField({
@@ -47,7 +44,7 @@ class CustomTextField extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
   final TextAlign? textAlign;
   final int? maxLength;
-  
+
   @override
   Widget build(BuildContext context) {
     return TextFormField(
@@ -59,7 +56,9 @@ class CustomTextField extends StatelessWidget {
       validator: validate,
       controller: controller,
       initialValue: initial,
-      style: AppTextStyles.avenir14Regular,
+      style: context.textTheme.bodyMedium!.copyWith(
+        color: context.colorScheme.onPrimary,
+      ),
       onChanged: onChange,
       readOnly: readonly,
       maxLines: maxlines,
@@ -73,58 +72,48 @@ class CustomTextField extends StatelessWidget {
       buildCounter:
           (context, {required currentLength, required isFocused, maxLength}) =>
               null,
-      keyboardAppearance: Brightness.dark,
-
       decoration: InputDecoration(
-        errorStyle: const TextStyle(color: Colors.red),
+        prefixIcon: prefix,
+        suffixIcon: suffix,
+        hintText: hint,
+        // errorStyle: const TextStyle(color: Colors.red),
         filled: true,
         fillColor: fillColor ?? Colors.transparent,
-        border: OutlineInputBorder(
-          borderRadius:
-              borderRadius ?? BorderRadius.circular(5.r),
-          borderSide: BorderSide(color: AppColors.grey50),
-        ),
-        prefixIcon: prefix,
-        prefixIconConstraints: const BoxConstraints(minWidth: 40, maxWidth: 40),
-        suffixIcon: suffix,
-        prefixIconColor: AppColors.grey200,
-        suffixIconConstraints: const BoxConstraints(
-          minWidth: 44,
-          maxWidth: 44,
-          minHeight: 44,
-          maxHeight: 44,
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius:
-              borderRadius ?? BorderRadius.circular(5.r),
-          borderSide: const BorderSide(
-            style: BorderStyle.solid,
-            width: 1,
-            color: Colors.red,
-          ),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius:
-              borderRadius ?? BorderRadius.circular(5.r),
-          borderSide: BorderSide(
-            style: BorderStyle.solid,
-            width: 1,
-            color: enabeledBorder ?? AppColors.grey400,
-          ),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius:
-              borderRadius ?? BorderRadius.circular(5.r),
-          borderSide: BorderSide(
-            style: BorderStyle.solid,
-            width: 1,
-            color: AppColors.primaryColor,
-          ),
-        ),
-        hintText: hint,
-        hintStyle: AppTextStyles.avenir14Regular.copyWith(
-          color: AppColors.grey400,
-        ),
+        // prefixIconConstraints: const BoxConstraints(minWidth: 40, maxWidth: 40),
+        // prefixIconColor: AppColors.grey200,
+        // suffixIconConstraints: const BoxConstraints(
+        //   minWidth: 44,
+        //   maxWidth: 44,
+        //   minHeight: 44,
+        //   maxHeight: 44,
+        // ),
+        // errorBorder: OutlineInputBorder(
+        //   borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+        //   borderSide: const BorderSide(
+        //     style: BorderStyle.solid,
+        //     width: 1,
+        //     color: Colors.red,
+        //   ),
+        // ),
+        // enabledBorder: OutlineInputBorder(
+        //   borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+        //   borderSide: BorderSide(
+        //     style: BorderStyle.solid,
+        //     width: 1,
+        //     color: enabeledBorder ?? AppColors.grey400,
+        //   ),
+        // ),
+        // focusedBorder: OutlineInputBorder(
+        //   borderRadius: borderRadius ?? BorderRadius.circular(5.r),
+        //   borderSide: BorderSide(
+        //     style: BorderStyle.solid,
+        //     width: 1,
+        //     color: AppColors.primaryColor,
+        //   ),
+        // ),
+        // hintStyle: AppTextStyles.avenir14Regular.copyWith(
+        //   color: AppColors.grey400,
+        // ),
       ),
     );
   }

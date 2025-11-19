@@ -13,7 +13,7 @@ class SignUpScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) => sl<SignUpCubit>(),
       child: Scaffold(
-        appBar: AppBar(toolbarHeight: 0),
+        // appBar: AppBar(toolbarHeight: 0),
         bottomSheet: SignUpBottomSheet(),
         body: SignUpBody(),
       ),

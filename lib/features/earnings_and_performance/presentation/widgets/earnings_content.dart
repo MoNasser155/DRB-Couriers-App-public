@@ -1,3 +1,5 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/widgets/balance_card.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/widgets/date_range_selector.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/widgets/info_row.dart';
@@ -35,7 +37,7 @@ class EarningsContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        SizedBox(height: 30.h),
+        SizedBox(height: 16.h),
         DateRangeSelector(
           startDate: startDate,
           endDate: endDate,
@@ -54,7 +56,9 @@ class EarningsContent extends StatelessWidget {
 
         Text(
           'Next Payout due on ${nextPayoutDate ?? ''}',
-          style: TextStyle(fontSize: 12.sp, color: const Color(0xFFE2E8F0)),
+          style: context.textTheme.bodySmall!.copyWith(
+            color: context.colorScheme.secondaryFixed,
+          ),
         ),
 
         SizedBox(height: 54.h),
@@ -73,26 +77,7 @@ class EarningsContent extends StatelessWidget {
 
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: ElevatedButton(
-            onPressed: onSeeDetails,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF18D387),
-              minimumSize: Size(double.infinity, 42.h),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(2.r),
-              ),
-              elevation: 0,
-            ),
-            child: Text(
-              'See Details',
-              style: TextStyle(
-                fontSize: 14.sp,
-                fontFamily: 'Avenir',
-                fontWeight: FontWeight.w900,
-                color: Colors.white,
-              ),
-            ),
-          ),
+          child: AppTextButton(buttonText: 'See Details', onPressed: () {}),
         ),
 
         const SizedBox(height: 100),
