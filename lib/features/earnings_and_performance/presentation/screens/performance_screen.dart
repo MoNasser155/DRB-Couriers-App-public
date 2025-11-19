@@ -42,7 +42,7 @@ class PerformanceScreen extends StatelessWidget {
                 child: PerformanceContent(
                   totalDeliveries: '$totalDeliveries',
                   totalEarnings: '\$${totalEarnings.toStringAsFixed(2)}',
-                  totalRating: '${averageRating.toStringAsFixed(1)}',
+                  totalRating: averageRating.toStringAsFixed(1),
                   reviews: reviews,
                   onViewAllReviews: () {
                     Navigator.push(

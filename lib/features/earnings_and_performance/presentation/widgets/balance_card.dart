@@ -1,3 +1,5 @@
+import 'package:courier_app/core/custom_container.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -17,10 +19,10 @@ class BalanceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: 103.h,
-      padding: EdgeInsets.all(15.w),
+
+      padding: EdgeInsets.symmetric(vertical: 30.h, horizontal: 16.w),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: context.primaryContainer,
         borderRadius: BorderRadius.circular(5.r),
       ),
       child: Row(
@@ -33,21 +35,12 @@ class BalanceCard extends StatelessWidget {
             children: [
               Text(
                 'Current Balance ($currency)',
-                style: TextStyle(
-                  fontSize: 10.sp,
-                  color: Colors.white,
-                  fontWeight: FontWeight.w400,
+                style: context.textTheme.labelSmall!.copyWith(
+                  color: context.colorScheme.secondaryFixed,
                 ),
               ),
               SizedBox(height: 11.h),
-              Text(
-                'As at $asAtDate',
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  color: Colors.white,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+              Text('As at $asAtDate', style: context.textTheme.labelMedium),
             ],
           ),
 
@@ -58,20 +51,15 @@ class BalanceCard extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: '\$ ',
-                    style: TextStyle(
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.white,
-                      height: 1,
+                    style: context.textTheme.bodyMedium!.copyWith(
+                      color: context.colorScheme.onPrimary,
                     ),
                   ),
                   TextSpan(
                     text: balance.toStringAsFixed(2),
-                    style: TextStyle(
+                    style: context.textTheme.displayLarge!.copyWith(
                       fontSize: 32.sp,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.white,
-                      height: 1,
+                      color: context.colorScheme.onPrimary,
                     ),
                   ),
                 ],

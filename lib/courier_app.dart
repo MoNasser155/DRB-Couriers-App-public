@@ -34,8 +34,8 @@ class CourierApp extends StatelessWidget {
           navigatorKey: AppNavigator.navigatorKey,
           debugShowCheckedModeBanner: false,
           initialRoute: _getInitialRoute(),
-          // theme: AppTheme.lightTheme,
-          theme: AppTheme.darkTheme,
+          theme: AppTheme.lightTheme,
+          // theme: AppTheme.darkTheme,
           onGenerateRoute: AppRoutes.onGenerateRoute,
         );
       },
