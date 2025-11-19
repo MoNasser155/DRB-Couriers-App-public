@@ -4,6 +4,8 @@ import 'package:courier_app/features/packages_screen/presentation/cubits/get_all
 import 'package:courier_app/features/packages_screen/presentation/cubits/get_package_by_id/get_package_by_id_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../earnings_and_performance/data/repositories/earnings_repository.dart';
+import '../../../earnings_and_performance/presentation/cubit/earnings_cubit.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
