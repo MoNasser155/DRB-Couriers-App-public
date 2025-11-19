@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../core/extensions/custom_sizedbox.dart';
+import '../../../../../../core/shared/global_theming_cubit.dart';
 import '../../../../../../core/widgets/custom_list_tile.dart';
 import '../../../../../../core/widgets/custom_switsh_button.dart';
 import '../cubit/settings_cubit.dart';
@@ -21,46 +22,75 @@ class SettingsBody extends StatelessWidget {
 
         return Padding(
           padding: context.symmetric(horizontal: 24.0, vertical: 20.0),
-          child: Column(
-            children: [
-              CustomListTile(
-                icon: Icons.notifications_none,
-                title: 'Notifications',
-                subtitle: 'Receive notifications for new orders',
-                showArrow: false,
-                trailing: CustomSwitchButton(value: true),
-              ),
-              CustomListTile(
-                icon: Icons.dark_mode_outlined,
-                title: 'Dark Mode',
-                subtitle: 'Enable dark theme for the app',
-                showArrow: false,
-                trailing: CustomSwitchButton(value: false),
-              ),
-              CustomListTile(
-                icon: Icons.location_on_outlined,
-                title: 'Location Services',
-                subtitle: 'Allow app to access your location',
-                showArrow: false,
-                trailing: CustomSwitchButton(value: true),
-              ),
-              CustomListTile(
-                icon: Icons.language_outlined,
-                title: 'Arabic Language',
-                subtitle: 'Switch app language to Arabic',
-                showArrow: false,
-                trailing: CustomSwitchButton(value: false),
-              ),
-              15.h.boxH,
-              AppTextButton(
-                textColor: AppColors.red,
-                onPressed:
-                    isLoading ? () {} : () => cubit.deleteAccount(context),
-                buttonText: isLoading ? 'Deleting...' : 'Delete Account',
-                backgroundColor: Colors.transparent,
-                borderColor: AppColors.red,
-              ),
-            ],
+          child: BlocBuilder<GlobalThemingCubit, GlobalThemingState>(
+            buildWhen: (previous, current) {
+              return previous.themeMode != current.themeMode;
+            },
+            builder: (context, state) {
+              final themeCubit = GlobalThemingCubit.get(context);
+              return Column(
+                children: [
+                  CustomListTile(
+                    icon: Icons.notifications_none,
+                    title: 'Notifications',
+                    subtitle: 'Receive notifications for new orders',
+                    showArrow: false,
+                    trailing: CustomSwitchButton(
+                      value: true,
+                      onChanged: (value) {},
+                    ),
+                  ),
+                  CustomListTile(
+                    icon:
+                        state.themeMode == ThemeMode.dark
+                            ? Icons.dark_mode_outlined
+                            : Icons.light_mode_outlined,
+                    title:
+                        state.themeMode == ThemeMode.dark
+                            ? 'Light Mode'
+                            : 'Dark Mode',
+                    subtitle:
+                        state.themeMode == ThemeMode.dark
+                            ? 'Disable Dark theme for the app'
+                            : 'Enable dark theme for the app',
+                    showArrow: false,
+                    trailing: CustomSwitchButton(
+                      value: state.themeMode == ThemeMode.dark,
+                      onChanged: (value) => themeCubit.toggleTheme(),
+                    ),
+                  ),
+                  CustomListTile(
+                    icon: Icons.location_on_outlined,
+                    title: 'Location Services',
+                    subtitle: 'Allow app to access your location',
+                    showArrow: false,
+                    trailing: CustomSwitchButton(
+                      value: false,
+                      onChanged: (value) {},
+                    ),
+                  ),
+                  CustomListTile(
+                    icon: Icons.language_outlined,
+                    title: 'Arabic Language',
+                    subtitle: 'Switch app language to Arabic',
+                    showArrow: false,
+                    trailing: CustomSwitchButton(
+                      value: false,
+                      onChanged: (value) {},
+                    ),
+                  ),
+                  15.h.boxH,
+                  AppTextButton(
+                    textColor: AppColors.red,
+                    onPressed:
+                        isLoading ? () {} : () => cubit.deleteAccount(context),
+                    buttonText: isLoading ? 'Deleting...' : 'Delete Account',
+                    backgroundColor: Colors.transparent,
+                    borderColor: AppColors.red,
+                  ),
+                ],
+              );
+            },
           ),
         );
       },

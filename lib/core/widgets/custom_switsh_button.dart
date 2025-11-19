@@ -4,15 +4,16 @@ import 'package:flutter/material.dart';
 import '../theming/app_colors.dart';
 
 class CustomSwitchButton extends StatelessWidget {
-  const CustomSwitchButton({super.key, required this.value});
+  const CustomSwitchButton({super.key, required this.value, this.onChanged});
 
   final bool value;
+  final void Function(bool)? onChanged;
 
   @override
   Widget build(BuildContext context) {
     return Switch(
       value: value,
-      onChanged: (value) {},
+      onChanged: onChanged,
       activeThumbColor: AppColors.primaryColor,
       activeTrackColor: AppColors.primaryColor.withAlpha(60),
       inactiveThumbColor: context.colorScheme.secondaryFixed,

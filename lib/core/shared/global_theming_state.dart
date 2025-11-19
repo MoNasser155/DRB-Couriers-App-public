@@ -1,11 +1,17 @@
 part of 'global_theming_cubit.dart';
 
 class GlobalThemingState extends Equatable {
-  const GlobalThemingState();
+  final ThemeMode themeMode;
 
-  factory GlobalThemingState.initial() => const GlobalThemingState();
+  const GlobalThemingState({this.themeMode = ThemeMode.system});
 
-  GlobalThemingState copyWith() => const GlobalThemingState();
+  factory GlobalThemingState.initial() =>
+      const GlobalThemingState(themeMode: ThemeMode.system);
+
+  GlobalThemingState copyWith({ThemeMode? themeMode}) {
+    return GlobalThemingState(themeMode: themeMode ?? this.themeMode);
+  }
+
   @override
-  List<Object> get props => [];
+  List<Object> get props => [themeMode];
 }
