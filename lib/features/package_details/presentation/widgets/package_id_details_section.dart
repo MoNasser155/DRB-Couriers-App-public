@@ -3,15 +3,18 @@ import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class PackageIdDetailsSection extends StatelessWidget {
-  const PackageIdDetailsSection({super.key});
+  const PackageIdDetailsSection({super.key, required this.packageEntity});
+  final PackageEntity packageEntity;
 
   @override
   Widget build(BuildContext context) {
+    bool isFragile = packageEntity.isFragile;
     return Container(
       padding: context.symmetric(horizontal: 12, vertical: 20),
       width: double.infinity.w,
@@ -54,35 +57,37 @@ class PackageIdDetailsSection extends StatelessWidget {
                 ),
               ),
               8.h.boxH,
-              Text('PKG-2024-11-14-0847', style: AppTextStyles.avenir15Bold),
+              Text(packageEntity.packageId, style: AppTextStyles.avenir15Bold),
             ],
           ),
           Spacer(),
-          Container(
-            padding: context.symmetric(horizontal: 4, vertical: 4),
-            width: 60.w,
-            height: 20.h,
-            decoration: BoxDecoration(
-              color: AppColors.red,
-              shape: BoxShape.rectangle,
-              borderRadius: BorderRadius.circular(4.r),
-            ),
-            child: Row(
-              children: [
-                SvgPicture.asset(
-                  Assets.iconsWarning,
-                  width: 10.w,
-                  height: 10.h,
-                  colorFilter: const ColorFilter.mode(
-                    Colors.white,
-                    BlendMode.srcIn,
-                  ),
+          isFragile
+              ? Container(
+                padding: context.symmetric(horizontal: 4, vertical: 4),
+                width: 60.w,
+                height: 20.h,
+                decoration: BoxDecoration(
+                  color: AppColors.red,
+                  shape: BoxShape.rectangle,
+                  borderRadius: BorderRadius.circular(4.r),
                 ),
-                4.w.boxW,
-                Text('fragile', style: AppTextStyles.avenir12Medium),
-              ],
-            ),
-          ),
+                child: Row(
+                  children: [
+                    SvgPicture.asset(
+                      Assets.iconsWarning,
+                      width: 10.w,
+                      height: 10.h,
+                      colorFilter: const ColorFilter.mode(
+                        Colors.white,
+                        BlendMode.srcIn,
+                      ),
+                    ),
+                    4.w.boxW,
+                    Text('fragile', style: AppTextStyles.avenir12Medium),
+                  ],
+                ),
+              )
+              : Container(),
         ],
       ),
     );

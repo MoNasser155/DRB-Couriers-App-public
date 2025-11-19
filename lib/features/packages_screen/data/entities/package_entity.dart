@@ -4,9 +4,11 @@ class PackageEntity {
   final String courierId;
   final String deliveryType;
   final String status;
+
   final Map<String, dynamic> pickupLocation;
   final Map<String, dynamic> dropOffLocation;
-  // PACKAGE DETAILS
+
+  // DETAILS
   final bool isFragile;
   final String size;
   final String weight;
@@ -22,10 +24,8 @@ class PackageEntity {
   final String createdAt;
   final String? deliveredAt;
 
-  // RECIPIENT INFO
-  final Map<String, dynamic>? recipientInfo;
+  final RecipientInfo recipientInfo;
 
-  // reviews
   final String? reviewId;
 
   PackageEntity({
@@ -47,7 +47,31 @@ class PackageEntity {
     required this.notes,
     required this.createdAt,
     this.deliveredAt,
-    this.recipientInfo,
+    required this.recipientInfo,
     this.reviewId,
   });
+}
+
+class RecipientInfo {
+  final String name;
+  final String phone;
+  final String address;
+
+  RecipientInfo({
+    required this.name,
+    required this.phone,
+    required this.address,
+  });
+
+  factory RecipientInfo.fromMap(Map<String, dynamic> map) {
+    return RecipientInfo(
+      name: map['name'] ?? '',
+      phone: map['phone'] ?? '',
+      address: map['address'] ?? '',
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {"name": name, "phone": phone, "address": address};
+  }
 }

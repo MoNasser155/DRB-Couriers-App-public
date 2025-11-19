@@ -1,7 +1,9 @@
 import 'package:courier_app/core/constants/app_assets.dart';
+import 'package:courier_app/core/di/services_locator.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:courier_app/features/auth/data/repos/auth_repo.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_rating/flutter_rating.dart';
@@ -13,6 +15,11 @@ class CourierDetailsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authRepo = sl<AuthRepo>();
+    final user = authRepo.getCurrentUser();
+    final username = user?.username ?? "";
+    final rating = user?.rating ?? 0.0;
+
     return Row(
       children: [
         CircleAvatar(
@@ -30,7 +37,7 @@ class CourierDetailsSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Davidson Edgar',
+              username,
               style: AppTextStyles.avenir16Regular.copyWith(
                 color: AppColors.white,
               ),
@@ -45,10 +52,10 @@ class CourierDetailsSection extends StatelessWidget {
             8.h.boxH,
             Row(
               children: [
-                StarRating(rating: 4, size: 15),
+                StarRating(rating: rating.dg, size: 15),
                 8.w.boxW,
                 Text(
-                  '4.1',
+                  rating.toString(),
                   style: AppTextStyles.avenir12Regular.copyWith(
                     color: AppColors.white,
                   ),

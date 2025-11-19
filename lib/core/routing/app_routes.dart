@@ -3,6 +3,7 @@ import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/features/auth/forget_password/presentation/forget_password_screen.dart';
 import 'package:courier_app/features/auth/login/presentation/screens/login_screen.dart';
 import 'package:courier_app/features/auth/sign_up/presentation/screens/sign_up_screen.dart';
+import 'package:courier_app/features/earnings_and_performance/data/repositories/earnings_repository_impl.dart';
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/screens/earnings_screen.dart';
 import 'package:courier_app/features/main_view/presentation/screens/main_view_screen.dart';
@@ -13,6 +14,7 @@ import 'package:courier_app/features/notification_screen/presentation/screens/no
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:courier_app/features/package_details/presentation/screens/package_details_screen.dart';
 import 'package:courier_app/features/package_request/presentation/screens/package_request_screen.dart';
+import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:courier_app/features/packages_screen/data/repos/package_repo_impl.dart';
 import 'package:courier_app/features/packages_screen/presentation/screens/package_screen.dart';
 import 'package:courier_app/features/payment/presentation/screens/payment_method_view.dart';
@@ -42,17 +44,43 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const MainViewScreen());
       case Routes.homeScreen:
         return MaterialPageRoute(
-          builder: (_) => HomeScreen(packageRepo: PackageRepoImpl()),
+          builder:
+              (_) => HomeScreen(
+                packageRepo: PackageRepoImpl(),
+                earningsRepo: EarningsRepositoryImpl(),
+              ),
         );
       case Routes.packageDetailsScreen:
-        return MaterialPageRoute(builder: (_) => const PackageDetailsScreen());
+        final packageEntity = settings.arguments as PackageEntity?;
+        if (packageEntity != null) {
+          return MaterialPageRoute(
+            builder: (_) => PackageDetailsScreen(packageEntity: packageEntity),
+          );
+        }
+        return MaterialPageRoute(
+          builder:
+              (_) => Scaffold(
+                body: Center(child: Text('Package data is required')),
+              ),
+        );
       case Routes.packageScreen:
         return MaterialPageRoute(
           builder: (_) => PackageScreen(packageRepo: PackageRepoImpl()),
         );
 
       case Routes.packageRequestScreen:
-        return MaterialPageRoute(builder: (_) => const PackageRequestScreen());
+        final packageEntity = settings.arguments as PackageEntity?;
+        if (packageEntity != null) {
+          return MaterialPageRoute(
+            builder: (_) => PackageRequestScreen(packageEntity: packageEntity),
+          );
+        }
+        return MaterialPageRoute(
+          builder:
+              (_) => Scaffold(
+                body: Center(child: Text('Package data is required')),
+              ),
+        );
 
       case Routes.notificationsScreen:
         return MaterialPageRoute(builder: (_) => const NotificationScreen());

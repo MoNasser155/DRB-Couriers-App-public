@@ -13,6 +13,7 @@ class EarningsRepositoryImpl implements EarningsRepository {
 
   EarningsRepositoryImpl();
 
+  @override
   Future<EarningsSummaryModel> fetchEarningsSummary(
     DateTime startDate,
     DateTime endDate,

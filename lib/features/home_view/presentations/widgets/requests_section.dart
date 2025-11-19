@@ -1,14 +1,51 @@
+import 'package:courier_app/core/di/services_locator.dart';
+import 'package:courier_app/core/enums/courier_status.dart';
+import 'package:courier_app/core/extensions/custom_sizedbox.dart';
+import 'package:courier_app/core/theming/app_colors.dart';
+import 'package:courier_app/features/auth/data/repos/auth_repo.dart';
 import 'package:courier_app/features/home_view/presentations/widgets/devider.dart';
 import 'package:courier_app/features/packages_screen/presentation/cubits/get_all_packages_cubit/get_all_packages_cubit.dart';
 import 'package:courier_app/features/packages_screen/presentation/widgets/package_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class RequestsSection extends StatelessWidget {
   const RequestsSection({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final authRepo = sl<AuthRepo>();
+    final user = authRepo.getCurrentUser();
+    final userStatus = user?.status;
+    final isBusy = userStatus == CourierStatus.busy;
+
+    if (isBusy) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.work_outline, size: 48, color: AppColors.primaryColor),
+            8.h.boxH,
+            Text(
+              'You are currently busy',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.grey[700],
+              ),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'Change your status to available to see new packages',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.grey[600]),
+            ),
+          ],
+        ),
+      );
+    }
+
     return BlocBuilder<GetAllPackagesCubit, GetAllPackagesState>(
       builder: (context, state) {
         if (state is GetAllPackagesLoading) {

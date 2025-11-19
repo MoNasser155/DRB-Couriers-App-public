@@ -4,19 +4,23 @@ import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/home_view/presentations/widgets/devider.dart';
+import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class PaymentInfoSection extends StatelessWidget {
-  const PaymentInfoSection({super.key});
+  const PaymentInfoSection({super.key, required this.packageEntity});
+  final PackageEntity packageEntity;
 
   @override
   Widget build(BuildContext context) {
+    final isPaid = packageEntity.paymentStatus.toLowerCase() == 'paid';
+    final statusColor = isPaid ? AppColors.primaryColor : AppColors.red;
     return Container(
       padding: context.symmetric(horizontal: 12, vertical: 20),
       width: double.infinity.w,
-      height: 240.h,
+      height: 250.h,
       decoration: BoxDecoration(
         color: Color(0xFF0f2e31),
         shape: BoxShape.rectangle,
@@ -50,7 +54,10 @@ class PaymentInfoSection extends StatelessWidget {
                     ),
                   ),
                   8.h.boxH,
-                  Text('Credit Card', style: AppTextStyles.avenir15Bold),
+                  Text(
+                    packageEntity.paymentMethod,
+                    style: AppTextStyles.avenir15Bold,
+                  ),
                 ],
               ),
             ],
@@ -80,7 +87,10 @@ class PaymentInfoSection extends StatelessWidget {
                     ),
                   ),
                   8.h.boxH,
-                  Text('\$24.99', style: AppTextStyles.avenir15Bold),
+                  Text(
+                    '${packageEntity.price}',
+                    style: AppTextStyles.avenir15Bold,
+                  ),
                 ],
               ),
             ],
@@ -104,14 +114,19 @@ class PaymentInfoSection extends StatelessWidget {
                   8.h.boxH,
                   Container(
                     padding: context.symmetric(horizontal: 4, vertical: 4),
-                    width: 35.w,
-                    height: 20.h,
+                    width: 70.w,
+                    height: 30.h,
                     decoration: BoxDecoration(
-                      color: AppColors.primaryColor,
+                      color: statusColor,
                       shape: BoxShape.rectangle,
                       borderRadius: BorderRadius.circular(4.r),
                     ),
-                    child: Text('Paid', style: AppTextStyles.avenir13Regular),
+                    child: Center(
+                      child: Text(
+                        packageEntity.paymentStatus,
+                        style: AppTextStyles.avenir13Regular,
+                      ),
+                    ),
                   ),
                 ],
               ),

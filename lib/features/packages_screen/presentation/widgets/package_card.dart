@@ -22,9 +22,14 @@ class PackageCard extends StatelessWidget {
     final dropOffCity = packageEntity.dropOffLocation['city'] ?? '';
 
     return Padding(
-      padding: context.only(bottom: 12),
+      padding: context.only(bottom: 12.h),
       child: GestureDetector(
-        onTap: () => Navigator.pushNamed(context, Routes.packageRequestScreen),
+        onTap:
+            () => Navigator.pushNamed(
+              context,
+              Routes.packageRequestScreen,
+              arguments: packageEntity, // Pass the selected package
+            ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -45,7 +50,7 @@ class PackageCard extends StatelessWidget {
             ),
 
             Text(
-              "Recipient: ${packageEntity.userId}",
+              "Recipient: ${packageEntity.recipientInfo.name}",
               style: AppTextStyles.avenir12Regular,
             ),
             8.h.boxH,
@@ -57,7 +62,7 @@ class PackageCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.white,
                     shape: BoxShape.rectangle,
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: BorderRadius.circular(4.r),
                   ),
                   child: Center(
                     child: SvgPicture.asset(Assets.iconsMotorcycle),
@@ -74,6 +79,7 @@ class PackageCard extends StatelessWidget {
                         Text('Drop off', style: AppTextStyles.avenir10Light),
                       ],
                     ),
+                    8.h.boxH,
                     Text(
                       "$dropOffAddress, $dropOffCity",
                       style: AppTextStyles.avenir12Regular,
@@ -96,7 +102,11 @@ class PackageCard extends StatelessWidget {
                 ),
                 CustomeButton(
                   onPressed: () {
-                    Navigator.pushNamed(context, Routes.packageRequestScreen);
+                    Navigator.pushNamed(
+                      context,
+                      Routes.packageRequestScreen,
+                      arguments: packageEntity, // Pass the selected package
+                    );
                   },
                   text: "Accept",
                   backgroundColor: AppColors.primaryColor,

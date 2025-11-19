@@ -4,6 +4,7 @@ import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/home_view/presentations/widgets/devider.dart';
+import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,7 +12,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class PackageInfoSection extends StatelessWidget {
-  const PackageInfoSection({super.key});
+  const PackageInfoSection({super.key, required this.packageEntity});
+  final PackageEntity packageEntity;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +64,7 @@ class PackageInfoSection extends StatelessWidget {
                   ),
                   8.h.boxH,
                   Text(
-                    'Electronics - Laptop',
+                    packageEntity.packageContent,
                     style: AppTextStyles.avenir15Bold,
                   ),
                 ],
@@ -90,10 +92,7 @@ class PackageInfoSection extends StatelessWidget {
                     ),
                   ),
                   8.h.boxH,
-                  Text(
-                    'Large (45 x 35 x 10 cm)',
-                    style: AppTextStyles.avenir15Bold,
-                  ),
+                  Text(packageEntity.size, style: AppTextStyles.avenir15Bold),
                 ],
               ),
             ],
@@ -119,7 +118,7 @@ class PackageInfoSection extends StatelessWidget {
                     ),
                   ),
                   8.h.boxH,
-                  Text('2.5 kg', style: AppTextStyles.avenir15Bold),
+                  Text(packageEntity.weight, style: AppTextStyles.avenir15Bold),
                 ],
               ),
             ],

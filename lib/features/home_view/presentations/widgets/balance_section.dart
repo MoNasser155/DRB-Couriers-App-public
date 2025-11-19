@@ -8,7 +8,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class BalanceSection extends StatelessWidget {
-  const BalanceSection({super.key});
+  const BalanceSection({
+    super.key,
+    required this.balance,
+    required this.isBalanceVisible,
+    required this.onTap,
+  });
+  final double balance;
+  final bool isBalanceVisible;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -43,13 +51,19 @@ class BalanceSection extends StatelessWidget {
               ),
               8.w.boxW,
               Text(
-                '750.54',
+                isBalanceVisible ? balance.toStringAsFixed(2) : '••••••',
                 style: AppTextStyles.avenir30Black.copyWith(
                   color: AppColors.white,
                 ),
               ),
               8.w.boxW,
-              const Icon(Icons.visibility_off, color: AppColors.white),
+              GestureDetector(
+                onTap: onTap,
+                child: Icon(
+                  isBalanceVisible ? Icons.visibility : Icons.visibility_off,
+                  color: AppColors.white,
+                ),
+              ),
             ],
           ),
         ],
