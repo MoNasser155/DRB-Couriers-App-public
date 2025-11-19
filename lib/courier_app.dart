@@ -35,7 +35,7 @@ class CourierApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           initialRoute: _getInitialRoute(),
           theme: AppTheme.lightTheme,
-          // theme: AppTheme.darkTheme,
+          darkTheme: AppTheme.darkTheme,
           onGenerateRoute: AppRoutes.onGenerateRoute,
         );
       },

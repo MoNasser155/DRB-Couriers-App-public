@@ -1,8 +1,6 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/app_text_styles.dart';
 import '../../../../core/widgets/custom_list_tile.dart';
 
 class PaymentOptionTile extends StatelessWidget {
@@ -26,13 +24,12 @@ class PaymentOptionTile extends StatelessWidget {
       title: title,
       subtitle: subtitle,
       onTap: onTap,
-      padding: EdgeInsets.symmetric(vertical: 8.h),
-      titleStyle: AppTextStyles.avenir16Regular.copyWith(
-        color: AppColors.white,
+      padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
+      titleStyle: context.textTheme.titleMedium!.copyWith(
+        color: context.colorScheme.onPrimary,
       ),
-      subtitleStyle: AppTextStyles.avenir14Regular.copyWith(
-        color: AppColors.grey400,
-        fontSize: 12.sp,
+      subtitleStyle: context.textTheme.bodySmall!.copyWith(
+        color: context.colorScheme.secondaryFixed,
       ),
     );
   }

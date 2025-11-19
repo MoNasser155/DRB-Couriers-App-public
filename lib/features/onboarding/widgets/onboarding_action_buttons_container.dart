@@ -1,5 +1,4 @@
 import 'package:courier_app/core/constants/app_values.dart';
-import 'package:courier_app/core/custom_container.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/size_extension.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';

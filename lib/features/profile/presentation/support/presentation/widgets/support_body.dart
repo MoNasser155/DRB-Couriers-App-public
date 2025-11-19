@@ -1,5 +1,6 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/profile/presentation/support/presentation/widgets/socail_icon.dart';
@@ -22,28 +23,28 @@ class SupportBody extends StatelessWidget {
           children: [
             Text(
               'How can we help you?',
-              style: AppTextStyles.avenir24Bold.copyWith(
-                color: AppColors.white,
+              style: context.textTheme.displayLarge!.copyWith(
+                color: context.colorScheme.onPrimary,
                 fontSize: 22.sp,
               ),
             ),
             8.h.boxH,
             Text(
               'Get in touch with our support team',
-              style: AppTextStyles.avenir16Regular.copyWith(
-                color: AppColors.grey400,
-                fontSize: 14.sp,
+              style: context.textTheme.bodyMedium!.copyWith(
+                color: context.colorScheme.secondaryFixed,
               ),
             ),
             25.h.boxH,
             Text(
               'Contact Us',
-              style: AppTextStyles.avenir18Medium.copyWith(
-                color: AppColors.white,
+              style: context.textTheme.titleLarge!.copyWith(
+                color: context.colorScheme.onPrimary,
                 fontSize: 18.sp,
+                fontWeight: FontWeight.w700,
               ),
             ),
-            16.h.boxH,
+            12.h.boxH,
 
             SupportOptionCard(
               icon: Icons.email_outlined,
@@ -52,7 +53,7 @@ class SupportBody extends StatelessWidget {
               description: 'We\'ll respond within 24 hours',
               onTap: () {},
             ),
-            16.h.boxH,
+            12.h.boxH,
 
             SupportOptionCard(
               icon: Icons.phone_outlined,
@@ -61,7 +62,7 @@ class SupportBody extends StatelessWidget {
               description: 'Available Mon-Fri, 9AM-6PM',
               onTap: () {},
             ),
-            16.h.boxH,
+            12.h.boxH,
 
             SupportOptionCard(
               icon: Icons.chat_bubble_outline,
@@ -79,7 +80,7 @@ class SupportBody extends StatelessWidget {
                 fontSize: 18.sp,
               ),
             ),
-            16.h.boxH,
+            12.h.boxH,
             FaqItem(
               question: 'How do I update my profile?',
               answer:
@@ -104,12 +105,8 @@ class SupportBody extends StatelessWidget {
 
             12.h.boxH,
 
-            Text(
-              'Follow Us',
-              style: AppTextStyles.avenir18Medium.copyWith(
-                color: AppColors.white,
-                fontSize: 18.sp,
-              ),
+            Center(
+              child: Text('Follow Us', style: context.textTheme.headlineMedium),
             ),
             16.h.boxH,
 
@@ -126,9 +123,8 @@ class SupportBody extends StatelessWidget {
             Center(
               child: Text(
                 'App Version 1.0.0',
-                style: AppTextStyles.avenir14Regular.copyWith(
-                  color: AppColors.grey500,
-                  fontSize: 12.sp,
+                style: context.textTheme.bodyMedium!.copyWith(
+                  color: context.colorScheme.secondaryFixed,
                 ),
               ),
             ),

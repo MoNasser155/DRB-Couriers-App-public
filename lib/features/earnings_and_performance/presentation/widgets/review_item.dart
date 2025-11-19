@@ -1,8 +1,6 @@
-import 'package:courier_app/core/custom_container.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../core/theming/app_colors.dart';
 
 class ReviewItem extends StatelessWidget {

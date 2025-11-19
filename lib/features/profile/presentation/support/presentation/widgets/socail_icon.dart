@@ -1,3 +1,4 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -14,13 +15,12 @@ class SocialIcon extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(12.r),
       child: Container(
-        padding: EdgeInsets.all(12.r),
+        padding: EdgeInsets.all(8.r),
         decoration: BoxDecoration(
-          color: AppColors.darkSurface,
+          color: context.secondaryContainer,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: AppColors.grey800.withAlpha(76), width: 1),
         ),
-        child: Icon(icon, color: AppColors.primaryColor, size: 24.sp),
+        child: Icon(icon, color: AppColors.primaryColor, size: 36.sp),
       ),
     );
   }

@@ -1,5 +1,5 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -25,8 +25,9 @@ class EditProfileAvatar extends StatelessWidget {
           child: Text(
             '${firstName.isNotEmpty ? firstName[0] : ''}${lastName.isNotEmpty ? lastName[0] : ''}'
                 .toUpperCase(),
-            style: AppTextStyles.avenir24Bold.copyWith(
-              color: AppColors.grey700,
+            style: context.textTheme.displayLarge!.copyWith(
+              color: context.colorScheme.onPrimary,
+              fontWeight: FontWeight.w600,
               fontSize: 32.sp,
             ),
           ),
@@ -42,11 +43,14 @@ class EditProfileAvatar extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColors.primaryColor,
                 shape: BoxShape.circle,
-                border: Border.all(width: 3),
+                border: Border.all(
+                  width: 3,
+                  color: context.colorScheme.onPrimaryContainer,
+                ),
               ),
               child: Icon(
                 Icons.camera_alt,
-                color: AppColors.white,
+                color: context.colorScheme.primary,
                 size: 18.sp,
               ),
             ),

@@ -1,9 +1,6 @@
-import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../../../core/theming/app_colors.dart';
 import '../../../../../../core/widgets/custom_list_tile.dart';
-
 
 class ProfileMenuItem extends StatelessWidget {
   final IconData icon;
@@ -25,8 +22,8 @@ class ProfileMenuItem extends StatelessWidget {
       icon: icon,
       title: titleKey,
       onTap: enabled == true ? onTap : null,
-      titleStyle: AppTextStyles.avenir16Regular.copyWith(
-        color: AppColors.icons,
+      titleStyle: context.textTheme.titleMedium!.copyWith(
+        color: context.colorScheme.onPrimary,
       ),
       dense: true,
     );
