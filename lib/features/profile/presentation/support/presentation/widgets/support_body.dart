@@ -1,5 +1,7 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/profile/presentation/support/presentation/widgets/socail_icon.dart';
@@ -73,11 +75,13 @@ class SupportBody extends StatelessWidget {
             16.h.boxH,
 
             SupportOptionCard(
-              icon: Icons.chat_bubble_outline,
-              title: 'Live Chat',
-              subtitle: 'Chat with us now',
-              description: 'Average response time: 5 mins',
-              onTap: () {},
+              icon: Icons.support_agent,
+              title: 'Support Tickets',
+              subtitle: 'View & create tickets',
+              description: 'Track your support requests',
+              onTap: () {
+                context.pushNamed(Routes.sendTicket);
+              },
             ),
             32.h.boxH,
 
@@ -130,19 +134,19 @@ class SupportBody extends StatelessWidget {
                 SocialIcon(
                   icon: Icons.facebook,
                   onTap: () {
-                    UrlMethods.openUrl(
-                      url: 'https://www.facebook.com/CourierApp',
-                      context: context,
-                    );
+                    // UrlMethods.openUrl(
+                    //   url: 'https://www.facebook.com/CourierApp',
+                    //   context: context,
+                    // );
                   },
                 ),
                 SocialIcon(
                   icon: Icons.telegram,
                   onTap: () {
-                    UrlMethods.openUrl(
-                      url: 'https://t.me/CourierApp',
-                      context: context,
-                    );
+                    // UrlMethods.openUrl(
+                    //   url: 'https://t.me/CourierApp',
+                    //   context: context,
+                    // );
                   },
                 ),
               ],

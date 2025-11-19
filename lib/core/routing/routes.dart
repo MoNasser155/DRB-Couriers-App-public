@@ -30,4 +30,6 @@ class Routes {
 
   static const String editDocumentScreen = '/editDocument';
   static const String changePasswordScreen = '/changePassword';
+
+  static const String sendTicket = '/ticket';
 }

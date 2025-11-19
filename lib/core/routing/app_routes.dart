@@ -30,7 +30,7 @@ import '../../features/profile/presentation/doucuments/presentations/screens/edi
 import '../../features/profile/presentation/main_profile/presentations/screens/profile_view.dart';
 import '../../features/profile/presentation/main_profile/presentations/screens/terms_and_conditions_screen.dart';
 import '../../features/profile/presentation/settings/presentation/screens/settings_view.dart';
-import '../../features/profile/presentation/support/presentation/screens/support_screen.dart';
+import '../../features/profile/presentation/support/presentation/screens/support_ticket_screen.dart';
 import '../../features/profile/presentation/support/presentation/screens/support_view.dart';
 import '../languages/local_keys.g.dart';
 
