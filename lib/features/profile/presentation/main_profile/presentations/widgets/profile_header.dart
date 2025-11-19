@@ -1,8 +1,7 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../core/extensions/custom_sizedbox.dart';
-import '../../../../../../core/theming/app_colors.dart';
-import '../../../../../../core/theming/app_text_styles.dart';
 import '../../../../../auth/data/models/user_model.dart';
 import 'profile_avatar.dart';
 
@@ -23,15 +22,15 @@ class ProfileHeader extends StatelessWidget {
         12.h.boxH,
         Text(
           user.username ?? 'Guest Courier',
-          style: AppTextStyles.avenir24Bold.copyWith(
-            color: AppColors.primaryColor,
+          style: context.textTheme.headlineLarge!.copyWith(
+            color: context.colorScheme.secondary,
           ),
         ),
         5.h.boxH,
         Text(
           user.email ?? 'No email available',
-          style: AppTextStyles.avenir16Regular.copyWith(
-            color: AppColors.darkOnPrimary,
+          style: context.textTheme.titleMedium!.copyWith(
+            color: context.colorScheme.secondaryFixed,
           ),
         ),
         5.h.boxH,

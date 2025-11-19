@@ -47,9 +47,7 @@ class ResendCodeSection extends StatelessWidget {
             ),
             Text(
               '0:${state.timerSeconds.toString().padLeft(2, '0')}',
-              style: AppTextStyles.avenir14Regular.copyWith(
-                color: AppColors.offWhite,
-              ),
+              style: context.textTheme.bodySmall,
             ),
           ],
         );

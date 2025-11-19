@@ -1,6 +1,7 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
@@ -10,8 +11,6 @@ import 'package:courier_app/features/profile/presentation/main_profile/presentat
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../../core/constants/app_values.dart';
 import '../../../../../../core/widgets/custom_dialog.dart';
 import '../../../edit_profile/cubits/profile_cubit.dart';
 
@@ -25,7 +24,9 @@ class ProfileBody extends StatelessWidget {
     return CustomRefreshIndicator(
       onRefresh: () => cubit.loadUserProfile(),
       child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const AlwaysScrollableScrollPhysics(
+          parent: BouncingScrollPhysics(),
+        ),
         child: Padding(
           padding: context.symmetric(horizontal: 20.w, vertical: 40.h),
           child: Column(
@@ -71,7 +72,7 @@ class ProfileBody extends StatelessWidget {
                 indent: 20.w,
                 endIndent: 20.w,
                 thickness: 1,
-                color: AppColors.darkGray,
+                color: context.colorScheme.onSecondaryFixed,
               ),
               ProfileMenuItem(
                 titleKey: 'Edit Profile',
@@ -145,8 +146,6 @@ class ProfileBody extends StatelessWidget {
                     },
                   );
                 },
-                buttonHeight: 56.h,
-                borderRadius: AppRadius.kRadius12,
                 backgroundColor: Colors.transparent,
                 borderColor: AppColors.primaryColor,
                 textColor: AppColors.primaryColor,

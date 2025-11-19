@@ -1,5 +1,4 @@
-import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 
 class SectionTitle extends StatelessWidget {
@@ -22,8 +21,8 @@ class SectionTitle extends StatelessWidget {
         title,
         style:
             textStyle ??
-            AppTextStyles.avenir20Bold.copyWith(
-              color: color ?? AppColors.primaryColor,
+            context.textTheme.headlineMedium!.copyWith(
+              color: color ?? context.colorScheme.secondary,
             ),
       ),
     );

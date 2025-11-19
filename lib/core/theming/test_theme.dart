@@ -300,22 +300,6 @@ class AppTheme {
         ),
       ),
 
-      // Switch Theme
-      switchTheme: SwitchThemeData(
-        thumbColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return scheme.primary;
-          }
-          return isDark ? AppColors.grey400 : AppColors.grey300;
-        }),
-        trackColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return scheme.primary.withValues(alpha: 0.5);
-          }
-          return isDark ? AppColors.grey700 : AppColors.grey200;
-        }),
-      ),
-
       // Checkbox Theme
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith((states) {
@@ -611,10 +595,12 @@ class AppTheme {
     error: AppColors.errorColor,
     onError: AppColors.white,
     outline: AppColors.grey300,
+    outlineVariant: AppColors.grey100,
     shadow: AppColors.grey200,
     primaryFixed: AppColors.white,
     secondaryFixed: AppColors.grey500,
     surfaceContainerHighest: AppColors.grey100,
+    
   );
 
   // Dark Color Scheme
@@ -634,8 +620,8 @@ class AppTheme {
     onSurface: AppColors.darkOnSurface,
     error: AppColors.errorColor,
     onError: AppColors.white,
-    outline: AppColors.grey600,
-    shadow: AppColors.black,
+    outline: AppColors.grey400,
+    shadow: AppColors.grey600,
     primaryFixed: AppColors.black,
     secondaryFixed: AppColors.grey300,
     surfaceContainerHighest: AppColors.grey800,

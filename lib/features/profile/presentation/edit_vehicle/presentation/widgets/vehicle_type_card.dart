@@ -1,7 +1,7 @@
 import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/core/enums/vehicle_type.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
-import 'package:courier_app/core/theming/app_colors.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -57,11 +57,14 @@ class VehicleTypeCard extends StatelessWidget {
         decoration: BoxDecoration(
           color:
               isSelected
-                  ? AppColors.primaryColor.withValues(alpha: 0.1)
-                  : AppColors.darkSurface,
+                  ? context.secondaryContainer
+                  : context.colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
-            color: isSelected ? AppColors.primaryColor : AppColors.grey700,
+            color:
+                isSelected
+                    ? context.colorScheme.outline
+                    : context.colorScheme.shadow,
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -73,7 +76,9 @@ class VehicleTypeCard extends StatelessWidget {
               height: 35.h,
               width: 40.w,
               colorFilter: ColorFilter.mode(
-                isSelected ? AppColors.primaryColor : AppColors.grey400,
+                isSelected
+                    ? context.colorScheme.secondary
+                    : context.colorScheme.secondaryFixed,
                 BlendMode.srcIn,
               ),
             ),
@@ -81,7 +86,10 @@ class VehicleTypeCard extends StatelessWidget {
             Text(
               getVehicleLabel(),
               style: AppTextStyles.avenir14Regular.copyWith(
-                color: isSelected ? AppColors.primaryColor : AppColors.grey400,
+                color:
+                    isSelected
+                        ? context.colorScheme.secondary
+                        : context.colorScheme.secondaryFixed,
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
               ),
               textAlign: TextAlign.center,

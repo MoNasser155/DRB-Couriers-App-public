@@ -1,3 +1,4 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import '../theming/app_colors.dart';
 
@@ -16,7 +17,7 @@ class CustomRefreshIndicator extends StatelessWidget {
     return RefreshIndicator(
       onRefresh: onRefresh,
       color: AppColors.primaryColor,
-      backgroundColor: Colors.white,
+      backgroundColor: context.colorScheme.inversePrimary,
       strokeWidth: 2.5,
       displacement: 40.0,
       child: child,
