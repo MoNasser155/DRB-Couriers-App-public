@@ -8,6 +8,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/enums/state_status.dart';
+import '../../../../package_details/presentation/screens/package_details_screen.dart';
 import '../../../../profile/presentation/main_profile/presentations/screens/profile_view.dart';
 import '../../../data/models/bottom_sheet_model.dart';
 
@@ -30,7 +31,10 @@ class MainViewCubit extends Cubit<MainViewState> {
       earningsRepo: EarningsRepositoryImpl(),
     ),
     PackageScreen(packageRepo: PackageRepoImpl()),
-    //const PackageDetailsScreen(),
+    // const PackageDetailsScreen(
+    //   packageEntity: ,
+    // ),
+    PackageScreen(packageRepo: PackageRepoImpl()),
     const EarningsScreen(),
     const ProfileView(),
   ];

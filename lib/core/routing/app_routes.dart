@@ -30,6 +30,7 @@ import '../../features/profile/presentation/doucuments/presentations/screens/edi
 import '../../features/profile/presentation/main_profile/presentations/screens/profile_view.dart';
 import '../../features/profile/presentation/main_profile/presentations/screens/terms_and_conditions_screen.dart';
 import '../../features/profile/presentation/settings/presentation/screens/settings_view.dart';
+import '../../features/profile/presentation/support/presentation/screens/support_screen.dart';
 import '../../features/profile/presentation/support/presentation/screens/support_view.dart';
 import '../languages/local_keys.g.dart';
 
@@ -127,6 +128,8 @@ class AppRoutes {
         );
       case Routes.supportScreen:
         return MaterialPageRoute(builder: (_) => const SupportView());
+      case Routes.sendTicket:
+        return MaterialPageRoute(builder: (_) => const SupportScreen());
       case Routes.settingsScreen:
         return MaterialPageRoute(builder: (_) => const SettingsView());
       case Routes.paymentMethodsScreen:
