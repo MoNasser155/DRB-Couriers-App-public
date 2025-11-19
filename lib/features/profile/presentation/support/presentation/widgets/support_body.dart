@@ -7,6 +7,7 @@ import 'package:courier_app/features/profile/presentation/support/presentation/w
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../core/helpers/utils.dart';
 import 'faq_item.dart';
 
 class SupportBody extends StatelessWidget {
@@ -50,7 +51,13 @@ class SupportBody extends StatelessWidget {
               title: 'Email Support',
               subtitle: 'support@courierapp.com',
               description: 'We\'ll respond within 24 hours',
-              onTap: () {},
+              onTap: () {
+                UrlMethods.openEmail(
+                  email: 'support@courierapp.com',
+                  subject: 'Ask for help',
+                  context: context,
+                );
+              },
             ),
             16.h.boxH,
 
@@ -59,7 +66,9 @@ class SupportBody extends StatelessWidget {
               title: 'Phone Support',
               subtitle: '+1 (234) 567-890',
               description: 'Available Mon-Fri, 9AM-6PM',
-              onTap: () {},
+              onTap: () {
+                UrlMethods.openPhone(url: '01234567890', context: context);
+              },
             ),
             16.h.boxH,
 
@@ -118,8 +127,24 @@ class SupportBody extends StatelessWidget {
               spacing: 10.w,
 
               children: [
-                const SocialIcon(icon: Icons.facebook),
-                const SocialIcon(icon: Icons.telegram),
+                SocialIcon(
+                  icon: Icons.facebook,
+                  onTap: () {
+                    UrlMethods.openUrl(
+                      url: 'https://www.facebook.com/CourierApp',
+                      context: context,
+                    );
+                  },
+                ),
+                SocialIcon(
+                  icon: Icons.telegram,
+                  onTap: () {
+                    UrlMethods.openUrl(
+                      url: 'https://t.me/CourierApp',
+                      context: context,
+                    );
+                  },
+                ),
               ],
             ),
             20.h.boxH,
