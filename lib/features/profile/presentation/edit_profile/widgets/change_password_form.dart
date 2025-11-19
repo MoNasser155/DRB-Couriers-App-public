@@ -22,8 +22,6 @@ class ChangePasswordForm extends StatelessWidget {
         PassFieldWithLabel(
           hint: 'Old password',
           controller: oldPasswordController,
-          enabeledBorder: Colors.white.withValues(alpha: 0.6),
-          iconColor: Colors.white.withValues(alpha: 0.6),
           validate: (value) {
             return Validators.validateLoginPassword(value);
           },
@@ -32,8 +30,6 @@ class ChangePasswordForm extends StatelessWidget {
         PassFieldWithLabel(
           hint: 'New password',
           controller: newPasswordController,
-          enabeledBorder: Colors.white.withValues(alpha: 0.6),
-          iconColor: Colors.white.withValues(alpha: 0.6),
           validate: (value) {
             return Validators.validatePassword(value);
           },
@@ -42,8 +38,6 @@ class ChangePasswordForm extends StatelessWidget {
         PassFieldWithLabel(
           hint: 'Confirm new password',
           controller: confirmPasswordController,
-          enabeledBorder: Colors.white.withValues(alpha: 0.6),
-          iconColor: Colors.white.withValues(alpha: 0.6),
           validate: (value) {
             return Validators.validateConfirmPassword(
               value,

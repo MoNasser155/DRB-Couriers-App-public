@@ -1,3 +1,4 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'custom_text_field.dart';
 
@@ -45,7 +46,9 @@ class _PassFieldWithLabelState extends State<PassFieldWithLabel> {
         },
         icon: Icon(
           hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-          color: widget.iconColor ?? Colors.grey,
+          color:
+              widget.iconColor ??
+              context.colorScheme.secondaryFixed, // Colors.grey,
         ),
       ),
     );

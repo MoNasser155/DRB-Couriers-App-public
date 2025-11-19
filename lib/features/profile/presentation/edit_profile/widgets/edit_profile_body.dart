@@ -3,11 +3,10 @@ import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/core/helpers/helper_methods/validators.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
-import 'package:courier_app/core/widgets/custom_input_field.dart';
+import 'package:courier_app/core/widgets/custom_text_field.dart';
 import 'package:courier_app/core/widgets/section_title.dart';
 import 'package:courier_app/features/profile/presentation/edit_profile/widgets/edit_profile_avatar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/helpers/helper_methods/image_picker_service.dart';
 import '../cubits/profile_cubit.dart';
@@ -48,42 +47,86 @@ class EditProfileBody extends StatelessWidget {
                   verticalSpace(24),
 
                   const SectionTitle(title: 'Personal Information'),
-                  verticalSpace(16),
-
-                  CustomInputField(
-                    label: 'First Name',
+                  verticalSpace(12),
+                  CustomTextField(
+                    hint: 'First Name',
                     controller: cubit.firstNameController,
-                    validator: Validators.validateName,
-                    prefixIcon: Icons.person_outline,
+                    validate: (val) {
+                      return Validators.validateName(val);
+                    },
+                    prefix: Icon(
+                      Icons.person_outline,
+                      color: AppColors.primaryColor,
+                      size: AppSize.s20,
+                    ),
                   ),
-                  verticalSpace(16),
+                  // CustomInputField(
+                  //   label: 'First Name',
+                  //   controller: cubit.firstNameController,
+                  //   validator: Validators.validateName,
+                  //   prefixIcon: Icons.person_outline,
+                  // ),
+                  verticalSpace(12),
 
-                  CustomInputField(
-                    label: 'Last Name',
+                  CustomTextField(
+                    hint: 'Last Name',
                     controller: cubit.lastNameController,
-                    validator: Validators.validateName,
-                    prefixIcon: Icons.person_outline,
+                    validate: (val) {
+                      return Validators.validateName(val);
+                    },
+                    prefix: Icon(
+                      Icons.person_outline,
+                      color: AppColors.primaryColor,
+                      size: AppSize.s20,
+                    ),
                   ),
-                  verticalSpace(16),
-
-                  CustomInputField(
-                    label: 'Email',
+                  // CustomInputField(
+                  //   label: 'Last Name',
+                  //   controller: cubit.lastNameController,
+                  //   validator: Validators.validateName,
+                  //   prefixIcon: Icons.person_outline,
+                  // ),
+                  verticalSpace(12),
+                  CustomTextField(
+                    hint: 'Email',
                     controller: cubit.emailController,
-                    validator: Validators.validateEmail,
-                    prefixIcon: Icons.email_outlined,
-                    inputType: TextInputType.emailAddress,
+                    validate: (val) {
+                      return Validators.validateEmail(val);
+                    },
+                    prefix: Icon(
+                      Icons.email_outlined,
+                      color: AppColors.primaryColor,
+                      size: AppSize.s20,
+                    ),
                   ),
-                  verticalSpace(16),
-
-                  CustomInputField(
-                    label: 'Phone Number',
+                  // CustomInputField(
+                  //   label: 'Email',
+                  //   controller: cubit.emailController,
+                  //   validator: Validators.validateEmail,
+                  //   prefixIcon: Icons.email_outlined,
+                  //   inputType: TextInputType.emailAddress,
+                  // ),
+                  verticalSpace(12),
+                  CustomTextField(
+                    hint: 'Phone Number',
                     controller: cubit.phoneController,
-                    validator: Validators.validatePhone,
-                    prefixIcon: Icons.phone_outlined,
-                    inputType: TextInputType.phone,
+                    validate: (val) {
+                      return Validators.validatePhone(val);
+                    },
+                    prefix: Icon(
+                      Icons.phone_outlined,
+                      color: AppColors.primaryColor,
+                      size: AppSize.s20,
+                    ),
                   ),
+                  // CustomInputField(
+                  //   label: 'Phone Number',
+                  //   controller: cubit.phoneController,
+                  //   validator: Validators.validatePhone,
+                  //   prefixIcon: Icons.phone_outlined,
+                  //   inputType: TextInputType.phone,
+                  // ),
                   verticalSpace(25),
-
                   AppTextButton(
                     buttonText: 'Save Changes',
                     isLoading: isLoading,
@@ -93,18 +136,13 @@ class EditProfileBody extends StatelessWidget {
                             : () {
                               cubit.updateProfile(context);
                             },
-                    buttonHeight: 56.h,
-                    borderRadius: AppRadius.kRadius12,
                   ),
-                  verticalSpace(16),
-
+                  verticalSpace(12),
                   AppTextButton(
                     buttonText: 'Cancel',
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    buttonHeight: 56.h,
-                    borderRadius: AppRadius.kRadius12,
                     backgroundColor: Colors.transparent,
                     borderColor: AppColors.primaryColor,
                     textColor: AppColors.primaryColor,

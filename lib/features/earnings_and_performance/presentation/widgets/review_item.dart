@@ -1,5 +1,7 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/theming/app_colors.dart';
 
 class ReviewItem extends StatelessWidget {
   final String name;
@@ -28,18 +30,11 @@ class ReviewItem extends StatelessWidget {
               width: 46.w,
               height: 46.w,
               decoration: const BoxDecoration(
-                color: Color(0xFF18D387),
+                color: AppColors.primaryColor,
                 shape: BoxShape.circle,
               ),
               child: Center(
-                child: Text(
-                  name[0],
-                  style: TextStyle(
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.w900,
-                    color: Colors.white,
-                  ),
-                ),
+                child: Text(name[0], style: context.textTheme.headlineMedium),
               ),
             ),
 
@@ -54,17 +49,15 @@ class ReviewItem extends StatelessWidget {
                     children: [
                       Text(
                         name,
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
+                        style: context.textTheme.titleMedium!.copyWith(
+                          color: context.colorScheme.onPrimary,
                         ),
                       ),
                       Container(
                         height: 26.h,
                         width: 60.w,
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.05),
+                          color: context.secondaryContainer,
                           border: Border.all(
                             color: const Color(0xFF18D387),
                             width: 1,
@@ -82,10 +75,8 @@ class ReviewItem extends StatelessWidget {
                             SizedBox(width: 4.w),
                             Text(
                               rating.toStringAsFixed(1),
-                              style: TextStyle(
-                                fontSize: 13.sp,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.white,
+                              style: context.textTheme.bodySmall!.copyWith(
+                                color: context.colorScheme.secondaryFixed,
                               ),
                             ),
                           ],
@@ -100,12 +91,8 @@ class ReviewItem extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       comment,
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w500,
-                        color: const Color(0xFFE2E8F0),
-                        height: 1.5,
-                        letterSpacing: 0.2,
+                      style: context.textTheme.bodySmall!.copyWith(
+                        color: context.colorScheme.secondaryFixed,
                       ),
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
@@ -116,10 +103,8 @@ class ReviewItem extends StatelessWidget {
 
                   Text(
                     time,
-                    style: TextStyle(
-                      fontSize: 11.sp,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFFE2E8F0).withOpacity(0.7),
+                    style: context.textTheme.labelSmall!.copyWith(
+                      color: context.colorScheme.secondaryFixed,
                     ),
                   ),
                 ],
@@ -131,9 +116,11 @@ class ReviewItem extends StatelessWidget {
         if (showDivider) ...[
           SizedBox(height: 16.h),
           Divider(
-            color: const Color(0xFFE2E8F0).withOpacity(0.3),
-            thickness: 1,
-            height: 1,
+            color: context.colorScheme.onSecondaryFixed,
+            thickness: 1.2,
+            height: 10.h,
+            indent: 20.w,
+            endIndent: 20.w,
           ),
           SizedBox(height: 16.h),
         ],

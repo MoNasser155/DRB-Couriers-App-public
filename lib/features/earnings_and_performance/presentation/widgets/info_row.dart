@@ -1,3 +1,4 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -22,18 +23,14 @@ class InfoRow extends StatelessWidget {
           children: [
             Text(
               label,
-              style: TextStyle(
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w500,
-                color: Colors.white,
+              style: context.textTheme.bodySmall!.copyWith(
+                color: context.colorScheme.onPrimary,
               ),
             ),
             Text(
               value,
-              style: TextStyle(
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w500,
-                color: Colors.white,
+              style: context.textTheme.bodySmall!.copyWith(
+                color: context.colorScheme.secondaryFixed,
               ),
             ),
           ],
@@ -57,7 +54,7 @@ class _DashedLine extends StatelessWidget {
       builder: (context, constraints) {
         final dashWidth = 5.0.w;
         final dashSpace = 3.0.w;
-        const color = Color(0xFFE2E8F0);
+
         final height = 1.0.h;
 
         final boxWidth = constraints.constrainWidth();
@@ -65,7 +62,11 @@ class _DashedLine extends StatelessWidget {
         return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: List.generate(dashCount, (_) {
-            return Container(width: dashWidth, height: height, color: color);
+            return Container(
+              width: dashWidth,
+              height: height,
+              color: context.colorScheme.secondaryFixed,
+            );
           }),
         );
       },

@@ -1,12 +1,13 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
-import 'package:courier_app/core/theming/app_colors.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/widgets/custom_list_tile.dart';
 import 'package:courier_app/core/widgets/section_title.dart';
 import 'package:courier_app/features/payment/presentation/widgets/payment_method_card.dart';
 import 'package:courier_app/features/payment/presentation/widgets/payment_option_title.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/widgets/custom_switsh_button.dart';
 import 'add_payment_card.dart';
 
 class PaymentBody extends StatefulWidget {
@@ -23,10 +24,11 @@ class _PaymentBodyState extends State<PaymentBody> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
-        padding: context.all(24.h),
+        padding: context.symmetric(horizontal: 20.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            12.h.boxH,
             SectionTitle(title: 'Saved methods'),
             12.h.boxH,
 
@@ -90,7 +92,7 @@ class _PaymentBodyState extends State<PaymentBody> {
               icon: Icons.wallet,
               title: 'Digital Wallet',
               subtitle: 'Apple Pay, Google Pay',
-              backgroundColor: AppColors.darkSurface.withValues(alpha: 0.5),
+              backgroundColor: context.secondaryContainer,
               onTap: () {},
             ),
 
@@ -99,12 +101,10 @@ class _PaymentBodyState extends State<PaymentBody> {
               icon: Icons.local_atm,
               title: 'Cash on Delivery',
               subtitle: 'Preferred by 60% of users',
-              iconColor: AppColors.secondaryColor,
-              iconBackgroundColor: AppColors.secondaryColor.withValues(
-                alpha: 0.2,
-              ),
+              iconColor: context.colorScheme.secondary,
+              iconBackgroundColor: context.secondaryContainer,
               showBorder: true,
-              borderColor: AppColors.secondaryColor.withValues(alpha: 0.3),
+              borderColor: context.colorScheme.outline,
               onTap: () {},
             ),
 
@@ -114,7 +114,7 @@ class _PaymentBodyState extends State<PaymentBody> {
               title: 'Set as default',
               subtitle: 'Use this for all future payments',
               showArrow: false,
-              trailing: Switch(value: true, onChanged: (value) {}),
+              trailing: CustomSwitchButton(value: true),
             ),
 
             12.h.boxH,
@@ -123,8 +123,8 @@ class _PaymentBodyState extends State<PaymentBody> {
               icon: Icons.security,
               title: 'Payment Security',
               subtitle: 'Manage security settings',
-              iconColor: AppColors.primaryColor,
-              backgroundColor: AppColors.darkSurface,
+              iconColor: context.colorScheme.secondary,
+              backgroundColor: context.secondaryContainer,
               showBorder: true,
               onTap: () {},
             ),
@@ -138,6 +138,7 @@ class _PaymentBodyState extends State<PaymentBody> {
               dense: true,
               onTap: () {},
             ),
+            12.h.boxH,
           ],
         ),
       ),

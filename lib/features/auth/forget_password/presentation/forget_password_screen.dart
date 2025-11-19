@@ -39,7 +39,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                     verticalSpace(12),
                     // Description Text
                     ResetPasswordDescription(),
-                    verticalSpace(40),
+                    verticalSpace(20),
                     // Email Field
                     CustomTextField(
                       controller: cubit.emailController,

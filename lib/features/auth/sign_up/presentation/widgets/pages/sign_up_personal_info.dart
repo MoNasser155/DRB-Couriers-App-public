@@ -1,9 +1,8 @@
 import 'package:courier_app/core/constants/app_values.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../../../core/helpers/helper_methods/validators.dart';
-import '../../../../../../core/theming/app_text_styles.dart';
 import '../../../../../../core/widgets/custom_pass_filed.dart';
 import '../../../../../../core/widgets/custom_text_field.dart';
 import '../../cubits/cubit/sign_up_cubit.dart';
@@ -26,7 +25,7 @@ class SignUpPersonalInfo extends StatelessWidget {
                 Center(
                   child: Text(
                     'Personal Info',
-                    style: AppTextStyles.avenir25Black,
+                    style: context.textTheme.displaySmall,
                   ),
                 ),
                 CustomTextField(

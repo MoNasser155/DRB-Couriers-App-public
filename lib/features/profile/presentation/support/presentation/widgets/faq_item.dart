@@ -1,6 +1,9 @@
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../../core/theming/app_colors.dart';
 
 class FaqItem extends StatefulWidget {
   final String question;
@@ -17,31 +20,15 @@ class _FaqItemState extends State<FaqItem> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
       decoration: BoxDecoration(
-        color: colorScheme.surface,
+        color: context.secondaryContainer,
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color:
-              _isExpanded
-                  ? colorScheme.primary.withValues(alpha: 0.5)
-                  : colorScheme.outline.withValues(alpha: 0.3),
-          width: _isExpanded ? 1.5 : 1,
+          color: _isExpanded ? AppColors.primaryColor : Colors.transparent,
+          width: _isExpanded ? 2 : 1,
         ),
-        boxShadow:
-            _isExpanded
-                ? [
-                  BoxShadow(
-                    color: colorScheme.primary.withValues(alpha: 0.2),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ]
-                : null,
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12.r),
@@ -62,10 +49,8 @@ class _FaqItemState extends State<FaqItem> {
                       Expanded(
                         child: Text(
                           widget.question,
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            fontSize: 15.sp,
-                            fontWeight: FontWeight.w600,
-                            color: colorScheme.onSurface,
+                          style: context.textTheme.titleMedium?.copyWith(
+                            color: context.colorScheme.onPrimary,
                           ),
                         ),
                       ),
@@ -76,8 +61,10 @@ class _FaqItemState extends State<FaqItem> {
                             : Icons.keyboard_arrow_down_rounded,
                         color:
                             _isExpanded
-                                ? colorScheme.primary
-                                : colorScheme.onSurface.withValues(alpha: 0.6),
+                                ? context.colorScheme.primary
+                                : context.colorScheme.onSurface.withValues(
+                                  alpha: 0.6,
+                                ),
                         size: 24.r,
                       ),
                     ],
@@ -90,10 +77,9 @@ class _FaqItemState extends State<FaqItem> {
                   padding: context.only(left: 16.w, right: 16.w, bottom: 16.h),
                   child: Text(
                     widget.answer,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontSize: 13.sp,
-                      height: 1.5,
-                      color: colorScheme.onSurface.withValues(alpha: 0.7),
+                    style: context.textTheme.bodyMedium?.copyWith(
+                      height: 1.3,
+                      color: context.colorScheme.secondaryFixed,
                     ),
                   ),
                 ),

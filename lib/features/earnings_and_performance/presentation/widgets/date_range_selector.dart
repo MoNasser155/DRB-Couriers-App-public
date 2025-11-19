@@ -63,23 +63,14 @@ class DateRangeSelector extends StatelessWidget {
     final effectiveButtonSize = visualButtonSize ?? 35.w;
     final effectivePadding = touchPadding ?? EdgeInsets.all(4.w);
 
-    final effectiveTextStyle =
-        textStyle ??
-        TextStyle(
-          fontSize: 15.sp,
-          fontWeight: FontWeight.w500,
-          color: Colors.white,
-          letterSpacing: 0.14,
-        );
-
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _CircularArrowButton(
           icon: Icons.arrow_back_ios_new,
           onTap: enabledPrevious ? onPrevious : null,
-          color: Colors.white.withValues(alpha: 0.10),
-          iconColor: context.colorScheme.primary,
+          color: context.primaryContainer,
+          iconColor: context.colorScheme.onPrimaryFixed,
           visualSize: effectiveButtonSize,
           touchPadding: effectivePadding,
           semanticLabel: 'Previous range by ${step.inDays} days',
@@ -90,15 +81,15 @@ class DateRangeSelector extends StatelessWidget {
               'Date range: ${_formatDate(context, startDate)} to ${_formatDate(context, endDate)}',
           child: Text(
             '${_formatDate(context, startDate)} - ${_formatDate(context, endDate)}',
-            style: effectiveTextStyle,
+            style: context.textTheme.titleMedium,
           ),
         ),
         SizedBox(width: 16.w),
         _CircularArrowButton(
           icon: Icons.arrow_forward_ios,
           onTap: enabledNext ? onNext : null,
-          color: Colors.white.withValues(alpha: 0.10),
-          iconColor: context.colorScheme.primary,
+          color: context.primaryContainer,
+          iconColor: context.colorScheme.onPrimaryFixed,
           visualSize: effectiveButtonSize,
           touchPadding: effectivePadding,
           semanticLabel: 'Next range by ${step.inDays} days',
@@ -141,17 +132,8 @@ class _CircularArrowButton extends StatelessWidget {
           child: Container(
             width: visualSize,
             height: visualSize,
-            decoration: BoxDecoration(
-              color: onTap == null ? color.withOpacity(0.5) : color,
-              shape: BoxShape.circle,
-            ),
-            child: Center(
-              child: Icon(
-                icon,
-                size: 14.sp,
-                color: onTap == null ? iconColor.withOpacity(0.5) : iconColor,
-              ),
-            ),
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            child: Center(child: Icon(icon, size: 14.sp, color: iconColor)),
           ),
         ),
       ),

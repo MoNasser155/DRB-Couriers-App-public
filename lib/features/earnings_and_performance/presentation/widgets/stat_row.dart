@@ -1,3 +1,4 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -20,22 +21,26 @@ class StatRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w600,
-            color: Colors.white,
+          style: context.textTheme.bodyMedium!.copyWith(
+            color: context.colorScheme.onPrimary,
           ),
         ),
         Row(
           children: [
             Text(
               value,
-              style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w400),
+              style: context.textTheme.titleMedium!.copyWith(
+                color: context.colorScheme.secondary,
+              ),
               textAlign: TextAlign.center,
             ),
             if (showStar) ...[
               SizedBox(width: 4.w),
-              Icon(Icons.star, size: 24.sp, color: const Color(0xFFFFC107)),
+              Icon(
+                Icons.star_rounded,
+                size: 24.sp,
+                color: const Color(0xFFFFC107),
+              ),
             ],
           ],
         ),

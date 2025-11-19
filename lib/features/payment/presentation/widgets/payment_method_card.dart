@@ -1,8 +1,7 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/app_text_styles.dart';
 import '../../../../core/widgets/custom_list_tile.dart';
 
 class PaymentMethodCard extends StatelessWidget {
@@ -28,18 +27,15 @@ class PaymentMethodCard extends StatelessWidget {
       title: title,
       subtitle: subtitle,
       onTap: onTap,
-      backgroundColor: AppColors.darkSurface,
-      showBorder: true,
-      borderColor: AppColors.grey800.withAlpha(60),
-      iconBackgroundColor: AppColors.primaryColor.withAlpha(31),
+      backgroundColor: context.secondaryContainer,
+      showBorder: selected ? true : false,
+      borderColor: context.colorScheme.outline,
+      iconBackgroundColor: context.secondaryContainer,
+      iconColor: context.colorScheme.secondary,
       showArrow: false,
-      titleStyle: AppTextStyles.avenir16Regular.copyWith(
-        color: AppColors.white,
-        fontWeight: FontWeight.w600,
-      ),
-      subtitleStyle: AppTextStyles.avenir14Regular.copyWith(
-        color: AppColors.grey400,
-        fontSize: 12.sp,
+      titleStyle: context.textTheme.titleMedium,
+      subtitleStyle: context.textTheme.bodyMedium!.copyWith(
+        color: context.colorScheme.secondaryFixed,
       ),
       trailing:
           selected

@@ -1,11 +1,11 @@
 import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/helpers/helper_methods/spacing.dart';
 import '../../../../../core/theming/app_colors.dart';
-import '../../../../../core/theming/app_text_styles.dart';
 import '../cubits/cubit/sign_up_cubit.dart';
 
 class TermsCondCheckBox extends StatelessWidget {
@@ -27,7 +27,10 @@ class TermsCondCheckBox extends StatelessWidget {
                 borderRadius: BorderRadius.circular(6),
               ),
 
-              side: const BorderSide(width: 1.5, color: AppColors.offWhite),
+              side: BorderSide(
+                width: 1.5,
+                color: context.colorScheme.secondaryFixed,
+              ),
               activeColor: AppColors.primaryColor,
               visualDensity: const VisualDensity(
                 vertical: VisualDensity.minimumDensity,
@@ -45,11 +48,11 @@ class TermsCondCheckBox extends StatelessWidget {
                   Text.rich(
                     TextSpan(
                       text: 'By checking this box, you agree to our ',
-                      style: AppTextStyles.avenir14Regular,
+                      style: context.textTheme.bodyMedium,
                       children: [
                         TextSpan(
                           text: 'Terms & Conditions.',
-                          style: AppTextStyles.avenir14Regular.copyWith(
+                          style: context.textTheme.bodyMedium!.copyWith(
                             color: AppColors.primaryColor,
                             decoration: TextDecoration.underline,
                             decorationColor: AppColors.primaryColor,
@@ -65,7 +68,7 @@ class TermsCondCheckBox extends StatelessWidget {
                         TextSpan(
                           text:
                               'That all information provided is true and Snap or its representatives may contact me via any of the provided channels.',
-                          style: AppTextStyles.avenir14Regular,
+                          style: context.textTheme.bodyMedium,
                         ),
                       ],
                     ),

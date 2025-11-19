@@ -1,7 +1,6 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
-
 import '../../../../core/theming/app_colors.dart';
-import '../../../../core/theming/app_text_styles.dart';
 import '../../../../core/widgets/custom_list_tile.dart';
 
 class AddPaymentCard extends StatelessWidget {
@@ -20,13 +19,15 @@ class AddPaymentCard extends StatelessWidget {
       icon: Icons.add,
       title: title,
       onTap: onTap,
-      backgroundColor: AppColors.darkSurface,
+      backgroundColor: context.secondaryContainer,
       showBorder: true,
-      borderColor: AppColors.grey800.withAlpha(60),
-      iconBackgroundColor: AppColors.primaryColor.withAlpha(31),
-      titleStyle: AppTextStyles.avenir16Regular.copyWith(
-        color: AppColors.primaryColor,
-        fontWeight: FontWeight.w600,
+      borderColor: AppColors.primaryColor,
+      iconBackgroundColor: context.secondaryContainer,
+      iconColor: context.colorScheme.secondary,
+      showArrow: false,
+      titleStyle: context.textTheme.titleMedium,
+      subtitleStyle: context.textTheme.bodyMedium!.copyWith(
+        color: context.colorScheme.secondaryFixed,
       ),
     );
   }

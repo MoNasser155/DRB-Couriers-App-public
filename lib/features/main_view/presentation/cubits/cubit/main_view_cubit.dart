@@ -30,7 +30,7 @@ class MainViewCubit extends Cubit<MainViewState> {
       earningsRepo: EarningsRepositoryImpl(),
     ),
     PackageScreen(packageRepo: PackageRepoImpl()),
-    //const PackageDetailsScreen(),
+    SizedBox(),
     const EarningsScreen(),
     const ProfileView(),
   ];
