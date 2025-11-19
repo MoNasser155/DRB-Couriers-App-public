@@ -56,23 +56,25 @@ class _EarningsScreenState extends State<EarningsScreen> {
         cubit.initRange(DateTime.now());
         return cubit;
       },
-      child: Scaffold(
-        body: Column(
-          children: [
-            SizedBox(height: 10.h),
-            EarningsTabBar(
-              currentPage: _currentPage,
-              onTabTapped: _onTabTapped,
-            ),
-            SizedBox(height: 8.h),
-            Expanded(
-              child: PageView(
-                controller: _pageController,
-                onPageChanged: _onPageChanged,
-                children: [_buildEarningsTab(), const PerformanceScreen()],
+      child: SafeArea(
+        child: Scaffold(
+          body: Column(
+            children: [
+              SizedBox(height: 10.h),
+              EarningsTabBar(
+                currentPage: _currentPage,
+                onTabTapped: _onTabTapped,
               ),
-            ),
-          ],
+              SizedBox(height: 8.h),
+              Expanded(
+                child: PageView(
+                  controller: _pageController,
+                  onPageChanged: _onPageChanged,
+                  children: [_buildEarningsTab(), const PerformanceScreen()],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

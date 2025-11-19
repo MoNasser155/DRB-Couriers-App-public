@@ -1,5 +1,6 @@
 import 'package:courier_app/core/constants/app_constants.dart';
 import 'package:courier_app/core/data_source/local/shared.dart';
+import 'package:courier_app/core/widgets/custom_appbar.dart';
 import 'package:courier_app/features/earnings_and_performance/data/repositories/earnings_repository_impl.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/widgets/review_item.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/widgets/performance_content.dart';
@@ -69,25 +70,7 @@ class _AllReviewsScreenState extends State<AllReviewsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF092325),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF092325),
-        foregroundColor: Colors.white,
-        centerTitle: true,
-        elevation: 0,
-        title: Text(
-          'All Reviews',
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w900,
-            color: Colors.white,
-          ),
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
+      appBar: CustomAppBar(title: 'All Reviews', showBackButton: true),
       body:
           _isLoading
               ? const Center(child: CircularProgressIndicator())
@@ -117,6 +100,9 @@ class _AllReviewsScreenState extends State<AllReviewsScreen> {
                 ),
               )
               : ListView.separated(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
                 padding: EdgeInsets.only(
                   left: 20.w,
                   right: 20.w,

@@ -432,7 +432,7 @@ class AppTheme {
           color: scheme.onSurface,
         ),
         headlineMedium: AppTextStyles.avenir20Bold.copyWith(
-          color: scheme.onSurface,
+          color: scheme.onPrimary,
         ),
         headlineSmall: AppTextStyles.avenir18Black.copyWith(
           color: scheme.onSurface,
@@ -621,7 +621,7 @@ class AppTheme {
   static const ColorScheme _darkColorScheme = ColorScheme.dark(
     primary: AppColors.white,
     onPrimary: AppColors.white,
-    secondary: AppColors.secondaryColor,
+    secondary: AppColors.primaryColor,
     onSecondary: AppColors.white,
     onSecondaryFixed: AppColors.primaryColor,
     onPrimaryFixed: AppColors.primaryColor,

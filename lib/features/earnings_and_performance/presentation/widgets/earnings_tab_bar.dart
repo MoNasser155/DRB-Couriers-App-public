@@ -1,5 +1,9 @@
+import 'package:courier_app/core/custom_container.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/theming/app_colors.dart';
 
 class EarningsTabBar extends StatelessWidget {
   final int currentPage;
@@ -17,7 +21,7 @@ class EarningsTabBar extends StatelessWidget {
       margin: EdgeInsets.symmetric(horizontal: 24.w),
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: context.primaryContainer,
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Row(
@@ -26,20 +30,23 @@ class EarningsTabBar extends StatelessWidget {
             child: GestureDetector(
               onTap: () => onTabTapped(0),
               child: Container(
-                padding: EdgeInsets.symmetric(vertical: 8.h),
+                padding: EdgeInsets.symmetric(vertical: 10.h),
                 decoration: BoxDecoration(
                   color:
                       currentPage == 0
-                          ? const Color(0xFF18D387)
+                          ? AppColors.primaryColor
                           : Colors.transparent,
                   borderRadius: BorderRadius.circular(4.r),
                 ),
                 child: Text(
                   'Earnings',
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w900,
-                    color: Colors.white,
+                  style: context.textTheme.bodyMedium!.copyWith(
+                    color:
+                        currentPage == 0
+                            ? AppColors.white
+                            : context.colorScheme.secondaryFixed,
+                    fontWeight:
+                        currentPage == 0 ? FontWeight.w900 : FontWeight.w700,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -50,20 +57,23 @@ class EarningsTabBar extends StatelessWidget {
             child: GestureDetector(
               onTap: () => onTabTapped(1),
               child: Container(
-                padding: EdgeInsets.symmetric(vertical: 8.h),
+                padding: EdgeInsets.symmetric(vertical: 10.h),
                 decoration: BoxDecoration(
                   color:
                       currentPage == 1
-                          ? const Color(0xFF18D387)
+                          ? AppColors.primaryColor
                           : Colors.transparent,
                   borderRadius: BorderRadius.circular(4.r),
                 ),
                 child: Text(
                   'performance',
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w900,
-                    color: Colors.white,
+                  style: context.textTheme.bodyMedium!.copyWith(
+                    color:
+                        currentPage == 1
+                            ? AppColors.white
+                            : context.colorScheme.secondaryFixed,
+                    fontWeight:
+                        currentPage == 1 ? FontWeight.w900 : FontWeight.w700,
                   ),
                   textAlign: TextAlign.center,
                 ),

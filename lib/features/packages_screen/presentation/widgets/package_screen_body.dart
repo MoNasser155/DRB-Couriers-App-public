@@ -1,9 +1,11 @@
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/features/packages_screen/presentation/cubits/get_all_packages_cubit/get_all_packages_cubit.dart';
 import 'package:courier_app/features/packages_screen/presentation/widgets/package_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PackageScreenBody extends StatelessWidget {
   const PackageScreenBody({super.key});
@@ -28,9 +30,17 @@ class PackageScreenBody extends StatelessWidget {
                     return const Center(child: Text("No packages found"));
                   }
 
-                  return ListView.builder(
+                  return ListView.separated(
                     shrinkWrap: true,
                     itemCount: packages.length,
+                    separatorBuilder:
+                        (context, index) => Divider(
+                          color: context.colorScheme.onPrimaryFixed,
+                          thickness: 0.8,
+                          height: 10.h,
+                          indent: 20.w,
+                          endIndent: 20.w,
+                        ),
                     itemBuilder: (context, index) {
                       return PackageCard(packageEntity: packages[index]);
                     },
