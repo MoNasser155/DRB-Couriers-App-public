@@ -4,11 +4,11 @@ import 'package:courier_app/features/earnings_and_performance/presentation/scree
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
 import 'package:courier_app/features/packages_screen/data/repos/package_repo_impl.dart';
 import 'package:courier_app/features/packages_screen/presentation/screens/package_screen.dart';
-import 'package:courier_app/features/profile/presentation/screens/profile_view.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/enums/state_status.dart';
+import '../../../../profile/presentation/main_profile/presentations/screens/profile_view.dart';
 import '../../../data/models/bottom_sheet_model.dart';
 
 part 'main_view_state.dart';

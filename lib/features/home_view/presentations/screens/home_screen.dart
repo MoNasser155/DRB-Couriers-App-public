@@ -1,5 +1,3 @@
-import 'package:courier_app/features/earnings_and_performance/data/repositories/earnings_repository.dart';
-import 'package:courier_app/features/earnings_and_performance/presentation/cubit/earnings_cubit.dart';
 import 'package:courier_app/features/home_view/presentations/widgets/home_screen_body.dart';
 import 'package:courier_app/features/packages_screen/data/repos/package_repo.dart';
 import 'package:courier_app/features/packages_screen/presentation/cubits/get_all_packages_cubit/get_all_packages_cubit.dart';

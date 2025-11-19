@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:dio/dio.dart';
 import '../../features/auth/di.dart';
+import '../../features/profile/di.dart';
 import '../../features/main_view/presentation/cubits/cubit/main_view_cubit.dart';
 import '../../features/map/di/map_di.dart';
 import '../data_source/remote/dio_factory.dart';
@@ -11,6 +12,7 @@ setupGetIt() {
   initSharedDebendencies();
   initAuthDI();
   initMapDI();
+  setupProfileDependencies();
 }
 
 initSharedDebendencies() {

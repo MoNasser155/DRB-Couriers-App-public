@@ -47,6 +47,7 @@ class SignUpVehicleDocs extends StatelessWidget {
                   onChanged: (value) {
                     cubit.setVehicleType(value!);
                   },
+                  selectedValue: state.vehicleType,
                 ),
                 SignUpUploadImageHolder(
                   title: 'Upload vehicle license',

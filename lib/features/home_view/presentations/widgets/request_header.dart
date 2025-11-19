@@ -1,7 +1,9 @@
-import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../main_view/presentation/cubits/cubit/main_view_cubit.dart';
 
 class RequestHeader extends StatelessWidget {
   const RequestHeader({super.key});
@@ -17,7 +19,7 @@ class RequestHeader extends StatelessWidget {
         ),
         GestureDetector(
           onTap: () {
-            Navigator.pushNamed(context, Routes.packageScreen);
+            context.read<MainViewCubit>().setInitialTab(1);
           },
           child: Text(
             "View all",
