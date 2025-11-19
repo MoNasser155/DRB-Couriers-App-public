@@ -1,10 +1,9 @@
 import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/core/di/services_locator.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/auth/data/repos/auth_repo.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_rating/flutter_rating.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,8 +26,8 @@ class CourierDetailsSection extends StatelessWidget {
           backgroundColor: AppColors.lightCyan,
           child: Text(
             'DE',
-            style: AppTextStyles.avenir24Bold.copyWith(
-              color: AppColors.grey500,
+            style: context.textTheme.displayMedium?.copyWith(
+              color: context.colorScheme.primaryFixed,
             ),
           ),
         ),
@@ -38,26 +37,26 @@ class CourierDetailsSection extends StatelessWidget {
           children: [
             Text(
               username,
-              style: AppTextStyles.avenir16Regular.copyWith(
-                color: AppColors.white,
+              style: context.textTheme.titleMedium?.copyWith(
+                color: context.colorScheme.onPrimary,
               ),
             ),
-
+            2.h.boxH,
             Text(
               '20 Deliveries',
-              style: AppTextStyles.avenir12Regular.copyWith(
-                color: AppColors.white,
+              style: context.textTheme.bodySmall?.copyWith(
+                color: context.colorScheme.secondaryFixed,
               ),
             ),
             8.h.boxH,
             Row(
               children: [
-                StarRating(rating: rating.dg, size: 15),
+                StarRating(rating: rating.dg, size: 15, allowHalfRating: true),
                 8.w.boxW,
                 Text(
                   rating.toString(),
-                  style: AppTextStyles.avenir12Regular.copyWith(
-                    color: AppColors.white,
+                  style: context.textTheme.bodySmall?.copyWith(
+                    color: context.colorScheme.secondaryFixed,
                   ),
                 ),
               ],
@@ -69,15 +68,15 @@ class CourierDetailsSection extends StatelessWidget {
           width: 32.w,
           height: 32.h,
           decoration: BoxDecoration(
-            color: AppColors.darkGray,
+            color: context.secondaryContainer,
             shape: BoxShape.rectangle,
             borderRadius: BorderRadius.circular(4),
           ),
           child: Center(
             child: SvgPicture.asset(
               Assets.iconsMotorcycle,
-              colorFilter: const ColorFilter.mode(
-                AppColors.primaryColor,
+              colorFilter: ColorFilter.mode(
+                context.colorScheme.secondary,
                 BlendMode.srcIn,
               ),
             ),

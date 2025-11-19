@@ -1,5 +1,6 @@
-import 'dart:developer';
+// ignore_for_file: depend_on_referenced_packages
 
+import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart'; // for kDebugMode
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';

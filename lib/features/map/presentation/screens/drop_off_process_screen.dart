@@ -1,7 +1,11 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/routing/routes.dart';
+import 'package:courier_app/core/widgets/app_text_button.dart';
+import 'package:courier_app/core/widgets/custom_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
+import '../../../../core/widgets/choose_image_source_sheet.dart';
 
 class DropOffProcessScreen extends StatelessWidget {
   const DropOffProcessScreen({super.key});
@@ -9,20 +13,7 @@ class DropOffProcessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.secondaryColor,
-      appBar: AppBar(
-        backgroundColor: AppColors.secondaryColor,
-        elevation: 0,
-        title: Text(
-          'Drop-off proccess',
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w900,
-            color: AppColors.white,
-          ),
-        ),
-        centerTitle: true,
-      ),
+      appBar: CustomAppBar(title: 'Drop-off proccess', showBackButton: true),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Column(
@@ -31,13 +22,18 @@ class DropOffProcessScreen extends StatelessWidget {
 
             GestureDetector(
               onTap: () {
-                // TODO: Implement camera functionality
+                showModalBottomSheet(
+                  context: context,
+                  builder: (context) {
+                    return ChooseImageSourceSheet();
+                  },
+                );
               },
               child: Container(
                 height: 140.h,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.1),
+                  color: context.secondaryContainer,
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: DashedBorderPainter(
@@ -51,23 +47,20 @@ class DropOffProcessScreen extends StatelessWidget {
                         width: 40.w,
                         height: 40.w,
                         decoration: BoxDecoration(
-                          color: AppColors.tertiaryColor.withOpacity(0.3),
+                          color: context.secondaryContainer,
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
                           Icons.camera_alt_outlined,
                           size: 24.sp,
-                          color: AppColors.white,
+                          color: context.colorScheme.secondary,
                         ),
                       ),
                       SizedBox(height: 10.h),
                       Text(
                         'Take proof of delivery photo',
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontFamily: 'Avenir',
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.white,
+                        style: context.textTheme.titleMedium!.copyWith(
+                          color: context.colorScheme.secondaryFixed,
                         ),
                       ),
                     ],
@@ -77,27 +70,13 @@ class DropOffProcessScreen extends StatelessWidget {
             ),
 
             SizedBox(height: 20.h),
-            ElevatedButton(
+            AppTextButton(
+              buttonText: 'Complete',
               onPressed: () {
-                // TODO: Implement complete functionality
-                Navigator.of(context).pushNamed(Routes.mainView);
+                Navigator.of(
+                  context,
+                ).pushNamedAndRemoveUntil(Routes.mainView, (_) => false);
               },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryColor,
-                minimumSize: Size(double.infinity, 42.h),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(2.816.r),
-                ),
-                elevation: 0,
-              ),
-              child: Text(
-                'Complete',
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w900,
-                  color: AppColors.white,
-                ),
-              ),
             ),
           ],
         ),

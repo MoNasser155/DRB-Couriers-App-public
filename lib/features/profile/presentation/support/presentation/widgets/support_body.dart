@@ -32,9 +32,7 @@ class SupportBody extends StatelessWidget {
             8.h.boxH,
             Text(
               'Get in touch with our support team',
-              style: context.textTheme.bodyMedium!.copyWith(
-                color: context.colorScheme.secondaryFixed,
-              ),
+              style: context.textTheme.bodyMedium
             ),
             25.h.boxH,
             Text(
@@ -150,9 +148,7 @@ class SupportBody extends StatelessWidget {
             Center(
               child: Text(
                 'App Version 1.0.0',
-                style: context.textTheme.bodyMedium!.copyWith(
-                  color: context.colorScheme.secondaryFixed,
-                ),
+                style: context.textTheme.bodyMedium
               ),
             ),
             10.h.boxH,

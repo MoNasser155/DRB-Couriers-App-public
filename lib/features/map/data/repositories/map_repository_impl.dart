@@ -41,7 +41,6 @@ class MapRepositoryImpl implements MapRepository {
 
   @override
   Future<DeliveryRouteModel> getDeliveryRoute(String deliveryId) async {
-    // TODO: Replace with actual API call
     // Mock data for now
     final pickupLocation = LatLng(31.0364, 31.3777);
     final dropoffLocation = LatLng(31.0420, 31.3820);

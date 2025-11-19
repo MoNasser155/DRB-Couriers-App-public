@@ -8,8 +8,8 @@ class DotsContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 8.w,
-      height: 8.h,
+      width: 6.w,
+      height: 6.h,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: color ?? AppColors.primaryColor,

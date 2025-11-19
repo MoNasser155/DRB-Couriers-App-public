@@ -1,5 +1,5 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -13,11 +13,16 @@ class ReceipientSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Receipient contact number', style: AppTextStyles.avenir15Bold),
+        Text(
+          'Receipient contact number',
+          style: context.textTheme.titleMedium!.copyWith(
+            color: context.colorScheme.onPrimary,
+          ),
+        ),
         8.h.boxH,
         Text(
           packageEntity.recipientInfo.phone,
-          style: AppTextStyles.avenir14Regular,
+          style: context.textTheme.bodyMedium
         ),
       ],
     );

@@ -587,11 +587,13 @@ class AppTheme {
     onPrimaryFixed: AppColors.secondaryColor,
     tertiary: AppColors.tertiaryColor,
     onTertiary: AppColors.secondaryColor,
+    surfaceContainer: AppColors.lightScaffoldBackgroundColor,
     primaryContainer: AppColors.lightPrimaryContainer,
     onPrimaryContainer: AppColors.lightOnPrimaryContainer,
     inversePrimary: AppColors.grey100,
-    surface: AppColors.lightSurface,
+    surface: AppColors.darkSurface,
     onSurface: AppColors.lightOnSurface,
+    inverseSurface: AppColors.white,
     error: AppColors.errorColor,
     onError: AppColors.white,
     outline: AppColors.grey300,
@@ -600,7 +602,6 @@ class AppTheme {
     primaryFixed: AppColors.white,
     secondaryFixed: AppColors.grey500,
     surfaceContainerHighest: AppColors.grey100,
-    
   );
 
   // Dark Color Scheme
@@ -613,9 +614,11 @@ class AppTheme {
     onPrimaryFixed: AppColors.primaryColor,
     tertiary: AppColors.tertiaryColor,
     onTertiary: AppColors.primaryColor,
+    surfaceContainer: AppColors.darkScaffoldBackgroundColor,
     primaryContainer: AppColors.darkPrimaryContainer,
     onPrimaryContainer: AppColors.darkOnPrimaryContainer,
     inversePrimary: AppColors.grey800,
+    inverseSurface: AppColors.primaryColor,
     surface: AppColors.darkSurface,
     onSurface: AppColors.darkOnSurface,
     error: AppColors.errorColor,

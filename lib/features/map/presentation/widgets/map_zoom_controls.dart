@@ -21,14 +21,14 @@ class MapZoomControls extends StatelessWidget {
             width: 40.w,
             height: 40.w,
             decoration: BoxDecoration(
-              color: context.colorScheme.secondary,
+              color: context.colorScheme.surfaceContainer,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(8.r),
                 topRight: Radius.circular(8.r),
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.15),
+                  color: Colors.black.withValues(alpha: 0.15),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -36,7 +36,7 @@ class MapZoomControls extends StatelessWidget {
             ),
             child: Icon(
               Icons.add,
-              color: context.colorScheme.onSecondary,
+              color: context.colorScheme.onPrimary,
               size: 22.sp,
             ),
           ),
@@ -52,14 +52,14 @@ class MapZoomControls extends StatelessWidget {
             width: 40.w,
             height: 40.w,
             decoration: BoxDecoration(
-              color: context.colorScheme.secondary,
+              color: context.colorScheme.surfaceContainer,
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(8.r),
                 bottomRight: Radius.circular(8.r),
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.15),
+                  color: Colors.black.withValues(alpha: 0.15),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -67,7 +67,7 @@ class MapZoomControls extends StatelessWidget {
             ),
             child: Icon(
               Icons.remove,
-              color: context.colorScheme.onSecondary,
+              color: context.colorScheme.onPrimary,
               size: 22.sp,
             ),
           ),

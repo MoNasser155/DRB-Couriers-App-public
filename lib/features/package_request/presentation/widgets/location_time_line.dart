@@ -1,5 +1,6 @@
 import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/features/package_request/presentation/widgets/dots_container.dart';
 import 'package:courier_app/features/package_request/presentation/widgets/outlined_dots_container.dart';
@@ -21,28 +22,27 @@ class LocationTimeLine extends StatelessWidget {
 
           colorFilter: const ColorFilter.mode(AppColors.red, BlendMode.srcIn),
         ),
-        8.h.boxH,
+        6.h.boxH,
         DotsContainer(color: AppColors.primaryColor),
-        8.h.boxH,
+        6.h.boxH,
         DotsContainer(color: AppColors.primaryColor),
-        8.h.boxH,
+        6.h.boxH,
         DotsContainer(color: AppColors.primaryColor),
-        8.h.boxH,
+        6.h.boxH,
         Stack(
           alignment: Alignment.center,
           children: [
             OutlinedDotsContainer(color: AppColors.primaryColor),
-
             DotsContainer(color: AppColors.primaryColor),
           ],
         ),
 
-        8.h.boxH,
-        DotsContainer(color: AppColors.white),
-        8.h.boxH,
-        DotsContainer(color: AppColors.white),
-        8.h.boxH,
-        OutlinedDotsContainer(color: AppColors.grey600, width: 4.w),
+        6.h.boxH,
+        DotsContainer(color: context.colorScheme.secondaryFixed),
+        6.h.boxH,
+        DotsContainer(color: context.colorScheme.secondaryFixed),
+        6.h.boxH,
+        OutlinedDotsContainer(color: AppColors.grey400, width: 4.w),
       ],
     );
   }

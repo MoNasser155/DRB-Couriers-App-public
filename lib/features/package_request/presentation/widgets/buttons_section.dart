@@ -1,8 +1,9 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/features/home_view/presentations/widgets/custome_button.dart';
+import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
-
+import '../../../../core/constants/app_values.dart';
 import '../../../../core/routing/routes.dart';
 
 class ButtonsSection extends StatelessWidget {
@@ -12,27 +13,31 @@ class ButtonsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      spacing: AppSpacing.h16,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        CustomeButton(
-          onPressed: () {
-            Navigator.pushReplacementNamed(context, Routes.homeScreen);
-          },
-          text: 'Reject',
-          backgroundColor: AppColors.darkGray,
-          textColor: AppColors.primaryColor,
+        Expanded(
+          child: AppTextButton(
+            buttonText: 'Reject',
+            onPressed: () {
+              Navigator.pushReplacementNamed(context, Routes.homeScreen);
+            },
+            textColor: AppColors.primaryColor,
+            backgroundColor: context.secondaryContainer,
+            borderColor: Colors.transparent,
+          ),
         ),
-        CustomeButton(
-          onPressed: () {
-            Navigator.pushNamed(
-              context,
-              Routes.packageDetailsScreen,
-              arguments: packageEntity, // Pass the selected package
-            );
-          },
-          text: 'Accept',
-          backgroundColor: AppColors.primaryColor,
-          textColor: AppColors.white,
+        Expanded(
+          child: AppTextButton(
+            buttonText: 'Accept',
+            onPressed: () {
+              Navigator.pushNamed(
+                context,
+                Routes.packageDetailsScreen,
+                arguments: packageEntity, // Pass the selected package
+              );
+            },
+          ),
         ),
       ],
     );

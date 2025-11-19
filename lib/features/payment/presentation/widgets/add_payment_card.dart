@@ -26,9 +26,7 @@ class AddPaymentCard extends StatelessWidget {
       iconColor: context.colorScheme.secondary,
       showArrow: false,
       titleStyle: context.textTheme.titleMedium,
-      subtitleStyle: context.textTheme.bodyMedium!.copyWith(
-        color: context.colorScheme.secondaryFixed,
-      ),
+      subtitleStyle: context.textTheme.bodyMedium
     );
   }
 }
