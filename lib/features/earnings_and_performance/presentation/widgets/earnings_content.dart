@@ -77,7 +77,10 @@ class EarningsContent extends StatelessWidget {
 
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: AppTextButton(buttonText: 'See Details', onPressed: () {}),
+          child: AppTextButton(
+            buttonText: 'See Details',
+            onPressed: onSeeDetails ?? () {},
+          ),
         ),
 
         const SizedBox(height: 100),

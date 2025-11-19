@@ -8,9 +8,7 @@ class PasswordRequirementText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       'Your new password must be different from previous used passwords.',
-      style: context.textTheme.bodyMedium!.copyWith(
-        color: context.colorScheme.secondaryFixed,
-      ),
+      style: context.textTheme.bodyMedium
     );
   }
 }

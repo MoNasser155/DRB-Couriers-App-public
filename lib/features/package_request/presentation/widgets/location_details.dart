@@ -1,11 +1,12 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/core/routing/routes.dart';
-import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/theming/app_colors.dart';
 
 class LocationDetails extends StatelessWidget {
   const LocationDetails({super.key, required this.packageEntity});
@@ -29,7 +30,12 @@ class LocationDetails extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Pickup Location', style: AppTextStyles.avenir15Bold),
+              Text(
+                'Pickup Location',
+                style: context.textTheme.titleMedium!.copyWith(
+                  color: context.colorScheme.onPrimary,
+                ),
+              ),
 
               GestureDetector(
                 onTap: () {
@@ -37,7 +43,7 @@ class LocationDetails extends StatelessWidget {
                 },
                 child: Text(
                   'View on map',
-                  style: AppTextStyles.avenir15Medium.copyWith(
+                  style: context.textTheme.bodyMedium!.copyWith(
                     color: AppColors.primaryColor,
                     decoration: TextDecoration.underline,
                     decorationColor: AppColors.primaryColor,
@@ -49,14 +55,19 @@ class LocationDetails extends StatelessWidget {
           8.h.boxH,
           Text(
             "$pickUpAddress, $pickUpCity",
-            style: AppTextStyles.avenir14Regular,
+            style: context.textTheme.bodyMedium
           ),
           verticalSpace(12),
-          Text('Delivery Location', style: AppTextStyles.avenir15Bold),
+          Text(
+            'Delivery Location',
+            style: context.textTheme.titleMedium!.copyWith(
+              color: context.colorScheme.onPrimary,
+            ),
+          ),
           8.h.boxH,
           Text(
             "$dropOffAddress, $dropOffCity",
-            style: AppTextStyles.avenir14Regular,
+            style: context.textTheme.bodyMedium
           ),
         ],
       ),

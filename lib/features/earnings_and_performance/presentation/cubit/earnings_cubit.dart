@@ -32,7 +32,7 @@ class EarningsCubit extends Cubit<EarningsState> {
       final totalMinutes = summary.totalMinutes;
       final hours = totalMinutes ~/ 60;
       final minutes = totalMinutes % 60;
-      final readable = '${hours} Hours ${minutes} Minutes';
+      final readable = '$hours Hours $minutes Minutes';
 
       final stats = EarningsStatsModel(
         totalMinutes: totalMinutes,

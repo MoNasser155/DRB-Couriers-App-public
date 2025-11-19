@@ -1,9 +1,10 @@
-import 'package:courier_app/features/earnings_and_performance/presentation/widgets/custom_app_bar_with_divider.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/widgets/earnings_stat_card.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/widgets/earnings_line_chart.dart';
 import 'package:intl/intl.dart';
+import '../../../../core/widgets/custom_appbar.dart';
 import '../../data/models/earnings_summary_model.dart';
 
 class EarningsDetailsScreen extends StatelessWidget {
@@ -45,9 +46,7 @@ class EarningsDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF092325),
-      appBar: CustomAppBarWithDivider(title: _formatDateRange()),
-
+      appBar: CustomAppBar(title: _formatDateRange(), showBackButton: true),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -55,10 +54,9 @@ class EarningsDetailsScreen extends StatelessWidget {
 
             Text(
               '\$${currentBalance.toStringAsFixed(2)}',
-              style: TextStyle(
+              style: context.textTheme.displayLarge!.copyWith(
+                color: context.colorScheme.onPrimary,
                 fontSize: 48.sp,
-                fontWeight: FontWeight.w800,
-                color: Colors.white,
               ),
             ),
 
