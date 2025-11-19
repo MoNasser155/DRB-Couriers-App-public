@@ -1,9 +1,9 @@
 import 'package:courier_app/core/di/services_locator.dart';
 import 'package:courier_app/core/enums/courier_status.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/features/auth/data/repos/auth_repo.dart';
-import 'package:courier_app/features/home_view/presentations/widgets/devider.dart';
 import 'package:courier_app/features/packages_screen/presentation/cubits/get_all_packages_cubit/get_all_packages_cubit.dart';
 import 'package:courier_app/features/packages_screen/presentation/widgets/package_card.dart';
 import 'package:flutter/material.dart';
@@ -62,7 +62,14 @@ class RequestsSection extends StatelessWidget {
           return ListView.separated(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            separatorBuilder: (context, index) => Devider(),
+            separatorBuilder:
+                (context, index) => Divider(
+                  color: context.colorScheme.onPrimaryFixed,
+                  thickness: 0.8,
+                  height: 10.h,
+                  indent: 20.w,
+                  endIndent: 20.w,
+                ),
             itemCount: firstThree.length,
             itemBuilder:
                 (context, index) =>

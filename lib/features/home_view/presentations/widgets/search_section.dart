@@ -1,3 +1,4 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
@@ -17,10 +18,7 @@ class SearchSection extends StatelessWidget {
       children: [
         Text(
           'Would you like to specify packge for deliveries?',
-          style: AppTextStyles.ttNorms12Regular.copyWith(
-            color: AppColors.white,
-          ),
-        ),
+          style: context.textTheme.bodySmall,        ),
         BlocListener<GetPackageByIdCubit, GetPackageByIdState>(
           listener: (context, state) {
             if (state is GetPackageByIdLoading) {

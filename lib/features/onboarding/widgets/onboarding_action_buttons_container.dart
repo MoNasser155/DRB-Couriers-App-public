@@ -15,7 +15,7 @@ class OnboardingActionButtonsContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: context.primaryContainer,
+      color: context.onBoardingContainer,
       width: double.infinity,
       constraints: BoxConstraints(maxHeight: context.height * 0.26),
       padding: EdgeInsets.symmetric(

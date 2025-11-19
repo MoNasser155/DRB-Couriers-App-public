@@ -1,4 +1,5 @@
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/cubit/earnings_cubit.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/cubit/earnings_state.dart';
@@ -9,6 +10,7 @@ import 'package:courier_app/features/home_view/presentations/widgets/requests_se
 import 'package:courier_app/features/home_view/presentations/widgets/search_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeScreenBody extends StatefulWidget {
   const HomeScreenBody({super.key});
@@ -54,7 +56,11 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
                 );
               },
             ),
-            verticalSpace(12),
+              Divider(
+              color: context.colorScheme.onSecondaryFixed,
+              thickness: 0.8,
+              height: 28.h,
+            ),
             SearchSection(searchController: _searchController),
             verticalSpace(12),
             const RequestHeader(),
