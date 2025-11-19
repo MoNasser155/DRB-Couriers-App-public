@@ -5,7 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'core/di/services_locator.dart';
-import 'core/theming/test_theme.dart';
+import 'core/theming/app_theme.dart';
 import 'features/auth/data/repos/auth_repo.dart';
 
 class CourierApp extends StatelessWidget {

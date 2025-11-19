@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../theming/test_theme.dart';
+import '../../../theming/app_theme.dart';
 
 extension ThemeExtensions on BuildContext {
   bool get isRtl => Directionality.of(this) == TextDirection.rtl;
