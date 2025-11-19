@@ -9,6 +9,7 @@ import 'package:courier_app/features/profile/presentation/support/presentation/w
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../core/helpers/base_extensions/context/theme_extensions.dart';
 import '../../../../../../core/helpers/utils.dart';
 import 'faq_item.dart';
 
