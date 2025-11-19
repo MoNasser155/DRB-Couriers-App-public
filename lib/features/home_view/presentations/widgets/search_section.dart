@@ -1,7 +1,9 @@
-import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
-import 'package:courier_app/features/home_view/presentations/widgets/custome_search_text_field.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+
 import 'package:flutter/material.dart';
+
+import '../../../../core/helpers/helper_methods/spacing.dart';
+import 'custome_search_text_field.dart';
 
 class SearchSection extends StatelessWidget {
   const SearchSection({super.key});
@@ -13,10 +15,9 @@ class SearchSection extends StatelessWidget {
       children: [
         Text(
           'Would you like to specify direction for deliveries?',
-          style: AppTextStyles.ttNorms12Regular.copyWith(
-            color: AppColors.white,
-          ),
+          style: context.textTheme.bodySmall,
         ),
+        verticalSpace(4),
         CustomeSearchTextField(hintText: 'Where to?'),
       ],
     );

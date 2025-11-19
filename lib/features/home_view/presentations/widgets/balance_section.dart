@@ -1,8 +1,8 @@
 import 'package:courier_app/core/constants/app_assets.dart';
+import 'package:courier_app/core/custom_container.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
-import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -15,16 +15,16 @@ class BalanceSection extends StatelessWidget {
     return Container(
       padding: context.symmetric(horizontal: 20, vertical: 12),
       width: double.infinity.w,
-      height: 91.h,
+
       decoration: BoxDecoration(
         shape: BoxShape.rectangle,
         borderRadius: BorderRadius.circular(4),
-        color: AppColors.darkGray,
+        color: context.primaryContainer,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Available balance', style: AppTextStyles.ttNorms12Regular),
+          Text('Available balance', style: context.textTheme.bodySmall),
           // SizedBox(height: 8.h),
           8.h.boxH,
           Row(
@@ -35,21 +35,19 @@ class BalanceSection extends StatelessWidget {
                   Assets.iconsDolarIcon,
                   width: 9.w,
                   height: 15.h,
-                  colorFilter: const ColorFilter.mode(
-                    AppColors.white,
+                  colorFilter: ColorFilter.mode(
+                    context.colorScheme.onSurface,
                     BlendMode.srcIn,
                   ),
                 ),
               ),
               8.w.boxW,
-              Text(
-                '750.54',
-                style: AppTextStyles.avenir30Black.copyWith(
-                  color: AppColors.white,
-                ),
-              ),
+              Text('750.54', style: context.textTheme.displayMedium),
               8.w.boxW,
-              const Icon(Icons.visibility_off, color: AppColors.white),
+              Icon(
+                Icons.visibility_off,
+                color: context.colorScheme.secondaryFixed,
+              ),
             ],
           ),
         ],

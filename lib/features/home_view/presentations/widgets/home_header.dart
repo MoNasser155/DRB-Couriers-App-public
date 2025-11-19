@@ -19,7 +19,9 @@ class HomeHeader extends StatelessWidget {
             Text('Welcome Back', style: context.textTheme.bodySmall),
             Text(
               'John Doe',
-              style: context.textTheme.headlineSmall
+              style: context.textTheme.headlineSmall!.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ],
         ),

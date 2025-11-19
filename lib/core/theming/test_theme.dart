@@ -8,9 +8,9 @@ import 'app_text_styles.dart';
 
 // Custom Theme Extension for Container Colors
 class AppContainerColors extends ThemeExtension<AppContainerColors> {
+  final Color onBoarding;
   final Color primary;
   final Color secondary;
-  final Color tertiary;
   final Color card;
   final Color elevated;
   final Color outlined;
@@ -22,9 +22,9 @@ class AppContainerColors extends ThemeExtension<AppContainerColors> {
   final Color info;
 
   const AppContainerColors({
+    required this.onBoarding,
     required this.primary,
     required this.secondary,
-    required this.tertiary,
     required this.card,
     required this.elevated,
     required this.outlined,
@@ -38,9 +38,9 @@ class AppContainerColors extends ThemeExtension<AppContainerColors> {
 
   @override
   AppContainerColors copyWith({
+    Color? onBoarding,
     Color? primary,
     Color? secondary,
-    Color? tertiary,
     Color? card,
     Color? elevated,
     Color? outlined,
@@ -52,9 +52,9 @@ class AppContainerColors extends ThemeExtension<AppContainerColors> {
     Color? info,
   }) {
     return AppContainerColors(
+      onBoarding: onBoarding ?? this.onBoarding,
       primary: primary ?? this.primary,
       secondary: secondary ?? this.secondary,
-      tertiary: tertiary ?? this.tertiary,
       card: card ?? this.card,
       elevated: elevated ?? this.elevated,
       outlined: outlined ?? this.outlined,
@@ -73,9 +73,9 @@ class AppContainerColors extends ThemeExtension<AppContainerColors> {
       return this;
     }
     return AppContainerColors(
+      onBoarding: Color.lerp(onBoarding, other.onBoarding, t)!,
       primary: Color.lerp(primary, other.primary, t)!,
       secondary: Color.lerp(secondary, other.secondary, t)!,
-      tertiary: Color.lerp(tertiary, other.tertiary, t)!,
       card: Color.lerp(card, other.card, t)!,
       elevated: Color.lerp(elevated, other.elevated, t)!,
       outlined: Color.lerp(outlined, other.outlined, t)!,
@@ -462,7 +462,7 @@ class AppTheme {
           color: scheme.onSurface.withValues(alpha: 0.87),
         ),
         labelSmall: AppTextStyles.selectedNavBar.copyWith(
-          color: scheme.onPrimaryFixed,
+          color: scheme.secondary,
         ),
       ),
 
@@ -554,11 +554,17 @@ class AppTheme {
       // Extensions for custom properties
       extensions: <ThemeExtension<dynamic>>[
         AppContainerColors(
-          primary:
+          onBoarding:
               isDark ? AppColors.white : AppColors.darkScaffoldBackgroundColor,
+
+          primary:
+              isDark
+                  ? AppColors.white.withValues(alpha: 0.1)
+                  : AppColors.lightBlueGray,
           secondary:
-              isDark ? AppColors.darkPrimaryContainer : AppColors.lightSurface,
-          tertiary: isDark ? AppColors.grey800 : AppColors.grey50,
+              isDark
+                  ? AppColors.white.withValues(alpha: 0.1)
+                  : AppColors.lightBlueGray.withValues(alpha: 0.3),
           card: isDark ? AppColors.darkSurface : AppColors.white,
           elevated: isDark ? AppColors.grey700 : AppColors.white,
           outlined: Colors.transparent,
@@ -593,6 +599,7 @@ class AppTheme {
     onPrimary: AppColors.black,
     secondary: AppColors.secondaryColor,
     onSecondary: AppColors.primaryColor,
+    onSecondaryFixed: AppColors.grey200,
     onPrimaryFixed: AppColors.secondaryColor,
     tertiary: AppColors.tertiaryColor,
     onTertiary: AppColors.secondaryColor,
@@ -616,6 +623,7 @@ class AppTheme {
     onPrimary: AppColors.white,
     secondary: AppColors.secondaryColor,
     onSecondary: AppColors.white,
+    onSecondaryFixed: AppColors.primaryColor,
     onPrimaryFixed: AppColors.primaryColor,
     tertiary: AppColors.tertiaryColor,
     onTertiary: AppColors.primaryColor,

@@ -77,12 +77,8 @@ class CustomTextField extends StatelessWidget {
         suffixIcon: suffix,
         hintText: hint,
         // errorStyle: const TextStyle(color: Colors.red),
-        // filled: true,
-        // fillColor: fillColor ?? Colors.transparent,
-        // border: OutlineInputBorder(
-        //   borderRadius: borderRadius ?? BorderRadius.circular(5.r),
-        //   borderSide: BorderSide(color: AppColors.grey50),
-        // ),
+        filled: true,
+        fillColor: fillColor ?? Colors.transparent,
         // prefixIconConstraints: const BoxConstraints(minWidth: 40, maxWidth: 40),
         // prefixIconColor: AppColors.grey200,
         // suffixIconConstraints: const BoxConstraints(
