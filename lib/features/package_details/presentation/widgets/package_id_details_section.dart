@@ -1,8 +1,8 @@
 import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,7 +20,7 @@ class PackageIdDetailsSection extends StatelessWidget {
       width: double.infinity.w,
       height: 80.h,
       decoration: BoxDecoration(
-        color: Color(0xFF0f2e31),
+        color: context.cardContainer,
         shape: BoxShape.rectangle,
         borderRadius: BorderRadius.circular(4.r),
       ),
@@ -30,7 +30,7 @@ class PackageIdDetailsSection extends StatelessWidget {
             width: 32.w,
             height: 32.h,
             decoration: BoxDecoration(
-              color: Color(0xff0d3d3b),
+              color: context.secondaryContainer,
               shape: BoxShape.rectangle,
               borderRadius: BorderRadius.circular(4.r),
             ),
@@ -40,7 +40,7 @@ class PackageIdDetailsSection extends StatelessWidget {
                 width: 18.w,
                 height: 18.h,
                 colorFilter: const ColorFilter.mode(
-                  Color(0xff00c896),
+                  AppColors.primaryColor,
                   BlendMode.srcIn,
                 ),
               ),
@@ -52,20 +52,24 @@ class PackageIdDetailsSection extends StatelessWidget {
             children: [
               Text(
                 'Package ID',
-                style: AppTextStyles.avenir13Regular.copyWith(
-                  color: AppColors.grey500,
+                style: context.textTheme.bodyMedium?.copyWith(
+                  color: context.colorScheme.secondaryFixed,
                 ),
               ),
               8.h.boxH,
-              Text(packageEntity.packageId, style: AppTextStyles.avenir15Bold),
+              Text(
+                packageEntity.packageId,
+                style: context.textTheme.titleMedium?.copyWith(
+                  color: context.colorScheme.onPrimary,
+                ),
+              ),
             ],
           ),
           Spacer(),
           isFragile
               ? Container(
-                padding: context.symmetric(horizontal: 4, vertical: 4),
-                width: 60.w,
-                height: 20.h,
+                padding: context.symmetric(horizontal: 8, vertical: 6),
+
                 decoration: BoxDecoration(
                   color: AppColors.red,
                   shape: BoxShape.rectangle,
@@ -83,7 +87,12 @@ class PackageIdDetailsSection extends StatelessWidget {
                       ),
                     ),
                     4.w.boxW,
-                    Text('fragile', style: AppTextStyles.avenir12Medium),
+                    Text(
+                      'fragile',
+                      style: context.textTheme.bodyMedium?.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
                   ],
                 ),
               )

@@ -555,7 +555,10 @@ class AppTheme {
               isDark
                   ? AppColors.white.withValues(alpha: 0.1)
                   : AppColors.lightBlueGray.withValues(alpha: 0.3),
-          card: isDark ? AppColors.darkSurface : AppColors.white,
+          card:
+              isDark
+                  ? AppColors.darkSurface.withValues(alpha: 0.6)
+                  : AppColors.offWhite,
           elevated: isDark ? AppColors.grey700 : AppColors.white,
           outlined: Colors.transparent,
           surfaceVariant: isDark ? AppColors.grey800 : AppColors.grey100,

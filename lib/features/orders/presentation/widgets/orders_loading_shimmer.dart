@@ -1,3 +1,4 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -16,9 +17,12 @@ class OrdersLoadingShimmer extends StatelessWidget {
           return Container(
             margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.secondaryContainer,
               borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(color: Colors.grey.shade200, width: 1),
+              border: Border.all(
+                color: context.colorScheme.secondaryFixed,
+                width: 1,
+              ),
             ),
             child: Padding(
               padding: EdgeInsets.all(16.w),
@@ -35,7 +39,8 @@ class OrdersLoadingShimmer extends StatelessWidget {
                             width: 150.w,
                             height: 18.h,
                             decoration: BoxDecoration(
-                              color: Colors.grey.shade300,
+                              color: context.colorScheme.secondaryFixed
+                                  .withValues(alpha: 0.3),
                               borderRadius: BorderRadius.circular(4.r),
                             ),
                           ),
@@ -44,7 +49,8 @@ class OrdersLoadingShimmer extends StatelessWidget {
                             width: 100.w,
                             height: 14.h,
                             decoration: BoxDecoration(
-                              color: Colors.grey.shade300,
+                              color: context.colorScheme.secondaryFixed
+                                  .withValues(alpha: 0.3),
                               borderRadius: BorderRadius.circular(4.r),
                             ),
                           ),
@@ -54,7 +60,9 @@ class OrdersLoadingShimmer extends StatelessWidget {
                         width: 80.w,
                         height: 28.h,
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
+                          color: context.colorScheme.secondaryFixed.withValues(
+                            alpha: 0.3,
+                          ),
                           borderRadius: BorderRadius.circular(6.r),
                         ),
                       ),
@@ -67,7 +75,9 @@ class OrdersLoadingShimmer extends StatelessWidget {
                         width: 18.w,
                         height: 18.h,
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
+                          color: context.colorScheme.secondaryFixed.withValues(
+                            alpha: 0.3,
+                          ),
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -76,7 +86,9 @@ class OrdersLoadingShimmer extends StatelessWidget {
                         width: 120.w,
                         height: 14.h,
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
+                          color: context.colorScheme.secondaryFixed.withValues(
+                            alpha: 0.3,
+                          ),
                           borderRadius: BorderRadius.circular(4.r),
                         ),
                       ),
@@ -89,7 +101,9 @@ class OrdersLoadingShimmer extends StatelessWidget {
                         width: 18.w,
                         height: 18.h,
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
+                          color: context.colorScheme.secondaryFixed.withValues(
+                            alpha: 0.3,
+                          ),
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -101,7 +115,8 @@ class OrdersLoadingShimmer extends StatelessWidget {
                               width: double.infinity,
                               height: 13.h,
                               decoration: BoxDecoration(
-                                color: Colors.grey.shade300,
+                                color: context.colorScheme.secondaryFixed
+                                    .withValues(alpha: 0.3),
                                 borderRadius: BorderRadius.circular(4.r),
                               ),
                             ),
@@ -110,7 +125,8 @@ class OrdersLoadingShimmer extends StatelessWidget {
                               width: double.infinity,
                               height: 13.h,
                               decoration: BoxDecoration(
-                                color: Colors.grey.shade300,
+                                color: context.colorScheme.secondaryFixed
+                                    .withValues(alpha: 0.3),
                                 borderRadius: BorderRadius.circular(4.r),
                               ),
                             ),
@@ -127,7 +143,9 @@ class OrdersLoadingShimmer extends StatelessWidget {
                         width: 90.w,
                         height: 36.h,
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
+                          color: context.colorScheme.secondaryFixed.withValues(
+                            alpha: 0.3,
+                          ),
                           borderRadius: BorderRadius.circular(8.r),
                         ),
                       ),
@@ -135,7 +153,9 @@ class OrdersLoadingShimmer extends StatelessWidget {
                         width: 120.w,
                         height: 40.h,
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade300,
+                          color: context.colorScheme.secondaryFixed.withValues(
+                            alpha: 0.3,
+                          ),
                           borderRadius: BorderRadius.circular(8.r),
                         ),
                       ),

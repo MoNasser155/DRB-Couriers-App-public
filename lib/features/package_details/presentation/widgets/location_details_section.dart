@@ -1,7 +1,7 @@
 import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/home_view/presentations/widgets/devider.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
@@ -23,11 +23,10 @@ class LocationDetailsSection extends StatelessWidget {
     final pickUpCity = packageEntity.pickupLocation['city'] ?? '';
     return Container(
       width: double.infinity.w,
-      height: 180.h,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
       decoration: BoxDecoration(
         shape: BoxShape.rectangle,
-        color: Color(0xFF0f2e31),
+        color: context.cardContainer,
         borderRadius: BorderRadius.circular(4),
       ),
       child: Column(
@@ -38,10 +37,18 @@ class LocationDetailsSection extends StatelessWidget {
                 Assets.iconsLocation,
                 width: 20.w,
                 height: 20.h,
-                colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                colorFilter: ColorFilter.mode(
+                  AppColors.primaryColor,
+                  BlendMode.srcIn,
+                ),
               ),
               8.w.boxW,
-              Text('Delivery route', style: AppTextStyles.avenir15Bold),
+              Text(
+                'Delivery route',
+                style: context.textTheme.titleMedium?.copyWith(
+                  color: context.colorScheme.onPrimary,
+                ),
+              ),
             ],
           ),
           8.h.boxH,
@@ -58,9 +65,9 @@ class LocationDetailsSection extends StatelessWidget {
                     ),
                   ),
                   Container(
-                    width: 2,
+                    width: 1.5,
                     height: 40,
-                    color: Colors.grey.withValues(alpha: 0.3),
+                    color: AppColors.primaryColor,
                   ),
                 ],
               ),
@@ -70,21 +77,24 @@ class LocationDetailsSection extends StatelessWidget {
                 children: [
                   Text(
                     'Pick up location',
-                    style: AppTextStyles.avenir13Regular.copyWith(
-                      color: AppColors.grey400,
+                    style: context.textTheme.titleMedium?.copyWith(
+                      color: context.colorScheme.secondaryFixed,
+                      fontSize: 13.sp,
                     ),
                   ),
                   8.h.boxH,
                   Text(
                     "$pickUpAddress, $pickUpCity",
-                    style: AppTextStyles.avenir15Bold,
+                    style: context.textTheme.titleSmall!.copyWith(
+                      color: context.colorScheme.onPrimary,
+                    ),
                   ),
                 ],
               ),
             ],
           ),
           8.h.boxH,
-          Devider(color: AppColors.grey400),
+          Devider(color: AppColors.primaryColor),
           8.h.boxH,
           Row(
             children: [
@@ -102,14 +112,17 @@ class LocationDetailsSection extends StatelessWidget {
                 children: [
                   Text(
                     'Drop off location',
-                    style: AppTextStyles.avenir13Regular.copyWith(
-                      color: AppColors.grey400,
+                    style: context.textTheme.titleMedium?.copyWith(
+                      color: context.colorScheme.secondaryFixed,
+                      fontSize: 13.sp,
                     ),
                   ),
                   8.h.boxH,
                   Text(
                     "$dropOffAddress, $dropOffCity",
-                    style: AppTextStyles.avenir15Bold,
+                    style: context.textTheme.titleSmall!.copyWith(
+                      color: context.colorScheme.onPrimary,
+                    ),
                   ),
                 ],
               ),
