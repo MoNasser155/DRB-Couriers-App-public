@@ -10,9 +10,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class RequestsSection extends StatelessWidget {
+class RequestsSection extends StatefulWidget {
   const RequestsSection({super.key});
 
+  @override
+  State<RequestsSection> createState() => _RequestsSectionState();
+}
+
+class _RequestsSectionState extends State<RequestsSection> {
   @override
   Widget build(BuildContext context) {
     final authRepo = sl<AuthRepo>();
@@ -70,11 +75,17 @@ class RequestsSection extends StatelessWidget {
                   indent: 20.w,
                   endIndent: 20.w,
                 ),
-           
+
             itemCount: firstThree.length,
             itemBuilder:
-                (context, index) =>
-                    PackageCard(packageEntity: firstThree[index]),
+                (context, index) => PackageCard(
+                  packageEntity: firstThree[index],
+                  onDeleted: () {
+                    setState(() {
+                      packages.removeAt(index);
+                    });
+                  },
+                ),
           );
         }
         return const SizedBox.shrink();

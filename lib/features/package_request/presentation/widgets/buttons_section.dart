@@ -2,7 +2,10 @@ import 'package:courier_app/core/helpers/base_extensions/context/theme_extension
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
+import 'package:courier_app/features/packages_screen/presentation/cubits/delete_package_cubit/delete_package_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../core/constants/app_values.dart';
 import '../../../../core/routing/routes.dart';
 
@@ -17,19 +20,43 @@ class ButtonsSection extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Expanded(
-          child: AppTextButton(
-            buttonText: 'Reject',
-            onPressed: () {
-              Navigator.pushReplacementNamed(context, Routes.homeScreen);
+          child: BlocConsumer<DeletePackageCubit, DeletePackageState>(
+            listener: (context, state) {
+              if (state is DeletePackageSuccess) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(state.message)));
+
+                Navigator.pop(context, Routes.homeScreen);
+              } else if (state is DeletePackageFailure) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(state.message)));
+              }
             },
-            textColor: AppColors.primaryColor,
+            builder: (context, state) {
+              if (state is DeletePackageLoading) {
+                return Center(child: CircularProgressIndicator());
+              }
+              return AppTextButton(
+                onPressed: () {
+                  context.read<DeletePackageCubit>().deletePackage(
+                    packageEntity.packageId,
+                  );
+                },
+       borderColor: Colors.transparent,
+
+
             backgroundColor: context.secondaryContainer,
-            borderColor: Colors.transparent,
+                textColor: AppColors.primaryColor,
+                buttonText: 'Reject',
+              );
+            },
           ),
         ),
+        Spacer(),
         Expanded(
           child: AppTextButton(
-            buttonText: 'Accept',
             onPressed: () {
               Navigator.pushNamed(
                 context,
@@ -37,6 +64,10 @@ class ButtonsSection extends StatelessWidget {
                 arguments: packageEntity, // Pass the selected package
               );
             },
+
+            backgroundColor: AppColors.primaryColor,
+            textColor: AppColors.white,
+            buttonText: 'Accept',
           ),
         ),
       ],

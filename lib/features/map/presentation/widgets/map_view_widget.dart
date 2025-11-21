@@ -1,4 +1,5 @@
 import 'package:courier_app/core/routing/routes.dart' show Routes;
+import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -14,6 +15,7 @@ class MapViewWidget extends StatelessWidget {
   final LatLng myLocation;
   final LatLng packageLocation;
   final LatLng destinationLocation;
+  final PackageEntity packageEntity;
 
   const MapViewWidget({
     super.key,
@@ -22,6 +24,7 @@ class MapViewWidget extends StatelessWidget {
     required this.myLocation,
     required this.packageLocation,
     required this.destinationLocation,
+    required this.packageEntity,
   });
 
   @override
@@ -85,6 +88,7 @@ class MapViewWidget extends StatelessWidget {
             left: 0,
             right: 0,
             child: DeliveryBottomSheet(
+              packageEntity: packageEntity,
               driverName: 'Davidson Edgar',
               driverInitials: 'DE',
               totalDeliveries: 20,

@@ -21,6 +21,7 @@ import 'package:courier_app/features/packages_screen/presentation/screens/packag
 import 'package:courier_app/features/payment/presentation/screens/payment_method_view.dart';
 import 'package:courier_app/features/profile/presentation/edit_profile/screens/change_password_screen.dart';
 import 'package:courier_app/features/profile/presentation/edit_vehicle/presentation/screens/vehicle_info_view.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../features/earnings_and_performance/data/models/earnings_summary_model.dart';
@@ -45,9 +46,11 @@ class AppRoutes {
       case Routes.mainView:
         return MaterialPageRoute(builder: (_) => const MainViewScreen());
       case Routes.homeScreen:
+        final courierId = FirebaseAuth.instance.currentUser?.uid ?? '';
         return MaterialPageRoute(
           builder:
               (_) => HomeScreen(
+                courierId: courierId,
                 packageRepo: PackageRepoImpl(),
                 earningsRepo: EarningsRepositoryImpl(),
               ),
@@ -66,8 +69,13 @@ class AppRoutes {
               ),
         );
       case Routes.packageScreen:
+        final courierId = FirebaseAuth.instance.currentUser?.uid ?? '';
         return MaterialPageRoute(
-          builder: (_) => PackageScreen(packageRepo: PackageRepoImpl()),
+          builder:
+              (_) => PackageScreen(
+                courierId: courierId,
+                packageRepo: PackageRepoImpl(),
+              ),
         );
 
       case Routes.packageRequestScreen:
@@ -122,13 +130,23 @@ class AppRoutes {
               ),
         );
       case Routes.mapRequestScreen:
+        final packageEntity = settings.arguments as PackageEntity?;
+        if (packageEntity != null) {
+          return MaterialPageRoute(
+            builder:
+                (_) => BlocProvider(
+                  create: (context) => sl<MapCubit>(),
+                  child: PackageMapRequestScreen(packageEntity: packageEntity),
+                ),
+          );
+        }
         return MaterialPageRoute(
           builder:
-              (_) => BlocProvider(
-                create: (context) => sl<MapCubit>(),
-                child: const PackageMapRequestScreen(),
+              (_) => Scaffold(
+                body: Center(child: Text('Package data is required')),
               ),
         );
+
       case Routes.supportScreen:
         return MaterialPageRoute(builder: (_) => const SupportView());
       case Routes.sendTicket:

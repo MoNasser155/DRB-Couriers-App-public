@@ -44,20 +44,6 @@ class PackageRepoImpl implements PackageRepo {
   }
 
   @override
-  Future<Either<Failures, List<PackageEntity>>> getAllPackages() async {
-    try {
-      final snapshot = await firestore.collection("packages").get();
-
-      final packages =
-          snapshot.docs.map((doc) => PackageModel.fromMap(doc.data())).toList();
-
-      return Right(packages);
-    } catch (e) {
-      return Left(ServerFailure("Failed to get packages: $e"));
-    }
-  }
-
-  @override
   Future<Either<Failures, PackageEntity>> getPackageByTrackingId(
     String trackingId,
   ) async {
@@ -79,6 +65,46 @@ class PackageRepoImpl implements PackageRepo {
       }
     } catch (e) {
       return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failures, List<PackageEntity>>> getAllPackages(
+    String? courirId,
+  ) async {
+    try {
+      Query<Map<String, dynamic>> query = firestore.collection("packages");
+
+      // Filter by courier ID if provided
+      if (courirId != null && courirId.isNotEmpty) {
+        query = query.where('courier_id', isEqualTo: courirId);
+      }
+
+      final snapshot = await query.get();
+
+      final packages =
+          snapshot.docs.map((doc) => PackageModel.fromMap(doc.data())).toList();
+
+      return Right(packages);
+    } catch (e) {
+      return Left(ServerFailure("Failed to get packages: $e"));
+    }
+  }
+
+  @override
+  Future<Either<Failures, void>> deletePackage(String packageId) async {
+    try {
+      final docRef = firestore.collection("packages").doc(packageId);
+
+      final doc = await docRef.get();
+      if (!doc.exists) {
+        return Left(ServerFailure("Package with ID $packageId does not exist"));
+      }
+
+      await docRef.delete();
+      return Right(null);
+    } catch (e) {
+      return Left(ServerFailure("Failed to delete package: $e"));
     }
   }
 }

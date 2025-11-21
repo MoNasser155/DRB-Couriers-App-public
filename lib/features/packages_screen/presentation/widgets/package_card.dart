@@ -5,15 +5,22 @@ import 'package:courier_app/core/helpers/base_extensions/context/theme_extension
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
+import 'package:courier_app/features/packages_screen/presentation/cubits/delete_package_cubit/delete_package_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../../../core/constants/app_values.dart';
 import '../../../../core/widgets/app_text_button.dart';
 
 class PackageCard extends StatelessWidget {
-  const PackageCard({super.key, required this.packageEntity});
+  const PackageCard({
+    super.key,
+    required this.packageEntity,
+    required this.onDeleted,
+  });
   final PackageEntity packageEntity;
+  final VoidCallback onDeleted;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +35,7 @@ class PackageCard extends StatelessWidget {
             () => Navigator.pushNamed(
               context,
               Routes.packageRequestScreen,
-              arguments: packageEntity, // Pass the selected package
+              arguments: packageEntity,
             ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -115,12 +122,35 @@ class PackageCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Expanded(
-                  child: AppTextButton(
-                    buttonText: "Reject",
-                    onPressed: () {},
-                    textColor: context.colorScheme.onPrimaryFixed,
-                    backgroundColor: context.secondaryContainer,
-                    borderColor: Colors.transparent,
+                  child: BlocConsumer<DeletePackageCubit, DeletePackageState>(
+                    listener: (context, state) {
+                      if (state is DeletePackageSuccess) {
+                        ScaffoldMessenger.of(
+                          context,
+                        ).showSnackBar(SnackBar(content: Text(state.message)));
+                        onDeleted(); // Remove item from list
+                      } else if (state is DeletePackageFailure) {
+                        ScaffoldMessenger.of(
+                          context,
+                        ).showSnackBar(SnackBar(content: Text(state.message)));
+                      }
+                    },
+                    builder: (context, state) {
+                      if (state is DeletePackageLoading) {
+                        return Center(child: CircularProgressIndicator());
+                      }
+                      return AppTextButton(
+                        buttonText: "Reject",
+                        onPressed: () {
+                          context.read<DeletePackageCubit>().deletePackage(
+                            packageEntity.packageId,
+                          );
+                        },
+                        textColor: context.colorScheme.onPrimaryFixed,
+                        backgroundColor: context.secondaryContainer,
+                        borderColor: Colors.transparent,
+                      );
+                    },
                   ),
                 ),
                 Expanded(
@@ -130,7 +160,7 @@ class PackageCard extends StatelessWidget {
                       Navigator.pushNamed(
                         context,
                         Routes.packageRequestScreen,
-                        arguments: packageEntity, // Pass the selected package
+                        arguments: packageEntity,
                       );
                     },
                   ),

@@ -25,7 +25,7 @@ class CourierDetailsSection extends StatelessWidget {
           radius: 28.r,
           backgroundColor: AppColors.lightCyan,
           child: Text(
-            'DE',
+            _initials(username),
             style: context.textTheme.displayMedium?.copyWith(
               color: context.colorScheme.primaryFixed,
             ),
@@ -43,8 +43,8 @@ class CourierDetailsSection extends StatelessWidget {
             ),
             2.h.boxH,
             Text(
-              '20 Deliveries',
-              style: context.textTheme.bodySmall?.copyWith(
+              user!.totalDeliveries.toString(),
+                style: context.textTheme.bodySmall?.copyWith(
                 color: context.colorScheme.secondaryFixed,
               ),
             ),
@@ -84,6 +84,12 @@ class CourierDetailsSection extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  String _initials(String name) {
+    final parts = name.split(" ");
+    if (parts.length < 2) return parts.first.substring(0, 1).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
   }
 }
 
