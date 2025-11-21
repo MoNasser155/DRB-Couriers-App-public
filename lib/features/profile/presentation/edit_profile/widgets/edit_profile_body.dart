@@ -6,6 +6,7 @@ import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:courier_app/core/widgets/custom_text_field.dart';
 import 'package:courier_app/core/widgets/section_title.dart';
 import 'package:courier_app/features/profile/presentation/edit_profile/widgets/edit_profile_avatar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/helpers/helper_methods/image_picker_service.dart';
@@ -46,10 +47,10 @@ class EditProfileBody extends StatelessWidget {
                   ),
                   verticalSpace(24),
 
-                  const SectionTitle(title: 'Personal Information'),
+                  SectionTitle(title: 'profile.personal_information'.tr()),
                   verticalSpace(12),
                   CustomTextField(
-                    hint: 'First Name',
+                    hint: 'profile.first_name'.tr(),
                     controller: cubit.firstNameController,
                     validate: (val) {
                       return Validators.validateName(val);
@@ -60,16 +61,10 @@ class EditProfileBody extends StatelessWidget {
                       size: AppSize.s20,
                     ),
                   ),
-                  // CustomInputField(
-                  //   label: 'First Name',
-                  //   controller: cubit.firstNameController,
-                  //   validator: Validators.validateName,
-                  //   prefixIcon: Icons.person_outline,
-                  // ),
                   verticalSpace(12),
 
                   CustomTextField(
-                    hint: 'Last Name',
+                    hint: 'profile.last_name'.tr(),
                     controller: cubit.lastNameController,
                     validate: (val) {
                       return Validators.validateName(val);
@@ -80,15 +75,9 @@ class EditProfileBody extends StatelessWidget {
                       size: AppSize.s20,
                     ),
                   ),
-                  // CustomInputField(
-                  //   label: 'Last Name',
-                  //   controller: cubit.lastNameController,
-                  //   validator: Validators.validateName,
-                  //   prefixIcon: Icons.person_outline,
-                  // ),
                   verticalSpace(12),
                   CustomTextField(
-                    hint: 'Email',
+                    hint: 'profile.email'.tr(),
                     controller: cubit.emailController,
                     validate: (val) {
                       return Validators.validateEmail(val);
@@ -99,16 +88,9 @@ class EditProfileBody extends StatelessWidget {
                       size: AppSize.s20,
                     ),
                   ),
-                  // CustomInputField(
-                  //   label: 'Email',
-                  //   controller: cubit.emailController,
-                  //   validator: Validators.validateEmail,
-                  //   prefixIcon: Icons.email_outlined,
-                  //   inputType: TextInputType.emailAddress,
-                  // ),
                   verticalSpace(12),
                   CustomTextField(
-                    hint: 'Phone Number',
+                    hint: 'profile.phone_number'.tr(),
                     controller: cubit.phoneController,
                     validate: (val) {
                       return Validators.validatePhone(val);
@@ -119,16 +101,9 @@ class EditProfileBody extends StatelessWidget {
                       size: AppSize.s20,
                     ),
                   ),
-                  // CustomInputField(
-                  //   label: 'Phone Number',
-                  //   controller: cubit.phoneController,
-                  //   validator: Validators.validatePhone,
-                  //   prefixIcon: Icons.phone_outlined,
-                  //   inputType: TextInputType.phone,
-                  // ),
                   verticalSpace(25),
                   AppTextButton(
-                    buttonText: 'Save Changes',
+                    buttonText: 'profile.save_changes'.tr(),
                     isLoading: isLoading,
                     onPressed:
                         isLoading
@@ -139,7 +114,7 @@ class EditProfileBody extends StatelessWidget {
                   ),
                   verticalSpace(12),
                   AppTextButton(
-                    buttonText: 'Cancel',
+                    buttonText: 'profile.cancel'.tr(),
                     onPressed: () {
                       Navigator.pop(context);
                     },

@@ -5,6 +5,7 @@ import 'package:courier_app/core/widgets/custom_appbar.dart';
 import 'package:courier_app/features/profile/presentation/edit_profile/widgets/change_password_button.dart';
 import 'package:courier_app/features/profile/presentation/edit_profile/widgets/change_password_form.dart';
 import 'package:courier_app/features/profile/presentation/edit_profile/widgets/password_requirement_text.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -42,7 +43,7 @@ class _ChangePasswordScreenBodyState extends State<_ChangePasswordScreenBody> {
 
         return Scaffold(
           appBar: CustomAppBar(
-            title: 'Reset your password',
+            title: 'profile.change_password_title'.tr(),
             showBackButton: true,
           ),
           body: SafeArea(

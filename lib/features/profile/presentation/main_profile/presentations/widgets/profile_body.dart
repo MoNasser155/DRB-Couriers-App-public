@@ -8,6 +8,7 @@ import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:courier_app/core/widgets/custom_refresh_indicator.dart';
 import 'package:courier_app/features/profile/presentation/main_profile/presentations/widgets/profile_header.dart';
 import 'package:courier_app/features/profile/presentation/main_profile/presentations/widgets/profile_menu_iteam.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -130,15 +131,14 @@ class ProfileBody extends StatelessWidget {
               ),
               10.h.boxH,
               AppTextButton(
-                buttonText: 'logo out',
+                buttonText: 'profile.logout'.tr(),
                 onPressed: () {
                   CustomDialog.show(
                     context: context,
-                    title: 'Logout',
-                    message:
-                        'Are you sure you want to logout from your account?',
-                    confirmText: 'Logout',
-                    cancelText: 'Cancel',
+                    title: 'profile.logout_title'.tr(),
+                    message: 'profile.logout_message'.tr(),
+                    confirmText: 'profile.logout_confirm'.tr(),
+                    cancelText: 'profile.cancel'.tr(),
                     isDanger: true,
                     icon: Icons.logout_rounded,
                     onConfirm: () {

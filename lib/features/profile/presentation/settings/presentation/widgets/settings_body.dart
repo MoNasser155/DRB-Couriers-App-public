@@ -1,6 +1,7 @@
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -32,8 +33,8 @@ class SettingsBody extends StatelessWidget {
                 children: [
                   CustomListTile(
                     icon: Icons.notifications_none,
-                    title: 'Notifications',
-                    subtitle: 'Receive notifications for new orders',
+                    title: 'profile.notifications'.tr(),
+                    subtitle: 'profile.notifications_subtitle'.tr(),
                     showArrow: false,
                     trailing: CustomSwitchButton(
                       value: true,
@@ -47,12 +48,12 @@ class SettingsBody extends StatelessWidget {
                             : Icons.light_mode_outlined,
                     title:
                         state.themeMode == ThemeMode.dark
-                            ? 'Light Mode'
-                            : 'Dark Mode',
+                            ? 'profile.light_mode'.tr()
+                            : 'profile.dark_mode'.tr(),
                     subtitle:
                         state.themeMode == ThemeMode.dark
-                            ? 'Disable Dark theme for the app'
-                            : 'Enable dark theme for the app',
+                            ? 'profile.light_mode_subtitle'.tr()
+                            : 'profile.dark_mode_subtitle'.tr(),
                     showArrow: false,
                     trailing: CustomSwitchButton(
                       value: state.themeMode == ThemeMode.dark,
@@ -61,8 +62,8 @@ class SettingsBody extends StatelessWidget {
                   ),
                   CustomListTile(
                     icon: Icons.location_on_outlined,
-                    title: 'Location Services',
-                    subtitle: 'Allow app to access your location',
+                    title: 'profile.location_services'.tr(),
+                    subtitle: 'profile.location_services_subtitle'.tr(),
                     showArrow: false,
                     trailing: CustomSwitchButton(
                       value: false,
@@ -71,8 +72,8 @@ class SettingsBody extends StatelessWidget {
                   ),
                   CustomListTile(
                     icon: Icons.language_outlined,
-                    title: 'Arabic Language',
-                    subtitle: 'Switch app language to Arabic',
+                    title: 'profile.arabic_language'.tr(),
+                    subtitle: 'profile.arabic_language_subtitle'.tr(),
                     showArrow: false,
                     trailing: CustomSwitchButton(
                       value: false,
@@ -84,7 +85,10 @@ class SettingsBody extends StatelessWidget {
                     textColor: AppColors.red,
                     onPressed:
                         isLoading ? () {} : () => cubit.deleteAccount(context),
-                    buttonText: isLoading ? 'Deleting...' : 'Delete Account',
+                    buttonText:
+                        isLoading
+                            ? 'profile.deleting'.tr()
+                            : 'profile.delete_account'.tr(),
                     backgroundColor: Colors.transparent,
                     borderColor: AppColors.red,
                   ),

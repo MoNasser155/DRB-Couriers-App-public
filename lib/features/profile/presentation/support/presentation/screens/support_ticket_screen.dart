@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -19,8 +20,8 @@ class SupportScreen extends StatelessWidget {
       child: Builder(
         builder: (BuildContext context) {
           return Scaffold(
-            appBar: const CustomAppBar(
-              title: 'Support Tickets',
+            appBar: CustomAppBar(
+              title: 'profile.support_tickets'.tr(),
               showBackButton: true,
             ),
             body: const SupportTicketBody(),
@@ -38,7 +39,7 @@ class SupportScreen extends StatelessWidget {
               backgroundColor: AppColors.primaryColor,
               icon: const Icon(Icons.add, color: Colors.white),
               label: Text(
-                'New Ticket',
+                'profile.new_ticket'.tr(),
                 style: context.textTheme.titleSmall?.copyWith(
                   color: context.colorScheme.onPrimary,
                 ),

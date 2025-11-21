@@ -1,6 +1,7 @@
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/core/helpers/helper_methods/validators.dart';
 import 'package:courier_app/core/widgets/custom_pass_filed.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ChangePasswordForm extends StatelessWidget {
@@ -20,7 +21,7 @@ class ChangePasswordForm extends StatelessWidget {
     return Column(
       children: [
         PassFieldWithLabel(
-          hint: 'Old password',
+          hint: 'profile.old_password'.tr(),
           controller: oldPasswordController,
           validate: (value) {
             return Validators.validateLoginPassword(value);
@@ -28,7 +29,7 @@ class ChangePasswordForm extends StatelessWidget {
         ),
         verticalSpace(16),
         PassFieldWithLabel(
-          hint: 'New password',
+          hint: 'profile.new_password'.tr(),
           controller: newPasswordController,
           validate: (value) {
             return Validators.validatePassword(value);
@@ -36,7 +37,7 @@ class ChangePasswordForm extends StatelessWidget {
         ),
         verticalSpace(16),
         PassFieldWithLabel(
-          hint: 'Confirm new password',
+          hint: 'profile.confirm_new_password'.tr(),
           controller: confirmPasswordController,
           validate: (value) {
             return Validators.validateConfirmPassword(

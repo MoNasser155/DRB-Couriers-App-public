@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -37,7 +38,7 @@ class CreateTicketDialog extends StatelessWidget {
                     ),
                     12.w.boxW,
                     Text(
-                      'Create Support Ticket',
+                      'profile.create_support_ticket'.tr(),
                       style: context.textTheme.headlineSmall?.copyWith(
                         color: context.colorScheme.onSurface,
                       ),
@@ -47,13 +48,13 @@ class CreateTicketDialog extends StatelessWidget {
                 24.h.boxH,
                 CustomTextField(
                   controller: cubit.subjectController,
-                  hint: 'Subject',
+                  hint: 'profile.subject'.tr(),
                   validate: Validators.validateEmpty,
                 ),
                 16.h.boxH,
                 CustomTextField(
                   controller: cubit.messageController,
-                  hint: 'Describe your issue',
+                  hint: 'profile.describe_issue'.tr(),
                   maxlines: 5,
                   validate: Validators.validateEmpty,
                 ),
@@ -74,7 +75,7 @@ class CreateTicketDialog extends StatelessWidget {
                             onPressed:
                                 isLoading ? null : () => Navigator.pop(context),
                             child: Text(
-                              'Cancel',
+                              'profile.cancel'.tr(),
                               style: context.textTheme.bodyMedium?.copyWith(
                                 color: context.colorScheme.secondaryFixed,
                               ),
@@ -85,7 +86,7 @@ class CreateTicketDialog extends StatelessWidget {
                         Expanded(
                           child: AppTextButton(
                             isLoading: isLoading,
-                            buttonText: 'Submit',
+                            buttonText: 'profile.submit'.tr(),
 
                             onPressed:
                                 isLoading
