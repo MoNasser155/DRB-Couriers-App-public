@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../languages/local_keys.g.dart';
 
 enum CourierStatus {
   available,
@@ -8,9 +7,9 @@ enum CourierStatus {
   String get title {
     switch (this) {
       case CourierStatus.available:
-        return LocaleKeys.available;
+        return 'Available';
       case CourierStatus.busy:
-        return LocaleKeys.busy;
+        return 'Busy';
     }
   }
 

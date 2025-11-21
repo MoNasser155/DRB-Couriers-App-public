@@ -1,5 +1,3 @@
-import '../languages/local_keys.g.dart';
-
 enum VehicleType {
   truck,
   van,
@@ -10,15 +8,15 @@ enum VehicleType {
   String get title {
     switch (this) {
       case VehicleType.truck:
-        return LocaleKeys.truck;
+        return 'Truck';
       case VehicleType.van:
-        return LocaleKeys.van;
+        return 'Van';
       case VehicleType.car:
-        return LocaleKeys.car;
+        return 'Car';
       case VehicleType.motorcycle:
-        return LocaleKeys.motorcycle;
+        return 'Motorcycle';
       case VehicleType.bus:
-        return LocaleKeys.bus;
+        return 'Bus';
     }
   }
 

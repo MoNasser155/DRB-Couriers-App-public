@@ -1,9 +1,4 @@
-
 import 'package:flutter/material.dart';
-
-import '../languages/local_keys.g.dart';
-
-
 
 enum PackagesStatus {
   inProgress,
@@ -24,11 +19,11 @@ enum PackagesStatus {
   String get title {
     switch (this) {
       case PackagesStatus.inProgress:
-        return LocaleKeys.inProgress;
+        return 'In Progress';
       case PackagesStatus.completed:
-        return LocaleKeys.completed;
+        return 'Completed';
       case PackagesStatus.canceled:
-        return LocaleKeys.canceled;
+        return 'Canceled';
     }
   }
 

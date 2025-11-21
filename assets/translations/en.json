@@ -1,5 +1,21 @@
 {
-
-
-
+  "welcome": "Welcome",
+  "login": "Login",
+  "logout": "Logout",
+  "email": "Email",
+  "password": "Password",
+  "home": "Home",
+  "packages": "Packages",
+  "add_package": "Add Package",
+  "package_name": "Package Name",
+  "package_description": "Package Description",
+  "save": "Save",
+  "cancel": "Cancel",
+  "success": "Success",
+  "error": "Error",
+  "loading": "Loading...",
+  "no_data": "No data available",
+  "confirm": "Confirm",
+  "delete": "Delete",
+  "edit": "Edit"
 }

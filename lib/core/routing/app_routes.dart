@@ -34,7 +34,6 @@ import '../../features/profile/presentation/main_profile/presentations/screens/t
 import '../../features/profile/presentation/settings/presentation/screens/settings_view.dart';
 import '../../features/profile/presentation/support/presentation/screens/support_ticket_screen.dart';
 import '../../features/profile/presentation/support/presentation/screens/support_view.dart';
-import '../languages/local_keys.g.dart';
 
 class AppRoutes {
   static Route onGenerateRoute(RouteSettings settings) {
@@ -179,9 +178,7 @@ class AppRoutes {
           builder:
               (_) => Scaffold(
                 body: Center(
-                  child: Text(
-                    '${LocaleKeys.noRouteDefinedFor} ${settings.name}',
-                  ),
+                  child: Text('No route defined for ${settings.name}'),
                 ),
               ),
         );
