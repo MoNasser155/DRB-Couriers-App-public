@@ -20,6 +20,7 @@ class AppContainerColors extends ThemeExtension<AppContainerColors> {
   final Color error;
   final Color warning;
   final Color info;
+  final Color notificationCard;
 
   const AppContainerColors({
     required this.onBoarding,
@@ -34,6 +35,7 @@ class AppContainerColors extends ThemeExtension<AppContainerColors> {
     required this.error,
     required this.warning,
     required this.info,
+    required this.notificationCard,
   });
 
   @override
@@ -50,6 +52,7 @@ class AppContainerColors extends ThemeExtension<AppContainerColors> {
     Color? error,
     Color? warning,
     Color? info,
+    Color? notificationCard,
   }) {
     return AppContainerColors(
       onBoarding: onBoarding ?? this.onBoarding,
@@ -64,6 +67,7 @@ class AppContainerColors extends ThemeExtension<AppContainerColors> {
       error: error ?? this.error,
       warning: warning ?? this.warning,
       info: info ?? this.info,
+      notificationCard: notificationCard ?? this.notificationCard,
     );
   }
 
@@ -85,6 +89,8 @@ class AppContainerColors extends ThemeExtension<AppContainerColors> {
       error: Color.lerp(error, other.error, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
       info: Color.lerp(info, other.info, t)!,
+      notificationCard:
+          Color.lerp(notificationCard, other.notificationCard, t)!,
     );
   }
 }
@@ -558,6 +564,10 @@ class AppTheme {
           error: AppColors.errorColor.withValues(alpha: isDark ? 0.2 : 0.1),
           warning: AppColors.salmon.withValues(alpha: isDark ? 0.2 : 0.1),
           info: AppColors.steelBlue.withValues(alpha: isDark ? 0.2 : 0.1),
+          notificationCard:
+              isDark
+                  ? AppColors.grey800.withValues(alpha: 0.3)
+                  : AppColors.grey300.withValues(alpha: 0.5),
         ),
       ],
     );

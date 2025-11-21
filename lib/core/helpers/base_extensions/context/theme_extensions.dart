@@ -25,4 +25,5 @@ extension ThemeExtensions on BuildContext {
   Color get errorContainer => containerColors.error;
   Color get warningContainer => containerColors.warning;
   Color get infoContainer => containerColors.info;
+  Color get notificationCard => containerColors.notificationCard;
 }
