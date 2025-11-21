@@ -1,3 +1,95 @@
 {
-
+   
+  "onboarding": {
+    "welcome_title": "مرحباً بك في تطبيق DRB للشحن",
+    "sign_in": "تسجيل الدخول",
+    "register": "التسجيل"
+  },
+  "auth": {
+    "sign_up": "إنشاء حساب",
+    "welcome_back": "مرحباً بعودتك",
+    "personal_info": "المعلومات الشخصية",
+    "please_input_info": "الرجاء إدخال معلوماتك",
+    "email_address": "البريد الإلكتروني",
+    "username": "اسم المستخدم",
+    "phone_number": "رقم الهاتف",
+    "password": "كلمة المرور",
+    "confirm_password": "تأكيد كلمة المرور",
+    "forgot_password": "نسيت كلمة المرور؟",
+    "need_account": "هل تحتاج إلى حساب؟",
+    "already_have_account": "هل لديك حساب بالفعل؟",
+    "continue": "متابعة"
+  },
+  "home": {
+    "welcome_back": "مرحباً بعودتك",
+    "available_balance": "الرصيد المتاح",
+    "search_placeholder": "البحث برقم الطرد...",
+    "specify_package": "هل تريد تحديد طرد للتوصيل؟",
+    "available_requests": "الطلبات المتاحة",
+    "view_all": "عرض الكل",
+    "drop_off": "مكان التوصيل",
+    "recipient": "المستلم",
+    "reject": "رفض",
+    "accept": "قبول"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "unread_count": " 2 إشعارات غير مقروءة",
+    "new_count": "2 جديد",
+    "package_delivered": "تم التوصيل",
+    "package_delivered_message": "تم توصيل الطرد PKG-2024-11-14-0921 بنجاح إلى المستلم",
+    "package_picked_up": "تم استلام الطرد",
+    "package_picked_up_message": "السائق في الطريق لاستلام الطرد PKG-2024-11-14-0921",
+    "payment_received": "تم استلام الدفع",
+    "payment_received_message": "تم معالجة دفع بقيمة $24.99 بنجاح للطرد PKG-2024-11-14-0847",
+    "out_for_delivery": "في طريقه للتوصيل",
+    "out_for_delivery_message": "الطرد PKG-2024-11-14-0623 في طريقه للتوصيل. الوصول المتوقع: 2:30 PM",
+    "delivery_delayed": "تأخير في التوصيل",
+    "delivery_delayed_message": "تأخر توصيل الطرد PKG-2024-11-14-0623 بسبب الزحام. الوقت المتوقع الجديد: 5:00 PM",
+    "mins_ago": "منذ 2 دقيقة",
+    "min_ago": "منذ 15 دقيقة",
+    "hour_ago": "منذ 1 ساعة",
+    
+    "2_hours_ago": "منذ 2 ساعات",
+    "3_hours_ago": "منذ 3 ساعات",
+    "5_hours_ago": "منذ 5 ساعات"
+  },
+  "earnings": {
+    "title": "الأرباح",
+    "performance": "الأداء",
+    "time": "الوقت",
+    "see_details": "عرض التفاصيل",
+    "total_deliveries": "إجمالي التوصيلات:",
+    "total_earnings": "إجمالي الأرباح",
+    "total_rating": "التقييم الإجمالي:",
+    "recent_reviews": "التقييمات الأخيرة",
+    "no_reviews": "لا توجد تقييمات بعد"
+  },
+  "reviews": {
+    "all_reviews": "جميع التقييمات",
+    "no_reviews": "لا توجد تقييمات بعد"
+  },
+  "performance": {
+    "chart_labels": {
+      "mon": "الإثنين",
+      "tue": "الثلاثاء",
+      "wed": "الأربعاء",
+      "thu": "الخميس",
+      "fri": "الجمعة",
+      "sat": "السبت",
+      "sun": "الأحد"
+    }
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "packages": "الطرود",
+    "orders": "الطلبات",
+    "earnings": "الأرباح",
+    "profile": "الملف الشخصي"
+  },
+  "map": {
+    "drop_off": "التسليم",
+    "pick_up": "الاستلام",
+    "start_delivery": "بدء التوصيل"
+  }
 }

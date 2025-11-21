@@ -1,5 +1,98 @@
 {
 
+  "onboarding": {
+    "welcome_title": "Welcome to DRB Couriers App",
+    "sign_in": "Sign In",
+    "register": "Register"
+  },
+  "auth": {
+    "sign_up": "Sign Up",
+    "welcome_back": "Welcome Back",
+    "personal_info": "Personal Info",
+    "please_input_info": "Please input your information",
+    "email_address": "Email Address",
+    "username": "Username",
+    "phone_number": "Phone number",
+    "password": "Password",
+    "confirm_password": "Confirm password",
+    "forgot_password": "Forgot Password?",
+    "need_account": "Need an account?",
+    "already_have_account": "Already have an account?",
+    "continue": "Continue"
+  },
+  
+ "home": {
+    "welcome_back": "Welcome Back",
+    "available_balance": "Available balance",
+    "search_placeholder": "Search by package id...",
+    "specify_package": "Would you like to specify package for deliveries?",
+    "available_requests": "Available requests",
+    "view_all": "View all",
+    "drop_off": "Drop off",
+    "recipient": "Recipient",
+    "reject": "Reject",
+    "accept": "Accept"
+  },
+  "notifications": {
+    "title": "Notification",
+    "unread_count": "2 unread notifications",
+    "new_count": "2 New",
+    "package_delivered": "Package Delivered",
+    "package_delivered_message": "Your package PKG-2024-11-14-0921 has been successfully delivered to the recipient",
+    "package_picked_up": "Package Picked Up",
+    "package_picked_up_message": "Driver is on the way to pick up package PKG-2024-11-14-0921",
+    "payment_received": "Payment Received",
+    "payment_received_message": "Payment of $24.99 has been successfully processed for package PKG-2024-11-14-0847",
+    "out_for_delivery": "Out for Delivery",
+    "out_for_delivery_message": "Package PKG-2024-11-14-0735 is out for delivery. Expected arrival: 2:30 PM",
+    "delivery_delayed": "Delivery Delayed",
+    "delivery_delayed_message": "Package PKG-2024-11-14-0623 delivery has been delayed due to traffic. New ETA: 5:00 PM",
+    "mins_ago": "2 mins ago",
+    "min_ago": "15 min ago",
+    "hour_ago": "1 hour ago",
+    "2_hours_ago": "2 hours ago",
+     "3_hours_ago": "3 hours ago",
+      "5_hours_ago": "5 hours ago"
+  },
+  "earnings": {
+    "title": "Earnings",
+    "performance": "performance",
+    "time": "Time",
+    "see_details": "See Details",
+    "total_deliveries": "Total deliveries:",
+    "total_earnings": "Total Earnings",
+    "total_rating": "Total Rating:",
+    "recent_reviews": "Recent reviews",
+    "no_reviews": "No reviews yet"
+  },
+  "reviews": {
+    "all_reviews": "All Reviews",
+    "no_reviews": "No reviews yet"
+  },
+  "performance": {
+    "chart_labels": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    }
+  },
+    "navigation": {
+    "home": "Home",
+    "packages": "Packages",
+    "orders": "Orders",
+    "earnings": "Earnings",
+    "profile": "Profile"
+  },
+   "map": {
+    "drop_off": "Drop Off",
+    "pick_up": "Pick Up",
+    "start_delivery": "Start Delivery"
+   
+  }
 
 
 }
