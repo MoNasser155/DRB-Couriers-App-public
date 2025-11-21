@@ -2,6 +2,7 @@ import 'package:courier_app/core/di/services_locator.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/features/auth/data/repos/auth_repo.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
+import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -39,10 +40,9 @@ class DeliveryBottomSheet extends StatelessWidget {
     final hasHalfStar = (rating - fullStars) >= 0.5;
 
     return Container(
-      height: 200.h,
       margin: EdgeInsets.symmetric(horizontal: 20.w),
       decoration: BoxDecoration(
-        color: context.colorScheme.secondary,
+        color: context.colorScheme.surfaceContainer,
         borderRadius: BorderRadius.all(Radius.circular(15.r)),
         boxShadow: [
           BoxShadow(
@@ -69,10 +69,8 @@ class DeliveryBottomSheet extends StatelessWidget {
                   child: Center(
                     child: Text(
                       _initials(username),
-                      style: TextStyle(
-                        fontSize: 24.sp,
-                        fontWeight: FontWeight.w500,
-                        color: context.colorScheme.onTertiary,
+                         style: context.textTheme.displayMedium?.copyWith(
+                        color: context.colorScheme.primaryFixed,
                       ),
                     ),
                   ),
@@ -85,22 +83,15 @@ class DeliveryBottomSheet extends StatelessWidget {
                     children: [
                       Text(
                         username,
-                        style: TextStyle(
-                          fontSize: 16.sp,
-
-                          fontWeight: FontWeight.w500,
-                          color: Colors.white,
+                         style: context.textTheme.titleMedium?.copyWith(
+                          color: context.colorScheme.onPrimary,
                         ),
                       ),
                       SizedBox(height: 4.h),
                       Text(
                         user!.totalDeliveries.toString(),
-                        style: TextStyle(
-                          fontSize: 12.sp,
+                   style: context.textTheme.bodyMedium,
 
-                          fontWeight: FontWeight.w500,
-                          color: const Color(0xFFE2E8F0),
-                        ),
                       ),
                       SizedBox(height: 4.h),
 
@@ -131,11 +122,8 @@ class DeliveryBottomSheet extends StatelessWidget {
                           SizedBox(width: 6.w),
                           Text(
                             user.rating!.toStringAsFixed(1),
-                            style: TextStyle(
-                              fontSize: 12.sp,
-
-                              fontWeight: FontWeight.w500,
-                              color: const Color(0xFFE2E8F0),
+                               style: context.textTheme.bodySmall!.copyWith(
+                              color: const Color(0xFFFFC107),
                             ),
                           ),
                         ],
@@ -151,11 +139,8 @@ class DeliveryBottomSheet extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 packageEntity.packageContent,
-                style: TextStyle(
-                  fontSize: 15.sp,
-
-                  fontWeight: FontWeight.w400,
-                  color: const Color(0xFFE2E8F0),
+                style: context.textTheme.titleMedium?.copyWith(
+                  color: context.colorScheme.onPrimary,
                 ),
               ),
             ),
@@ -165,15 +150,15 @@ class DeliveryBottomSheet extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: RichText(
                 text: TextSpan(
-                  style: TextStyle(
-                    fontSize: 10.sp,
-
-                    fontWeight: FontWeight.w400,
+                  style: context.textTheme.labelSmall!.copyWith(
+                    color: context.colorScheme.secondaryFixed,
                   ),
                   children: [
-                    const TextSpan(
+                    TextSpan(
                       text: 'Receipient: ',
-                      style: TextStyle(color: Color(0xFFE2E8F0)),
+                      // style: context.textTheme.labelSmall!.copyWith(
+                      //   color: context.colorScheme.secondaryFixed,
+                      // ),
                     ),
                     TextSpan(
                       text: packageEntity.recipientInfo.name,
@@ -181,7 +166,9 @@ class DeliveryBottomSheet extends StatelessWidget {
                     ),
                     TextSpan(
                       text: packageEntity.recipientInfo.phone,
-                      style: const TextStyle(color: Color(0xFF18D387)),
+                     style: context.textTheme.labelSmall!.copyWith(
+                        color: context.colorScheme.secondary,
+                      ),
                     ),
                   ],
                 ),
@@ -189,26 +176,10 @@ class DeliveryBottomSheet extends StatelessWidget {
             ),
             SizedBox(height: 10.h),
 
-            ElevatedButton(
-              onPressed: onStartDelivery,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: context.colorScheme.primary,
-                minimumSize: Size(double.infinity, 42.h),
-                padding: EdgeInsets.symmetric(vertical: 6.h),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(2.816.r),
-                ),
-                elevation: 0,
-              ),
-              child: Text(
-                'Start Delivery',
-                style: TextStyle(
-                  fontSize: 14.sp,
-
-                  fontWeight: FontWeight.w900,
-                  color: context.colorScheme.onPrimary,
-                ),
-              ),
+            AppTextButton(
+              buttonText: 'Start Delivery',
+              onPressed: () {},
+              buttonHeight: 40.h,
             ),
           ],
         ),

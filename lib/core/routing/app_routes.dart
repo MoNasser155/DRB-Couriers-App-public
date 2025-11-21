@@ -12,6 +12,7 @@ import 'package:courier_app/features/map/presentation/screens/drop_off_process_s
 import 'package:courier_app/features/map/presentation/screens/package_map_request_screen.dart';
 import 'package:courier_app/features/notification_screen/presentation/screens/notification_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
+import 'package:courier_app/features/orders/presentation/screens/orders_screen.dart';
 import 'package:courier_app/features/package_details/presentation/screens/package_details_screen.dart';
 import 'package:courier_app/features/package_request/presentation/screens/package_request_screen.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
@@ -31,6 +32,7 @@ import '../../features/profile/presentation/doucuments/presentations/screens/edi
 import '../../features/profile/presentation/main_profile/presentations/screens/profile_view.dart';
 import '../../features/profile/presentation/main_profile/presentations/screens/terms_and_conditions_screen.dart';
 import '../../features/profile/presentation/settings/presentation/screens/settings_view.dart';
+import '../../features/profile/presentation/support/presentation/screens/support_ticket_screen.dart';
 import '../../features/profile/presentation/support/presentation/screens/support_view.dart';
 import '../languages/local_keys.g.dart';
 
@@ -102,6 +104,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const EarningsScreen());
       case Routes.deliveryInProgressScreen:
         return MaterialPageRoute(builder: (_) => const DropOffProcessScreen());
+      case Routes.ordersScreen:
+        return MaterialPageRoute(builder: (_) => const OrdersScreen());
       case Routes.earningsDetailsScreen:
         final args = settings.arguments as Map<String, dynamic>?;
         if (args != null) {
@@ -145,6 +149,8 @@ class AppRoutes {
 
       case Routes.supportScreen:
         return MaterialPageRoute(builder: (_) => const SupportView());
+      case Routes.sendTicket:
+        return MaterialPageRoute(builder: (_) => const SupportScreen());
       case Routes.settingsScreen:
         return MaterialPageRoute(builder: (_) => const SettingsView());
       case Routes.paymentMethodsScreen:

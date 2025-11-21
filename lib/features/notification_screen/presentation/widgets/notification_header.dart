@@ -1,6 +1,5 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
-import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -15,29 +14,29 @@ class NotificationHeader extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Notification', style: AppTextStyles.avenir15Bold),
+            Text('Notification', style: context.textTheme.bodyLarge),
             8.h.boxH,
             Text(
               '2 unread notifications',
-              style: AppTextStyles.avenir13Regular.copyWith(
-                color: AppColors.grey400,
+              style: context.textTheme.labelMedium!.copyWith(
+                color: context.colorScheme.secondaryFixed,
               ),
             ),
           ],
         ),
         Container(
-          width: 50.w,
-          height: 25.h,
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
           decoration: BoxDecoration(
-            color: Color(0xff07443c),
+            color: context.secondaryContainer,
             shape: BoxShape.rectangle,
             borderRadius: BorderRadius.circular(4.r),
           ),
           child: Center(
             child: Text(
               '2 New',
-              style: AppTextStyles.avenir10Regular.copyWith(
-                color: Color(0xff00c896),
+              style: context.textTheme.labelSmall!.copyWith(
+                color: context.colorScheme.secondary,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),

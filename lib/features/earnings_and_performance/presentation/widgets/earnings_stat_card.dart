@@ -1,3 +1,4 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -25,7 +26,7 @@ class EarningsStatCard extends StatelessWidget {
         ),
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.1),
+          color: context.secondaryContainer,
           borderRadius: BorderRadius.circular(8.r),
         ),
         child: Column(
@@ -37,11 +38,15 @@ class EarningsStatCard extends StatelessWidget {
               width: 40.w,
               height: 40.w,
               decoration: BoxDecoration(
-                color: const Color(0xFF18D387).withOpacity(0.2),
+                color: context.secondaryContainer,
                 shape: BoxShape.circle,
               ),
               child: Center(
-                child: Icon(icon, color: const Color(0xFF18D387), size: 20.sp),
+                child: Icon(
+                  icon,
+                  color: context.colorScheme.secondary,
+                  size: 20.sp,
+                ),
               ),
             ),
 
@@ -54,11 +59,8 @@ class EarningsStatCard extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.white,
-                      height: 1.2,
+                    style: context.textTheme.titleMedium!.copyWith(
+                      color: context.colorScheme.onPrimary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -68,10 +70,8 @@ class EarningsStatCard extends StatelessWidget {
 
                   Text(
                     value,
-                    style: TextStyle(
-                      color: const Color(0xFFE2E8F0),
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w400,
+                    style: context.textTheme.bodySmall!.copyWith(
+                      color: context.colorScheme.secondaryFixed,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

@@ -1,8 +1,8 @@
 import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/home_view/presentations/widgets/devider.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
@@ -18,9 +18,9 @@ class ReceiverInfoSection extends StatelessWidget {
     return Container(
       padding: context.symmetric(horizontal: 12, vertical: 20),
       width: double.infinity.w,
-      height: 170.h,
+
       decoration: BoxDecoration(
-        color: Color(0xFF0f2e31),
+        color: context.cardContainer,
         shape: BoxShape.rectangle,
         borderRadius: BorderRadius.circular(4.r),
       ),
@@ -32,10 +32,18 @@ class ReceiverInfoSection extends StatelessWidget {
                 Assets.iconsProfile,
                 width: 20.w,
                 height: 20.h,
-                colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                colorFilter: ColorFilter.mode(
+                  AppColors.primaryColor,
+                  BlendMode.srcIn,
+                ),
               ),
               8.w.boxW,
-              Text('Receiver information', style: AppTextStyles.avenir15Bold),
+              Text(
+                'Receiver information',
+                style: context.textTheme.titleMedium?.copyWith(
+                  color: context.colorScheme.onPrimary,
+                ),
+              ),
             ],
           ),
           8.h.boxH,
@@ -46,7 +54,7 @@ class ReceiverInfoSection extends StatelessWidget {
                 width: 20.w,
                 height: 20.h,
                 colorFilter: ColorFilter.mode(
-                  AppColors.grey400,
+                  AppColors.primaryColor,
                   BlendMode.srcIn,
                 ),
               ),
@@ -56,39 +64,45 @@ class ReceiverInfoSection extends StatelessWidget {
                 children: [
                   Text(
                     'Name',
-                    style: AppTextStyles.avenir13Regular.copyWith(
-                      color: AppColors.grey400,
+                    style: context.textTheme.titleMedium?.copyWith(
+                      color: context.colorScheme.secondaryFixed,
+                      fontSize: 13.sp,
                     ),
                   ),
                   8.h.boxH,
                   Text(
                     packageEntity.recipientInfo.name,
-                    style: AppTextStyles.avenir15Bold,
+                    style: context.textTheme.titleSmall!.copyWith(
+                      color: context.colorScheme.onPrimary,
+                    ),
                   ),
                 ],
               ),
             ],
           ),
           8.h.boxH,
-          Devider(color: AppColors.grey400),
+          Devider(color: AppColors.primaryColor),
           8.h.boxH,
           Row(
             children: [
-              Icon(Icons.phone, color: AppColors.grey400, size: 20.sp),
+              Icon(Icons.phone, color: AppColors.primaryColor, size: 20.sp),
               8.w.boxW,
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'Phone',
-                    style: AppTextStyles.avenir13Regular.copyWith(
-                      color: AppColors.grey400,
+                    style: context.textTheme.titleMedium?.copyWith(
+                      color: context.colorScheme.secondaryFixed,
+                      fontSize: 13.sp,
                     ),
                   ),
                   8.h.boxH,
                   Text(
                     packageEntity.recipientInfo.phone,
-                    style: AppTextStyles.avenir15Bold,
+                    style: context.textTheme.titleSmall!.copyWith(
+                      color: context.colorScheme.onPrimary,
+                    ),
                   ),
                 ],
               ),

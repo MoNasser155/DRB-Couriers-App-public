@@ -1,3 +1,4 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
@@ -5,6 +6,7 @@ import 'package:courier_app/features/packages_screen/presentation/cubits/delete_
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/constants/app_values.dart';
 import '../../../../core/routing/routes.dart';
 
 class ButtonsSection extends StatelessWidget {
@@ -14,6 +16,7 @@ class ButtonsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      spacing: AppSpacing.h16,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Expanded(
@@ -41,8 +44,10 @@ class ButtonsSection extends StatelessWidget {
                     packageEntity.packageId,
                   );
                 },
+       borderColor: Colors.transparent,
 
-                backgroundColor: AppColors.darkGray,
+
+            backgroundColor: context.secondaryContainer,
                 textColor: AppColors.primaryColor,
                 buttonText: 'Reject',
               );

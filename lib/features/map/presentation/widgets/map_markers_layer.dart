@@ -4,6 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../../core/theming/app_colors.dart';
+
 class MapMarkersLayer extends StatelessWidget {
   final LatLng myLocation;
   final LatLng packageLocation;
@@ -28,12 +30,12 @@ class MapMarkersLayer extends StatelessWidget {
             width: 16.w,
             height: 16.w,
             decoration: BoxDecoration(
-              color: const Color(0xFF006970),
+              color: AppColors.primaryColor,
               shape: BoxShape.circle,
               border: Border.all(color: Colors.white, width: 2.w),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF006970).withOpacity(0.4),
+                  color: const Color(0xFF006970).withValues(alpha: 0.4),
                   blurRadius: 8,
                   spreadRadius: 3,
                 ),
@@ -53,11 +55,11 @@ class MapMarkersLayer extends StatelessWidget {
                 width: 32.w,
                 height: 32.w,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: context.colorScheme.surfaceContainer,
                   borderRadius: BorderRadius.circular(4.r),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.2),
+                      color: Colors.black.withValues(alpha: 0.2),
                       blurRadius: 3,
                       offset: const Offset(0, 2),
                     ),
@@ -65,7 +67,7 @@ class MapMarkersLayer extends StatelessWidget {
                 ),
                 child: Icon(
                   Icons.inventory_2,
-                  color: const Color(0xFF8B4513),
+                  color: context.colorScheme.secondary,
                   size: 18.sp,
                 ),
               ),
@@ -73,16 +75,14 @@ class MapMarkersLayer extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 3.h),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFDC143C),
+                  color: context.colorScheme.surfaceContainer,
                   borderRadius: BorderRadius.circular(2.r),
                 ),
                 child: Text(
                   'Pick Up',
-                  style: TextStyle(
-                    color: Colors.white,
+                  style: context.textTheme.labelSmall!.copyWith(
+                    color: context.colorScheme.secondary,
                     fontSize: 9.sp,
-                    fontFamily: 'Inter',
-                    fontWeight: FontWeight.w400,
                   ),
                 ),
               ),
@@ -101,11 +101,11 @@ class MapMarkersLayer extends StatelessWidget {
                 width: 32.w,
                 height: 32.w,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.primaryColor,
                   borderRadius: BorderRadius.circular(4.r),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.2),
+                      color: Colors.black.withValues(alpha: 0.2),
                       blurRadius: 3,
                       offset: const Offset(0, 2),
                     ),
@@ -113,7 +113,7 @@ class MapMarkersLayer extends StatelessWidget {
                 ),
                 child: Icon(
                   Icons.home,
-                  color: context.colorScheme.primary,
+                  color: context.colorScheme.onPrimary,
                   size: 18.sp,
                 ),
               ),
@@ -121,16 +121,14 @@ class MapMarkersLayer extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 3.h),
                 decoration: BoxDecoration(
-                  color: context.colorScheme.primary,
+                  color: AppColors.primaryColor,
                   borderRadius: BorderRadius.circular(2.r),
                 ),
                 child: Text(
                   'Drop Off',
-                  style: TextStyle(
+                  style: context.textTheme.labelSmall!.copyWith(
                     color: context.colorScheme.onPrimary,
                     fontSize: 9.sp,
-                    fontFamily: 'Inter',
-                    fontWeight: FontWeight.w400,
                   ),
                 ),
               ),

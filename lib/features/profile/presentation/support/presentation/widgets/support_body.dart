@@ -1,13 +1,14 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
-import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
-import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/features/profile/presentation/support/presentation/widgets/socail_icon.dart';
 import 'package:courier_app/features/profile/presentation/support/presentation/widgets/support_option_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../core/helpers/base_extensions/context/theme_extensions.dart';
+import '../../../../../../core/helpers/utils.dart';
 import 'faq_item.dart';
 
 class SupportBody extends StatelessWidget {
@@ -31,9 +32,7 @@ class SupportBody extends StatelessWidget {
             8.h.boxH,
             Text(
               'Get in touch with our support team',
-              style: context.textTheme.bodyMedium!.copyWith(
-                color: context.colorScheme.secondaryFixed,
-              ),
+              style: context.textTheme.bodyMedium
             ),
             25.h.boxH,
             Text(
@@ -51,7 +50,13 @@ class SupportBody extends StatelessWidget {
               title: 'Email Support',
               subtitle: 'support@courierapp.com',
               description: 'We\'ll respond within 24 hours',
-              onTap: () {},
+              onTap: () {
+                UrlMethods.openEmail(
+                  email: 'support@courierapp.com',
+                  subject: 'Ask for help',
+                  context: context,
+                );
+              },
             ),
             12.h.boxH,
 
@@ -60,23 +65,27 @@ class SupportBody extends StatelessWidget {
               title: 'Phone Support',
               subtitle: '+1 (234) 567-890',
               description: 'Available Mon-Fri, 9AM-6PM',
-              onTap: () {},
+              onTap: () {
+                UrlMethods.openPhone(url: '01234567890', context: context);
+              },
             ),
             12.h.boxH,
 
             SupportOptionCard(
-              icon: Icons.chat_bubble_outline,
-              title: 'Live Chat',
-              subtitle: 'Chat with us now',
-              description: 'Average response time: 5 mins',
-              onTap: () {},
+              icon: Icons.support_agent,
+              title: 'Support Tickets',
+              subtitle: 'View & create tickets',
+              description: 'Track your support requests',
+              onTap: () {
+                context.pushNamed(Routes.sendTicket);
+              },
             ),
             32.h.boxH,
 
             Text(
               'Frequently Asked Questions',
-              style: AppTextStyles.avenir18Medium.copyWith(
-                color: AppColors.white,
+              style: context.textTheme.headlineSmall?.copyWith(
+                color: context.colorScheme.onSurface,
                 fontSize: 18.sp,
               ),
             ),
@@ -115,17 +124,31 @@ class SupportBody extends StatelessWidget {
               spacing: 10.w,
 
               children: [
-                const SocialIcon(icon: Icons.facebook),
-                const SocialIcon(icon: Icons.telegram),
+                SocialIcon(
+                  icon: Icons.facebook,
+                  onTap: () {
+                    // UrlMethods.openUrl(
+                    //   url: 'https://www.facebook.com/CourierApp',
+                    //   context: context,
+                    // );
+                  },
+                ),
+                SocialIcon(
+                  icon: Icons.telegram,
+                  onTap: () {
+                    // UrlMethods.openUrl(
+                    //   url: 'https://t.me/CourierApp',
+                    //   context: context,
+                    // );
+                  },
+                ),
               ],
             ),
             20.h.boxH,
             Center(
               child: Text(
                 'App Version 1.0.0',
-                style: context.textTheme.bodyMedium!.copyWith(
-                  color: context.colorScheme.secondaryFixed,
-                ),
+                style: context.textTheme.bodyMedium
               ),
             ),
             10.h.boxH,

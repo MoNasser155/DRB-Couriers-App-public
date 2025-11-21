@@ -15,7 +15,7 @@ class MyLocationMarker extends StatelessWidget {
         border: Border.all(color: Colors.white, width: 2.w),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF006970).withOpacity(0.4),
+            color: const Color(0xFF006970).withValues(alpha: 0.4),
             blurRadius: 8,
             spreadRadius: 3,
           ),

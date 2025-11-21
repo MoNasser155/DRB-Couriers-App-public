@@ -1,12 +1,12 @@
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fl_chart/fl_chart.dart';
 
+import '../../../../core/theming/app_colors.dart';
+
 class EarningsLineChart extends StatelessWidget {
   final List<DailyChartData> dailyData;
-
-  static const _chartColor = Color(0xFF18D387);
-  static const _gridColor = Color(0xFF1A4A4C);
 
   const EarningsLineChart({super.key, required this.dailyData});
 
@@ -53,14 +53,21 @@ class EarningsLineChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (dailyData.isEmpty) {
-      return const Center(child: Text('No data available'));
+      return Center(
+        child: Text(
+          'No data available',
+          style: context.textTheme.displaySmall!.copyWith(
+            color: context.colorScheme.secondaryFixed,
+          ),
+        ),
+      );
     }
 
     return LineChart(
       LineChartData(
-        gridData: _buildGridData(),
+        gridData: _buildGridData(context),
 
-        titlesData: _buildTitlesData(),
+        titlesData: _buildTitlesData(context),
 
         borderData: FlBorderData(show: false),
 
@@ -69,25 +76,28 @@ class EarningsLineChart extends StatelessWidget {
         minY: 0,
         maxY: _maxY,
 
-        lineBarsData: [_buildLineChartBarData()],
+        lineBarsData: [_buildLineChartBarData(context)],
 
-        lineTouchData: _buildLineTouchData(),
+        lineTouchData: _buildLineTouchData(context),
       ),
     );
   }
 
-  FlGridData _buildGridData() {
+  FlGridData _buildGridData(BuildContext context) {
     return FlGridData(
       show: true,
       drawVerticalLine: false,
       horizontalInterval: 1.9,
       getDrawingHorizontalLine: (value) {
-        return FlLine(color: _gridColor, strokeWidth: 1);
+        return FlLine(
+          color: context.colorScheme.secondaryFixed,
+          strokeWidth: 1,
+        );
       },
     );
   }
 
-  FlTitlesData _buildTitlesData() {
+  FlTitlesData _buildTitlesData(BuildContext context) {
     return FlTitlesData(
       show: true,
       rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
@@ -95,6 +105,7 @@ class EarningsLineChart extends StatelessWidget {
       leftTitles: AxisTitles(
         sideTitles: SideTitles(
           showTitles: true,
+
           reservedSize: 32.w,
           interval: 2,
           getTitlesWidget: _buildLeftTitle,
@@ -117,7 +128,7 @@ class EarningsLineChart extends StatelessWidget {
       child: Text(
         '${value.toInt()}k',
         style: TextStyle(
-          color: const Color(0xFFE2E8F0),
+          color: AppColors.grey400,
           fontSize: 10.sp,
           fontWeight: FontWeight.w400,
         ),
@@ -143,7 +154,7 @@ class EarningsLineChart extends StatelessWidget {
           Text(
             data.date,
             style: TextStyle(
-              color: const Color(0xFFE2E8F0),
+              color: AppColors.grey400,
               fontSize: 10.sp,
               fontWeight: FontWeight.w500,
               height: 1.2,
@@ -153,7 +164,7 @@ class EarningsLineChart extends StatelessWidget {
           Text(
             data.dayName,
             style: TextStyle(
-              color: const Color(0xFFE2E8F0),
+              color: AppColors.grey400,
               fontSize: 9.sp,
               fontWeight: FontWeight.w400,
               height: 1.2,
@@ -164,12 +175,12 @@ class EarningsLineChart extends StatelessWidget {
     );
   }
 
-  LineChartBarData _buildLineChartBarData() {
+  LineChartBarData _buildLineChartBarData(BuildContext context) {
     return LineChartBarData(
       spots: _chartSpots,
       isCurved: true,
       curveSmoothness: 0.35,
-      color: Colors.white,
+      color: context.colorScheme.secondaryFixed,
       barWidth: 2.5,
       isStrokeCapRound: true,
       dotData: FlDotData(show: true, getDotPainter: _buildDotPainter),
@@ -187,21 +198,21 @@ class EarningsLineChart extends StatelessWidget {
 
     return FlDotCirclePainter(
       radius: isHighlighted ? 5.5 : 3.5,
-      color: isHighlighted ? Colors.white : _chartColor,
+      color: isHighlighted ? Colors.white : AppColors.primaryColor,
       strokeWidth: isHighlighted ? 8 : 3,
-      strokeColor: isHighlighted ? _chartColor : Colors.white,
+      strokeColor: isHighlighted ? AppColors.primaryColor : Colors.white,
     );
   }
 
-  LineTouchData _buildLineTouchData() {
+  LineTouchData _buildLineTouchData(BuildContext context) {
     return LineTouchData(
       enabled: true,
       touchTooltipData: LineTouchTooltipData(
-        getTooltipColor: (touchedSpot) => Colors.grey.withOpacity(0.8),
+        getTooltipColor: (touchedSpot) => Colors.grey.withValues(alpha: 0.8),
         tooltipRoundedRadius: 8.r,
         tooltipPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
         tooltipBorder: BorderSide(
-          color: Colors.white.withOpacity(0.2),
+          color: Colors.white.withValues(alpha: 0.2),
           width: 1,
         ),
         fitInsideHorizontally: true,
@@ -241,7 +252,7 @@ class EarningsLineChart extends StatelessWidget {
         return spotIndexes.map((index) {
           return TouchedSpotIndicatorData(
             FlLine(
-              color: _chartColor.withOpacity(0.3),
+              color: AppColors.primaryColor.withValues(alpha: 0.3),
               strokeWidth: 2,
               dashArray: [5, 5],
             ),
@@ -250,7 +261,7 @@ class EarningsLineChart extends StatelessWidget {
               getDotPainter: (spot, percent, bar, index) {
                 return FlDotCirclePainter(
                   radius: 6,
-                  color: _chartColor,
+                  color: AppColors.primaryColor,
                   strokeWidth: 3,
                   strokeColor: Colors.white,
                 );

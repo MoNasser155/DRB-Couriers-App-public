@@ -1,8 +1,8 @@
 import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/home_view/presentations/widgets/devider.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
@@ -16,13 +16,15 @@ class PaymentInfoSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isPaid = packageEntity.paymentStatus.toLowerCase() == 'paid';
-    final statusColor = isPaid ? AppColors.primaryColor : AppColors.red;
+    final statusColor =
+        isPaid
+            ? AppColors.primaryColor.withValues(alpha: 0.6)
+            : AppColors.red.withValues(alpha: 0.6);
     return Container(
       padding: context.symmetric(horizontal: 12, vertical: 20),
       width: double.infinity.w,
-      height: 250.h,
       decoration: BoxDecoration(
-        color: Color(0xFF0f2e31),
+        color: context.cardContainer,
         shape: BoxShape.rectangle,
         borderRadius: BorderRadius.circular(4.r),
       ),
@@ -30,9 +32,18 @@ class PaymentInfoSection extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.payment_outlined, size: 20.sp, color: AppColors.white),
+              Icon(
+                Icons.payment_outlined,
+                size: 20.sp,
+                color: AppColors.primaryColor,
+              ),
               8.w.boxW,
-              Text('Payment information', style: AppTextStyles.avenir15Bold),
+              Text(
+                'Payment information',
+                style: context.textTheme.titleMedium?.copyWith(
+                  color: context.colorScheme.onPrimary,
+                ),
+              ),
             ],
           ),
           8.h.boxH,
@@ -41,7 +52,7 @@ class PaymentInfoSection extends StatelessWidget {
               Icon(
                 Icons.payment_outlined,
                 size: 20.sp,
-                color: AppColors.grey400,
+                color: AppColors.primaryColor,
               ),
               8.w.boxW,
               Column(
@@ -49,21 +60,24 @@ class PaymentInfoSection extends StatelessWidget {
                 children: [
                   Text(
                     'Payment Method',
-                    style: AppTextStyles.avenir13Regular.copyWith(
-                      color: AppColors.grey400,
+                    style: context.textTheme.titleMedium?.copyWith(
+                      color: context.colorScheme.secondaryFixed,
+                      fontSize: 13.sp,
                     ),
                   ),
                   8.h.boxH,
                   Text(
                     packageEntity.paymentMethod,
-                    style: AppTextStyles.avenir15Bold,
+                    style: context.textTheme.titleSmall!.copyWith(
+                      color: context.colorScheme.onPrimary,
+                    ),
                   ),
                 ],
               ),
             ],
           ),
           8.h.boxH,
-          Devider(color: AppColors.grey400),
+          Devider(color: AppColors.primaryColor),
           8.h.boxH,
           Row(
             children: [
@@ -72,7 +86,7 @@ class PaymentInfoSection extends StatelessWidget {
                 width: 20.w,
                 height: 20.h,
                 colorFilter: ColorFilter.mode(
-                  AppColors.grey400,
+                  AppColors.primaryColor,
                   BlendMode.srcIn,
                 ),
               ),
@@ -82,40 +96,46 @@ class PaymentInfoSection extends StatelessWidget {
                 children: [
                   Text(
                     'Price',
-                    style: AppTextStyles.avenir13Regular.copyWith(
-                      color: AppColors.grey400,
+                    style: context.textTheme.titleMedium?.copyWith(
+                      color: context.colorScheme.secondaryFixed,
+                      fontSize: 13.sp,
                     ),
                   ),
                   8.h.boxH,
                   Text(
                     '${packageEntity.price}',
-                    style: AppTextStyles.avenir15Bold,
+                    style: context.textTheme.titleSmall!.copyWith(
+                      color: context.colorScheme.onPrimary,
+                    ),
                   ),
                 ],
               ),
             ],
           ),
           8.h.boxH,
-          Devider(color: AppColors.grey400),
+          Devider(color: AppColors.primaryColor),
           8.h.boxH,
           Row(
             children: [
-              Icon(Icons.check_circle, size: 20.sp, color: AppColors.grey400),
+              Icon(
+                isPaid ? Icons.check_circle : Icons.cancel,
+                size: 20.sp,
+                color: isPaid ? AppColors.primaryColor : AppColors.red,
+              ),
               8.w.boxW,
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'Payment Status',
-                    style: AppTextStyles.avenir13Regular.copyWith(
-                      color: AppColors.grey400,
+                    style: context.textTheme.titleMedium?.copyWith(
+                      color: context.colorScheme.secondaryFixed,
+                      fontSize: 13.sp,
                     ),
                   ),
                   8.h.boxH,
                   Container(
-                    padding: context.symmetric(horizontal: 4, vertical: 4),
-                    width: 70.w,
-                    height: 30.h,
+                    padding: context.symmetric(horizontal: 8, vertical: 6),
                     decoration: BoxDecoration(
                       color: statusColor,
                       shape: BoxShape.rectangle,
@@ -124,7 +144,9 @@ class PaymentInfoSection extends StatelessWidget {
                     child: Center(
                       child: Text(
                         packageEntity.paymentStatus,
-                        style: AppTextStyles.avenir13Regular,
+                        style: context.textTheme.titleSmall!.copyWith(
+                          color: context.colorScheme.onPrimary,
+                        ),
                       ),
                     ),
                   ),

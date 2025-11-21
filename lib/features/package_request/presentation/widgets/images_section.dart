@@ -1,7 +1,7 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -13,7 +13,12 @@ class ImagesSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Pickup image(s)', style: AppTextStyles.avenir15Bold),
+        Text(
+          'Pickup image(s)',
+          style: context.textTheme.titleMedium!.copyWith(
+            color: context.colorScheme.onPrimary,
+          ),
+        ),
         8.h.boxH,
         SizedBox(
           height: 64.h,

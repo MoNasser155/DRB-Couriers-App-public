@@ -2,8 +2,6 @@ import 'package:courier_app/core/helpers/base_extensions/context/theme_extension
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../../../core/theming/app_colors.dart';
-
 class SocialIcon extends StatelessWidget {
   const SocialIcon({super.key, required this.icon, this.onTap});
   final IconData icon;
@@ -20,7 +18,7 @@ class SocialIcon extends StatelessWidget {
           color: context.secondaryContainer,
           borderRadius: BorderRadius.circular(12.r),
         ),
-        child: Icon(icon, color: AppColors.primaryColor, size: 36.sp),
+        child: Icon(icon, color: context.colorScheme.primary, size: 36.sp),
       ),
     );
   }

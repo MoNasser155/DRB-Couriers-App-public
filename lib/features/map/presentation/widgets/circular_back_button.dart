@@ -15,11 +15,11 @@ class CircularBackButton extends StatelessWidget {
         width: 40.w,
         height: 40.w,
         decoration: BoxDecoration(
-          color: context.colorScheme.secondary,
+          color: context.colorScheme.surfaceContainer,
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.15),
+              color: context.colorScheme.surface.withValues(alpha: 0.2),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -27,7 +27,7 @@ class CircularBackButton extends StatelessWidget {
         ),
         child: Icon(
           Icons.arrow_back,
-          color: context.colorScheme.onSecondary,
+          color: context.colorScheme.onPrimary,
           size: 22.sp,
         ),
       ),
