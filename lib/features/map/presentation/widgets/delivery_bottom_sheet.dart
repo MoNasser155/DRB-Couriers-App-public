@@ -1,4 +1,7 @@
+import 'package:courier_app/core/di/services_locator.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:courier_app/features/auth/data/repos/auth_repo.dart';
+import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -11,6 +14,7 @@ class DeliveryBottomSheet extends StatelessWidget {
   final String recipientName;
   final String recipientPhone;
   final VoidCallback onStartDelivery;
+  final PackageEntity packageEntity;
 
   const DeliveryBottomSheet({
     super.key,
@@ -22,10 +26,15 @@ class DeliveryBottomSheet extends StatelessWidget {
     required this.recipientName,
     required this.recipientPhone,
     required this.onStartDelivery,
+    required this.packageEntity,
   });
 
   @override
   Widget build(BuildContext context) {
+    final authRepo = sl<AuthRepo>();
+    final user = authRepo.getCurrentUser();
+    final username = user?.username ?? "";
+    final rating = user?.rating ?? 0.0;
     final fullStars = rating.floor();
     final hasHalfStar = (rating - fullStars) >= 0.5;
 
@@ -37,7 +46,7 @@ class DeliveryBottomSheet extends StatelessWidget {
         borderRadius: BorderRadius.all(Radius.circular(15.r)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.45),
+            color: Colors.black.withValues(alpha: 0.45),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -59,7 +68,7 @@ class DeliveryBottomSheet extends StatelessWidget {
                   ),
                   child: Center(
                     child: Text(
-                      driverInitials,
+                      _initials(username),
                       style: TextStyle(
                         fontSize: 24.sp,
                         fontWeight: FontWeight.w500,
@@ -75,7 +84,7 @@ class DeliveryBottomSheet extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        driverName,
+                        username,
                         style: TextStyle(
                           fontSize: 16.sp,
 
@@ -85,7 +94,7 @@ class DeliveryBottomSheet extends StatelessWidget {
                       ),
                       SizedBox(height: 4.h),
                       Text(
-                        '$totalDeliveries Deliveries',
+                        user!.totalDeliveries.toString(),
                         style: TextStyle(
                           fontSize: 12.sp,
 
@@ -121,7 +130,7 @@ class DeliveryBottomSheet extends StatelessWidget {
                           ),
                           SizedBox(width: 6.w),
                           Text(
-                            rating.toStringAsFixed(1),
+                            user.rating!.toStringAsFixed(1),
                             style: TextStyle(
                               fontSize: 12.sp,
 
@@ -141,7 +150,7 @@ class DeliveryBottomSheet extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                packageType,
+                packageEntity.packageContent,
                 style: TextStyle(
                   fontSize: 15.sp,
 
@@ -167,11 +176,11 @@ class DeliveryBottomSheet extends StatelessWidget {
                       style: TextStyle(color: Color(0xFFE2E8F0)),
                     ),
                     TextSpan(
-                      text: '$recipientName  ',
+                      text: packageEntity.recipientInfo.name,
                       style: const TextStyle(color: Color(0xFFE2E8F0)),
                     ),
                     TextSpan(
-                      text: recipientPhone,
+                      text: packageEntity.recipientInfo.phone,
                       style: const TextStyle(color: Color(0xFF18D387)),
                     ),
                   ],
@@ -205,5 +214,11 @@ class DeliveryBottomSheet extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String _initials(String name) {
+    final parts = name.split(" ");
+    if (parts.length < 2) return parts.first.substring(0, 1).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
   }
 }

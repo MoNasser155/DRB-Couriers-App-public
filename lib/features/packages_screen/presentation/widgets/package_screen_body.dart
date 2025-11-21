@@ -7,9 +7,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class PackageScreenBody extends StatelessWidget {
+class PackageScreenBody extends StatefulWidget {
   const PackageScreenBody({super.key});
 
+  @override
+  State<PackageScreenBody> createState() => _PackageScreenBodyState();
+}
+
+class _PackageScreenBodyState extends State<PackageScreenBody> {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -42,7 +47,14 @@ class PackageScreenBody extends StatelessWidget {
                           endIndent: 20.w,
                         ),
                     itemBuilder: (context, index) {
-                      return PackageCard(packageEntity: packages[index]);
+                      return PackageCard(
+                        packageEntity: packages[index],
+                        onDeleted: () {
+                          setState(() {
+                            packages.removeAt(index);
+                          });
+                        },
+                      );
                     },
                   );
                 }

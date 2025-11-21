@@ -26,7 +26,7 @@ class CourierDetailsSection extends StatelessWidget {
           radius: 28.r,
           backgroundColor: AppColors.lightCyan,
           child: Text(
-            'DE',
+            _initials(username),
             style: AppTextStyles.avenir24Bold.copyWith(
               color: AppColors.grey500,
             ),
@@ -44,7 +44,7 @@ class CourierDetailsSection extends StatelessWidget {
             ),
 
             Text(
-              '20 Deliveries',
+              user!.totalDeliveries.toString(),
               style: AppTextStyles.avenir12Regular.copyWith(
                 color: AppColors.white,
               ),
@@ -85,6 +85,12 @@ class CourierDetailsSection extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  String _initials(String name) {
+    final parts = name.split(" ");
+    if (parts.length < 2) return parts.first.substring(0, 1).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
   }
 }
 

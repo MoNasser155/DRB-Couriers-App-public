@@ -1,4 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:courier_app/core/di/services_locator.dart';
+import 'package:courier_app/features/auth/data/repos/auth_repo.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:courier_app/features/packages_screen/data/models/package_model.dart';
 import 'package:courier_app/features/packages_screen/data/repos/package_repo.dart';
@@ -11,6 +13,9 @@ class AddPackageCubit extends Cubit<AddPackageState> {
   final PackageRepo packageRepo;
 
   Future<void> addPackage() async {
+    final authRepo = sl<AuthRepo>();
+    final user = authRepo.getCurrentUser();
+    final userId = user?.userId;
     try {
       emit(AddPackageLoading());
       final firestore = FirebaseFirestore.instance;
@@ -26,7 +31,7 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             ),
             packageId: 'PKG_1001',
             userId: 'USER_123',
-            courierId: 'COURIER_10',
+            courierId: userId!,
             deliveryType: 'Standard',
             status: 'pending',
             pickupLocation: {
@@ -55,7 +60,7 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             ),
             packageId: 'PKG_1002',
             userId: 'USER_555',
-            courierId: 'COURIER_11',
+            courierId: userId,
             deliveryType: 'Express',
             status: 'pending',
             pickupLocation: {'address': '89 Oak Ave', 'city': 'Los Angeles'},
@@ -82,7 +87,7 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             ),
             packageId: 'PKG_1003',
             userId: 'USER_777',
-            courierId: 'COURIER_15',
+            courierId: userId,
             deliveryType: 'Same Day',
             status: 'pending',
             pickupLocation: {
@@ -112,7 +117,7 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             ),
             packageId: 'PKG_1004',
             userId: 'USER_901',
-            courierId: 'COURIER_10',
+            courierId: userId,
             deliveryType: 'Standard',
             status: 'pending',
             pickupLocation: {'address': '77 Green Road', 'city': 'Seattle'},
@@ -136,7 +141,7 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             ),
             packageId: 'PKG_1005',
             userId: 'USER_404',
-            courierId: 'COURIER_20',
+            courierId: userId,
             deliveryType: 'Express',
             status: 'pending',
             pickupLocation: {'address': '11 Kingsway', 'city': 'Chicago'},
@@ -160,7 +165,7 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             ),
             packageId: 'PKG_1006',
             userId: 'USER_222',
-            courierId: 'COURIER_12',
+            courierId: userId,
             deliveryType: 'Standard',
             status: 'pending',
             pickupLocation: {'address': '501 River St', 'city': 'Miami'},
@@ -184,7 +189,7 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             ),
             packageId: 'PKG_1007',
             userId: 'USER_888',
-            courierId: 'COURIER_18',
+            courierId: userId,
             deliveryType: 'Same Day',
             status: 'pending',
             pickupLocation: {'address': '70 Elm Street', 'city': 'Houston'},
@@ -208,7 +213,7 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             ),
             packageId: 'PKG_1008',
             userId: 'USER_333',
-            courierId: 'COURIER_30',
+            courierId: userId,
             deliveryType: 'Express',
             status: 'pending',
             pickupLocation: {'address': '902 Lake View', 'city': 'Boston'},
@@ -222,6 +227,87 @@ class AddPackageCubit extends Cubit<AddPackageState> {
             paymentStatus: 'Paid',
             price: 40.0,
             notes: 'Handle with extreme care',
+            createdAt: DateTime.now().toString(),
+          ),
+
+          PackageModel(
+            recipientInfo: RecipientInfo(
+              name: 'Michael Chen',
+              phone: '555-123-7890',
+              address: '456 Oak Avenue, Anytown, USA',
+            ),
+            packageId: 'PKG_1008',
+            userId: 'USER_889',
+            courierId: 'COURIER_2',
+            deliveryType: 'Express',
+            status: 'pending',
+            pickupLocation: {'address': '25 Market Street', 'city': 'Houston'},
+            dropOffLocation: {'address': '88 Sunset Blvd', 'city': 'Houston'},
+            isFragile: true,
+            size: 'Small',
+            weight: '0.5 kg',
+            packageContent: 'Electronics',
+            paymentMethod: 'Credit Card',
+            paymentId: 'PAY_1008',
+            paymentStatus: 'Paid',
+            price: 35.0,
+            notes: 'Handle with care - fragile items',
+            createdAt: DateTime.now().toString(),
+          ),
+
+          PackageModel(
+            recipientInfo: RecipientInfo(
+              name: 'Sarah Johnson',
+              phone: '666-777-8888',
+              address: '321 Maple Drive, Anytown, USA',
+            ),
+            packageId: 'PKG_1009',
+            userId: 'USER_890',
+            courierId: 'COURIER_1',
+            deliveryType: 'Standard',
+            status: 'pending',
+            pickupLocation: {'address': '150 Commerce Way', 'city': 'Houston'},
+            dropOffLocation: {
+              'address': '42 Riverside Road',
+              'city': 'Houston',
+            },
+            isFragile: false,
+            size: 'Large',
+            weight: '3.2 kg',
+            packageContent: 'Books',
+            paymentMethod: 'Cash',
+            paymentId: 'PAY_1009',
+            paymentStatus: 'Pending',
+            price: 18.5,
+            notes: 'Leave at doorstep if no answer',
+            createdAt: DateTime.now().toString(),
+          ),
+
+          PackageModel(
+            recipientInfo: RecipientInfo(
+              name: 'David Martinez',
+              phone: '777-888-9999',
+              address: '567 Broadway Street, Anytown, USA',
+            ),
+            packageId: 'PKG_1010',
+            userId: 'USER_891',
+            courierId: 'COURIER_12',
+            deliveryType: 'Same Day',
+            status: 'pending',
+            pickupLocation: {
+              'address': '99 Industrial Park',
+              'city': 'Houston',
+            },
+            dropOffLocation: {'address': '234 Garden Lane', 'city': 'Houston'},
+            isFragile: true,
+            size: 'Medium',
+            weight: '2.0 kg',
+            packageContent: 'Glassware',
+            paymentMethod: 'Digital Wallet',
+            paymentId: 'PAY_1010',
+            paymentStatus: 'Paid',
+            price: 28.0,
+            notes: 'Fragile - contains glass items. Call upon arrival',
             createdAt: DateTime.now().toString(),
           ),
         ];

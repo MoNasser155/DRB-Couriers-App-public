@@ -1,4 +1,6 @@
 import 'package:courier_app/core/constants/app_assets.dart';
+import 'package:courier_app/core/di/services_locator.dart';
+import 'package:courier_app/features/auth/data/repos/auth_repo.dart';
 import 'package:courier_app/features/earnings_and_performance/data/repositories/earnings_repository_impl.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/screens/earnings_screen.dart';
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
@@ -24,16 +26,22 @@ class MainViewCubit extends Cubit<MainViewState> {
   // }
 
   // screen list
-  List<Widget> get screens => [
-    HomeScreen(
-      packageRepo: PackageRepoImpl(),
-      earningsRepo: EarningsRepositoryImpl(),
-    ),
-    PackageScreen(packageRepo: PackageRepoImpl()),
-    SizedBox(),
-    const EarningsScreen(),
-    const ProfileView(),
-  ];
+  List<Widget> get screens {
+    final authRepo = sl<AuthRepo>();
+    final user = authRepo.getCurrentUser();
+    final userId = user?.userId;
+    return [
+      HomeScreen(
+        courierId: userId!,
+        packageRepo: PackageRepoImpl(),
+        earningsRepo: EarningsRepositoryImpl(),
+      ),
+      PackageScreen(courierId: userId, packageRepo: PackageRepoImpl()),
+      SizedBox(),
+      const EarningsScreen(),
+      const ProfileView(),
+    ];
+  }
 
   // bottom sheet taps list
   List<BottomSheetModel> get tabs => [

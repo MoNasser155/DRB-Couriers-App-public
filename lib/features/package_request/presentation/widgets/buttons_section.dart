@@ -1,7 +1,9 @@
 import 'package:courier_app/core/theming/app_colors.dart';
-import 'package:courier_app/features/home_view/presentations/widgets/custome_button.dart';
+import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
+import 'package:courier_app/features/packages_screen/presentation/cubits/delete_package_cubit/delete_package_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/routing/routes.dart';
 
@@ -14,25 +16,54 @@ class ButtonsSection extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        CustomeButton(
-          onPressed: () {
-            Navigator.pushReplacementNamed(context, Routes.homeScreen);
-          },
-          text: 'Reject',
-          backgroundColor: AppColors.darkGray,
-          textColor: AppColors.primaryColor,
+        Expanded(
+          child: BlocConsumer<DeletePackageCubit, DeletePackageState>(
+            listener: (context, state) {
+              if (state is DeletePackageSuccess) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(state.message)));
+
+                Navigator.pop(context, Routes.homeScreen);
+              } else if (state is DeletePackageFailure) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(state.message)));
+              }
+            },
+            builder: (context, state) {
+              if (state is DeletePackageLoading) {
+                return Center(child: CircularProgressIndicator());
+              }
+              return AppTextButton(
+                onPressed: () {
+                  context.read<DeletePackageCubit>().deletePackage(
+                    packageEntity.packageId,
+                  );
+                },
+
+                backgroundColor: AppColors.darkGray,
+                textColor: AppColors.primaryColor,
+                buttonText: 'Reject',
+              );
+            },
+          ),
         ),
-        CustomeButton(
-          onPressed: () {
-            Navigator.pushNamed(
-              context,
-              Routes.packageDetailsScreen,
-              arguments: packageEntity, // Pass the selected package
-            );
-          },
-          text: 'Accept',
-          backgroundColor: AppColors.primaryColor,
-          textColor: AppColors.white,
+        Spacer(),
+        Expanded(
+          child: AppTextButton(
+            onPressed: () {
+              Navigator.pushNamed(
+                context,
+                Routes.packageDetailsScreen,
+                arguments: packageEntity, // Pass the selected package
+              );
+            },
+
+            backgroundColor: AppColors.primaryColor,
+            textColor: AppColors.white,
+            buttonText: 'Accept',
+          ),
         ),
       ],
     );

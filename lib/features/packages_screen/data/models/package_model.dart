@@ -26,35 +26,43 @@ class PackageModel extends PackageEntity {
 
   factory PackageModel.fromMap(Map<String, dynamic> map) {
     return PackageModel(
-      packageId: map['package_id'] ?? '',
-      userId: map['user_id'] ?? '',
-      courierId: map['courier_id'] ?? '',
-      deliveryType: map['delivery_type'] ?? '',
-      status: map['status'] ?? '',
+      packageId: map['package_id']?.toString() ?? '',
+      userId: map['user_id']?.toString() ?? '',
+      courierId: map['courier_id']?.toString() ?? '',
+      deliveryType: map['delivery_type']?.toString() ?? '',
+      status: map['status']?.toString() ?? '',
 
       pickupLocation: map['pickup_location'] ?? {},
       dropOffLocation: map['drop_off_location'] ?? {},
 
       isFragile: map['package_details']?['is_fragile'] ?? false,
-      size: map['package_details']?['size'] ?? '',
-      weight: map['package_details']?['weight'] ?? '',
-      packageContent: map['package_details']?['package_content'] ?? '',
+      size:
+          map['package_details']?['size']?.toString() ??
+          '', // Convert to String
+      weight:
+          map['package_details']?['weight']?.toString() ??
+          '', // Convert to String
+      packageContent:
+          map['package_details']?['package_content']?.toString() ?? '',
 
-      paymentMethod: map['payment']?['payment_method'] ?? '',
-      paymentId: map['payment']?['payment_id'] ?? '',
-      paymentStatus: map['payment']?['payment_status'] ?? '',
+      paymentMethod: map['payment']?['payment_method']?.toString() ?? '',
+      paymentId: map['payment']?['payment_id']?.toString() ?? '',
+      paymentStatus: map['payment']?['payment_status']?.toString() ?? '',
 
-      price: (map['price'] ?? 0).toDouble(),
-      notes: map['notes'] ?? '',
-      createdAt: map['created_at'] ?? '',
-      deliveredAt: map['delivered_at'],
+      price:
+          (map['price'] is String)
+              ? double.tryParse(map['price']) ?? 0.0
+              : (map['price'] ?? 0).toDouble(), // Handle both String and number
+      notes: map['notes']?.toString() ?? '',
+      createdAt: map['created_at']?.toString() ?? '',
+      deliveredAt: map['delivered_at']?.toString(),
 
       recipientInfo:
           map['recipient_info'] != null
               ? RecipientInfo.fromMap(map['recipient_info'])
               : RecipientInfo(name: '', phone: '', address: ''),
 
-      reviewId: map['review_id'],
+      reviewId: map['review_id']?.toString(),
     );
   }
 

@@ -8,9 +8,9 @@ class GetAllPackagesCubit extends Cubit<GetAllPackagesState> {
   final PackageRepo packageRepo;
   GetAllPackagesCubit(this.packageRepo) : super(GetAllPackagesInitial());
 
-  Future<void> getAllPackages() async {
+  Future<void> getAllPackages({String? courierId}) async {
     emit(GetAllPackagesLoading());
-    final result = await packageRepo.getAllPackages();
+    final result = await packageRepo.getAllPackages(courierId);
 
     result.fold(
       ifLeft: (failure) {

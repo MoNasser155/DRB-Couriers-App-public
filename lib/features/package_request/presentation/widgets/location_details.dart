@@ -33,7 +33,11 @@ class LocationDetails extends StatelessWidget {
 
               GestureDetector(
                 onTap: () {
-                  Navigator.pushNamed(context, Routes.mapRequestScreen);
+                  Navigator.pushNamed(
+                    context,
+                    Routes.mapRequestScreen,
+                    arguments: packageEntity,
+                  );
                 },
                 child: Text(
                   'View on map',
