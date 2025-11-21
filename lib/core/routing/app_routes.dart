@@ -12,6 +12,7 @@ import 'package:courier_app/features/map/presentation/screens/drop_off_process_s
 import 'package:courier_app/features/map/presentation/screens/package_map_request_screen.dart';
 import 'package:courier_app/features/notification_screen/presentation/screens/notification_screen.dart';
 import 'package:courier_app/features/onboarding/screens/onboarding_screen.dart';
+import 'package:courier_app/features/orders/presentation/screens/orders_screen.dart';
 import 'package:courier_app/features/package_details/presentation/screens/package_details_screen.dart';
 import 'package:courier_app/features/package_request/presentation/screens/package_request_screen.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
@@ -95,6 +96,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => const EarningsScreen());
       case Routes.deliveryInProgressScreen:
         return MaterialPageRoute(builder: (_) => const DropOffProcessScreen());
+      case Routes.ordersScreen:
+        return MaterialPageRoute(builder: (_) => const OrdersScreen());
       case Routes.earningsDetailsScreen:
         final args = settings.arguments as Map<String, dynamic>?;
         if (args != null) {
