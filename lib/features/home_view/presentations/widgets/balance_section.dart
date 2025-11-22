@@ -2,6 +2,7 @@ import 'package:courier_app/core/constants/app_assets.dart';
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -23,17 +24,18 @@ class BalanceSection extends StatelessWidget {
       padding: context.symmetric(horizontal: 20, vertical: 12),
       width: double.infinity.w,
 
-
       decoration: BoxDecoration(
         shape: BoxShape.rectangle,
         borderRadius: BorderRadius.circular(4),
         color: context.primaryContainer,
-        
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Available balance', style: context.textTheme.bodySmall),
+          Text(
+            'home.available_balance'.tr(),
+            style: context.textTheme.bodySmall,
+          ),
           // SizedBox(height: 8.h),
           8.h.boxH,
           Row(
@@ -47,20 +49,20 @@ class BalanceSection extends StatelessWidget {
                   colorFilter: ColorFilter.mode(
                     context.colorScheme.onSurface,
                     BlendMode.srcIn,
-                  
+                  ),
                 ),
-              ),),
+              ),
               8.w.boxW,
               Text(
                 isBalanceVisible ? balance.toStringAsFixed(2) : '••••••',
-               style: context.textTheme.displayMedium
+                style: context.textTheme.displayMedium,
               ),
               8.w.boxW,
               GestureDetector(
                 onTap: onTap,
                 child: Icon(
                   isBalanceVisible ? Icons.visibility : Icons.visibility_off,
-                  color:context.colorScheme.secondaryFixed,
+                  color: context.colorScheme.secondaryFixed,
                 ),
               ),
             ],

@@ -14,7 +14,10 @@ class SettingsView extends StatelessWidget {
     return BlocProvider(
       create: (context) => sl<SettingsCubit>(),
       child: Scaffold(
-        appBar: CustomAppBar(title: 'Settings', showBackButton: true),
+        appBar: CustomAppBar(
+          title: 'profile.settings_title',
+          showBackButton: true,
+        ),
         body: SettingsBody(),
       ),
     );

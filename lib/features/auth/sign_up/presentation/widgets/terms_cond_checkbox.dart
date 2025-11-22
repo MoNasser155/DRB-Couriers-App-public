@@ -1,6 +1,7 @@
 import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/routing/routes.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,11 +48,11 @@ class TermsCondCheckBox extends StatelessWidget {
                   verticalSpace(6),
                   Text.rich(
                     TextSpan(
-                      text: 'By checking this box, you agree to our ',
+                      text: 'auth.terms_part1'.tr(),
                       style: context.textTheme.bodyMedium,
                       children: [
                         TextSpan(
-                          text: 'Terms & Conditions.',
+                          text: 'auth.terms_link'.tr(),
                           style: context.textTheme.bodyMedium!.copyWith(
                             color: AppColors.primaryColor,
                             decoration: TextDecoration.underline,
@@ -66,8 +67,7 @@ class TermsCondCheckBox extends StatelessWidget {
                                 },
                         ),
                         TextSpan(
-                          text:
-                              'That all information provided is true and Snap or its representatives may contact me via any of the provided channels.',
+                          text: 'auth.terms_part2'.tr(),
                           style: context.textTheme.bodyMedium,
                         ),
                       ],

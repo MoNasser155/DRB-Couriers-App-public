@@ -1,5 +1,6 @@
 import 'package:courier_app/core/constants/app_values.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../core/helpers/helper_methods/validators.dart';
@@ -24,12 +25,12 @@ class SignUpPersonalInfo extends StatelessWidget {
               children: [
                 Center(
                   child: Text(
-                    'Personal Info',
+                    'auth.personal_info'.tr(),
                     style: context.textTheme.displaySmall,
                   ),
                 ),
                 CustomTextField(
-                  hint: 'Username',
+                  hint: 'auth.username'.tr(),
                   inputType: TextInputType.name,
                   controller: cubit.usernameController,
                   validate: (val) {
@@ -37,7 +38,7 @@ class SignUpPersonalInfo extends StatelessWidget {
                   },
                 ),
                 CustomTextField(
-                  hint: 'Email address',
+                  hint: 'auth.email_address'.tr(),
                   inputType: TextInputType.name,
                   controller: cubit.emailController,
                   validate: (val) {
@@ -45,7 +46,7 @@ class SignUpPersonalInfo extends StatelessWidget {
                   },
                 ),
                 CustomTextField(
-                  hint: 'Phone number',
+                  hint: 'auth.phone_number'.tr(),
                   inputType: TextInputType.name,
                   controller: cubit.phoneController,
                   validate: (val) {
@@ -53,14 +54,14 @@ class SignUpPersonalInfo extends StatelessWidget {
                   },
                 ),
                 PassFieldWithLabel(
-                  hint: 'Password',
+                  hint: 'auth.password'.tr(),
                   controller: cubit.passwordController,
                   validate: (val) {
                     return Validators.validatePassword(val!);
                   },
                 ),
                 PassFieldWithLabel(
-                  hint: 'Confirm password',
+                  hint: 'auth.confirm_password'.tr(),
                   controller: cubit.confirmPasswordController,
                   validate: (val) {
                     return Validators.validateConfirmPassword(

@@ -1,9 +1,9 @@
 import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:courier_app/core/widgets/custom_list_tile.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../../../core/helpers/base_extensions/context/padding.dart';
 import '../../../../../../core/helpers/base_extensions/context/theme_extensions.dart';
@@ -21,13 +21,13 @@ class TicketDetailDialog extends StatelessWidget {
     final statusColor = isResolved ? Colors.green : Colors.orange;
 
     String formatDate(String? dateString) {
-      if (dateString == null) return 'N/A';
+      if (dateString == null) return 'profile.na'.tr();
       try {
         return DateFormat(
           'MMM dd, yyyy HH:mm',
         ).format(DateTime.parse(dateString));
       } catch (_) {
-        return 'N/A';
+        return 'profile.na'.tr();
       }
     }
 
@@ -44,7 +44,7 @@ class TicketDetailDialog extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Ticket Details',
+                    'profile.ticket_details'.tr(),
                     style: context.textTheme.headlineSmall?.copyWith(
                       color: context.colorScheme.onSurface,
                     ),
@@ -67,7 +67,9 @@ class TicketDetailDialog extends StatelessWidget {
                         ),
                         4.w.boxW,
                         Text(
-                          isResolved ? 'Resolved' : 'Pending',
+                          isResolved
+                              ? 'profile.resolved'.tr()
+                              : 'profile.pending'.tr(),
                           style: context.textTheme.titleSmall?.copyWith(
                             color: statusColor.shade700,
                           ),
@@ -79,23 +81,23 @@ class TicketDetailDialog extends StatelessWidget {
               ),
 
               CustomListTile(
-                title: 'Ticket ID',
-                subtitle: ticket.ticketId ?? 'N/A',
+                title: 'profile.ticket_id'.tr(),
+                subtitle: ticket.ticketId ?? 'profile.na'.tr(),
                 leading: Icon(
                   Icons.confirmation_number,
                   color: context.colorScheme.onSurface,
                 ),
               ),
               CustomListTile(
-                title: 'Subject',
-                subtitle: ticket.ticketSubject ?? 'No Subject',
+                title: 'profile.subject'.tr(),
+                subtitle: ticket.ticketSubject ?? 'profile.no_subject'.tr(),
                 leading: Icon(
                   Icons.subject,
                   color: context.colorScheme.onSurface,
                 ),
               ),
               CustomListTile(
-                title: 'Created At',
+                title: 'profile.created_at'.tr(),
                 subtitle: formatDate(ticket.createdAt),
                 leading: Icon(
                   Icons.calendar_today,
@@ -106,7 +108,7 @@ class TicketDetailDialog extends StatelessWidget {
               const Divider(),
 
               Text(
-                'Message',
+                'profile.message'.tr(),
                 style: context.textTheme.titleMedium?.copyWith(
                   color: context.colorScheme.onSurface,
                 ),
@@ -123,7 +125,7 @@ class TicketDetailDialog extends StatelessWidget {
                   border: Border.all(color: context.colorScheme.outline),
                 ),
                 child: Text(
-                  ticket.message ?? 'No message',
+                  ticket.message ?? 'profile.no_message'.tr(),
                   style: context.textTheme.bodyMedium?.copyWith(
                     color: context.colorScheme.onSurface,
                   ),
@@ -132,7 +134,7 @@ class TicketDetailDialog extends StatelessWidget {
 
               24.h.boxH,
               AppTextButton(
-                buttonText: 'close',
+                buttonText: 'profile.close'.tr(),
                 borderColor: context.colorScheme.primary,
                 onPressed: () => context.pop(),
               ),

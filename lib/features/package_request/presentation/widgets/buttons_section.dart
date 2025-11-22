@@ -3,6 +3,7 @@ import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:courier_app/features/packages_screen/presentation/cubits/delete_package_cubit/delete_package_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -44,12 +45,10 @@ class ButtonsSection extends StatelessWidget {
                     packageEntity.packageId,
                   );
                 },
-       borderColor: Colors.transparent,
-
-
-            backgroundColor: context.secondaryContainer,
+                borderColor: Colors.transparent,
+                backgroundColor: context.secondaryContainer,
                 textColor: AppColors.primaryColor,
-                buttonText: 'Reject',
+                buttonText: 'packages.reject'.tr(),
               );
             },
           ),
@@ -64,10 +63,9 @@ class ButtonsSection extends StatelessWidget {
                 arguments: packageEntity, // Pass the selected package
               );
             },
-
             backgroundColor: AppColors.primaryColor,
             textColor: AppColors.white,
-            buttonText: 'Accept',
+            buttonText: 'packages.accept'.tr(),
           ),
         ),
       ],

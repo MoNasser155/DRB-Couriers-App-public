@@ -4,6 +4,7 @@ import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/features/profile/presentation/support/presentation/widgets/socail_icon.dart';
 import 'package:courier_app/features/profile/presentation/support/presentation/widgets/support_option_card.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -23,7 +24,7 @@ class SupportBody extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'How can we help you?',
+              'profile.how_can_we_help'.tr(),
               style: context.textTheme.displayLarge!.copyWith(
                 color: context.colorScheme.onPrimary,
                 fontSize: 22.sp,
@@ -31,12 +32,12 @@ class SupportBody extends StatelessWidget {
             ),
             8.h.boxH,
             Text(
-              'Get in touch with our support team',
-              style: context.textTheme.bodyMedium
+              'profile.get_in_touch'.tr(),
+              style: context.textTheme.bodyMedium,
             ),
             25.h.boxH,
             Text(
-              'Contact Us',
+              'profile.contact_us'.tr(),
               style: context.textTheme.titleLarge!.copyWith(
                 color: context.colorScheme.onPrimary,
                 fontSize: 18.sp,
@@ -47,9 +48,9 @@ class SupportBody extends StatelessWidget {
 
             SupportOptionCard(
               icon: Icons.email_outlined,
-              title: 'Email Support',
-              subtitle: 'support@courierapp.com',
-              description: 'We\'ll respond within 24 hours',
+              title: 'profile.email_support'.tr(),
+              subtitle: 'profile.email_address'.tr(),
+              description: 'profile.email_response_time'.tr(),
               onTap: () {
                 UrlMethods.openEmail(
                   email: 'support@courierapp.com',
@@ -62,9 +63,9 @@ class SupportBody extends StatelessWidget {
 
             SupportOptionCard(
               icon: Icons.phone_outlined,
-              title: 'Phone Support',
-              subtitle: '+1 (234) 567-890',
-              description: 'Available Mon-Fri, 9AM-6PM',
+              title: 'profile.phone_support'.tr(),
+              subtitle: 'profile.phone_number_support'.tr(),
+              description: 'profile.phone_availability'.tr(),
               onTap: () {
                 UrlMethods.openPhone(url: '01234567890', context: context);
               },
@@ -73,9 +74,9 @@ class SupportBody extends StatelessWidget {
 
             SupportOptionCard(
               icon: Icons.support_agent,
-              title: 'Support Tickets',
-              subtitle: 'View & create tickets',
-              description: 'Track your support requests',
+              title: 'profile.support_tickets'.tr(),
+              subtitle: 'profile.support_tickets_subtitle'.tr(),
+              description: 'profile.support_tickets_description'.tr(),
               onTap: () {
                 context.pushNamed(Routes.sendTicket);
               },
@@ -83,7 +84,7 @@ class SupportBody extends StatelessWidget {
             32.h.boxH,
 
             Text(
-              'Frequently Asked Questions',
+              'profile.frequently_asked_questions'.tr(),
               style: context.textTheme.headlineSmall?.copyWith(
                 color: context.colorScheme.onSurface,
                 fontSize: 18.sp,
@@ -91,31 +92,30 @@ class SupportBody extends StatelessWidget {
             ),
             12.h.boxH,
             FaqItem(
-              question: 'How do I update my profile?',
-              answer:
-                  'Go to Profile > Edit Profile to update your personal information, vehicle details, and contact information.',
+              question: 'profile.faq_update_profile_q'.tr(),
+              answer: 'profile.faq_update_profile_a'.tr(),
             ),
             FaqItem(
-              question: 'How do I track my earnings?',
-              answer:
-                  'Navigate to Earnings & Performance section to view detailed analytics of your earnings, completed orders, and performance metrics.',
+              question: 'profile.faq_track_earnings_q'.tr(),
+              answer: 'profile.faq_track_earnings_a'.tr(),
             ),
 
             FaqItem(
-              question: 'What payment methods are supported?',
-              answer:
-                  'We support Cash on Delivery and Visa/Mastercard payments. You can manage your payment methods in the Payment section.',
+              question: 'profile.faq_payment_methods_q'.tr(),
+              answer: 'profile.faq_payment_methods_a'.tr(),
             ),
             FaqItem(
-              question: 'How do I upload required documents?',
-              answer:
-                  'Go to Documents section in your profile to upload and manage all required documents like ID, driver\'s license, and vehicle registration.',
+              question: 'profile.faq_upload_documents_q'.tr(),
+              answer: 'profile.faq_upload_documents_a'.tr(),
             ),
 
             12.h.boxH,
 
             Center(
-              child: Text('Follow Us', style: context.textTheme.headlineMedium),
+              child: Text(
+                'profile.follow_us'.tr(),
+                style: context.textTheme.headlineMedium,
+              ),
             ),
             16.h.boxH,
 
@@ -147,8 +147,8 @@ class SupportBody extends StatelessWidget {
             20.h.boxH,
             Center(
               child: Text(
-                'App Version 1.0.0',
-                style: context.textTheme.bodyMedium
+                'profile.app_version'.tr(),
+                style: context.textTheme.bodyMedium,
               ),
             ),
             10.h.boxH,

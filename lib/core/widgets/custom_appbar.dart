@@ -1,4 +1,5 @@
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -32,7 +33,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               : SizedBox(),
           Spacer(),
           title.isNotEmpty
-              ? Text(title, style: context.textTheme.bodyLarge)
+              ? Text(title.tr(), style: context.textTheme.bodyLarge)
               : SizedBox(),
           Spacer(),
           actions != null ? Row(children: actions!) : const SizedBox(width: 24),

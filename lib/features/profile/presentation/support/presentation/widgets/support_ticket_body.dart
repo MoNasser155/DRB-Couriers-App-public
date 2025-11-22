@@ -1,4 +1,5 @@
 import 'package:courier_app/features/profile/presentation/support/presentation/widgets/support_ticket_card.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -47,7 +48,7 @@ class SupportTicketBody extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: context.colorScheme.primary,
                   ),
-                  child: const Text('Retry'),
+                  child: Text('profile.retry'.tr()),
                 ),
               ],
             ),
@@ -66,14 +67,14 @@ class SupportTicketBody extends StatelessWidget {
                 ),
                 16.h.boxH,
                 Text(
-                  'No support tickets yet',
+                  'profile.no_support_tickets'.tr(),
                   style: context.textTheme.titleMedium?.copyWith(
                     color: context.colorScheme.onSurface.withValues(alpha: 0.6),
                   ),
                 ),
                 8.h.boxH,
                 Text(
-                  'Create a ticket to get help',
+                  'profile.create_ticket_help'.tr(),
                   style: context.textTheme.bodyMedium?.copyWith(
                     color: context.colorScheme.secondaryFixed,
                   ),

@@ -2,6 +2,7 @@ import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 import 'package:flutter/material.dart';
 
@@ -13,7 +14,7 @@ class NeedAnAccountQuestionText extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text('Need an account? ', style: context.textTheme.titleSmall),
+        Text('auth.need_account'.tr(), style: context.textTheme.titleSmall),
         TextButton(
           onPressed: () {
             context.pushNamed(Routes.registerScreen);
@@ -24,7 +25,7 @@ class NeedAnAccountQuestionText extends StatelessWidget {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           child: Text(
-            'Sign up',
+            'auth.sign_up'.tr(),
             style: context.textTheme.titleSmall?.copyWith(
               color: AppColors.primaryColor,
             ),

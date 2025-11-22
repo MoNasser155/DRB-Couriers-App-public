@@ -4,6 +4,7 @@ import 'package:courier_app/core/helpers/base_extensions/context/theme_extension
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/features/home_view/presentations/widgets/devider.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -15,11 +16,11 @@ class LocationDetailsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dropOffAddress =
-        packageEntity.dropOffLocation['address'] ?? 'No Address';
+        packageEntity.dropOffLocation['address'] ?? 'packages.no_address'.tr();
     final dropOffCity = packageEntity.dropOffLocation['city'] ?? '';
 
     final pickUpAddress =
-        packageEntity.pickupLocation['address'] ?? 'No Address';
+        packageEntity.pickupLocation['address'] ?? 'packages.no_address'.tr();
     final pickUpCity = packageEntity.pickupLocation['city'] ?? '';
     return Container(
       width: double.infinity.w,
@@ -44,7 +45,7 @@ class LocationDetailsSection extends StatelessWidget {
               ),
               8.w.boxW,
               Text(
-                'Delivery route',
+                'packages.delivery_route'.tr(),
                 style: context.textTheme.titleMedium?.copyWith(
                   color: context.colorScheme.onPrimary,
                 ),
@@ -76,7 +77,7 @@ class LocationDetailsSection extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Pick up location',
+                    'packages.pick_up_location'.tr(),
                     style: context.textTheme.titleMedium?.copyWith(
                       color: context.colorScheme.secondaryFixed,
                       fontSize: 13.sp,
@@ -111,7 +112,7 @@ class LocationDetailsSection extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Drop off location',
+                    'packages.drop_off_location'.tr(),
                     style: context.textTheme.titleMedium?.copyWith(
                       color: context.colorScheme.secondaryFixed,
                       fontSize: 13.sp,

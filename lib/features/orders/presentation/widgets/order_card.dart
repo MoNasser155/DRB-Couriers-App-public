@@ -2,6 +2,7 @@ import 'package:courier_app/core/enums/packages_status.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -184,7 +185,7 @@ class OrderCard extends StatelessWidget {
                         ),
                         SizedBox(width: 4.w),
                         Text(
-                          'EGP',
+                          'orders.egp'.tr(),
                           style: TextStyle(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w600,
@@ -208,7 +209,7 @@ class OrderCard extends StatelessWidget {
                       children: [
                         Icon(Icons.check, size: 18.sp),
                         SizedBox(width: 6.w),
-                        Text('Delivered'),
+                        Text('orders.delivered_button'.tr()),
                       ],
                     ),
                   ),

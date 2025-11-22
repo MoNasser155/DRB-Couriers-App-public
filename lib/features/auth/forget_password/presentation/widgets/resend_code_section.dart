@@ -1,6 +1,7 @@
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -22,7 +23,7 @@ class ResendCodeSection extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  'Didn\'t get the code ? ',
+                  'auth.didnt_get_code'.tr(),
                   style: context.textTheme.bodySmall,
                 ),
                 GestureDetector(
@@ -33,7 +34,7 @@ class ResendCodeSection extends StatelessWidget {
                           }
                           : null,
                   child: Text(
-                    'Re-send',
+                    'auth.resend'.tr(),
                     style: AppTextStyles.avenir12Medium.copyWith(
                       fontWeight: FontWeight.w600,
                       color:

@@ -1,5 +1,6 @@
 import 'package:courier_app/core/widgets/custom_text_field.dart';
 import 'package:courier_app/features/profile/presentation/edit_vehicle/presentation/widgets/vehicle_type_grid.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,7 +38,7 @@ class VehicleInfoBody extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SectionTitle(title: 'Vehicle Type'),
+                  SectionTitle(title: 'profile.vehicle_type'.tr()),
                   verticalSpace(16),
                   VehicleTypeGrid(
                     selected: cubit.selectedVehicleType,
@@ -47,11 +48,11 @@ class VehicleInfoBody extends StatelessWidget {
                   ),
                   verticalSpace(24),
 
-                  const SectionTitle(title: 'Vehicle Details'),
+                  SectionTitle(title: 'profile.vehicle_details'.tr()),
                   verticalSpace(12),
 
                   CustomTextField(
-                    hint: 'Vehicle Number',
+                    hint: 'profile.vehicle_number'.tr(),
                     controller: cubit.vehicleNumberController,
                     validate: (val) {
                       return Validators.validateEmpty(val);
@@ -63,17 +64,10 @@ class VehicleInfoBody extends StatelessWidget {
                     ),
                   ),
 
-                  // CustomInputField(
-                  //   label: 'Vehicle Number',
-                  //   controller: cubit.vehicleNumberController,
-                  //   validator: Validators.validateEmpty,
-                  //   hint: 'e.g., ABC-1234',
-                  //   prefixIcon: Icons.directions_car_outlined,
-                  // ),
                   verticalSpace(12),
 
                   CustomTextField(
-                    hint: 'License Number',
+                    hint: 'profile.license_number'.tr(),
                     controller: cubit.licenseNumberController,
                     validate: (val) {
                       return Validators.validateEmpty(val);
@@ -85,16 +79,9 @@ class VehicleInfoBody extends StatelessWidget {
                     ),
                   ),
 
-                  // CustomInputField(
-                  //   label: 'License Number',
-                  //   controller: cubit.licenseNumberController,
-                  //   validator: Validators.validateEmpty,
-                  //   hint: 'Driver license number',
-                  //   prefixIcon: Icons.badge_outlined,
-                  // ),
                   verticalSpace(30),
                   AppTextButton(
-                    buttonText: 'Save Changes',
+                    buttonText: 'profile.save_changes'.tr(),
                     isLoading: isLoading,
                     onPressed:
                         isLoading
@@ -105,7 +92,7 @@ class VehicleInfoBody extends StatelessWidget {
                   ),
                   verticalSpace(12),
                   AppTextButton(
-                    buttonText: 'Cancel',
+                    buttonText: 'profile.cancel'.tr(),
                     onPressed: () {
                       Navigator.pop(context);
                     },

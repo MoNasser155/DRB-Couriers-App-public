@@ -30,6 +30,7 @@ void main() async {
       path: 'assets/translations',
       fallbackLocale: const Locale('ar'),
       startLocale: const Locale('en'),
+      saveLocale: true,
       child: const CourierApp(),
     ),
   );

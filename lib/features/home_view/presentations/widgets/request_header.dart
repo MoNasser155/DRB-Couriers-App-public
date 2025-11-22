@@ -1,5 +1,6 @@
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -14,7 +15,7 @@ class RequestHeader extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          'Available requests',
+          'home.available_requests'.tr(),
           style: context.textTheme.titleSmall!.copyWith(
             color: context.colorScheme.onPrimary,
           ),
@@ -24,7 +25,7 @@ class RequestHeader extends StatelessWidget {
             context.read<MainViewCubit>().setInitialTab(1);
           },
           child: Text(
-            "View all",
+            "home.view_all".tr(),
             style: context.textTheme.bodySmall!.copyWith(
               color: AppColors.primaryColor,
             ),

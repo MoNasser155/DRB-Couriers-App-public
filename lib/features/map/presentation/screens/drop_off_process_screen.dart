@@ -2,6 +2,7 @@ import 'package:courier_app/core/helpers/base_extensions/context/theme_extension
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:courier_app/core/widgets/custom_appbar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theming/app_colors.dart';
@@ -13,7 +14,10 @@ class DropOffProcessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'Drop-off proccess', showBackButton: true),
+      appBar: CustomAppBar(
+        title: 'map.drop_off_process'.tr(),
+        showBackButton: true,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Column(
@@ -58,7 +62,7 @@ class DropOffProcessScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 10.h),
                       Text(
-                        'Take proof of delivery photo',
+                        'map.proof_delivery_photo'.tr(),
                         style: context.textTheme.titleMedium!.copyWith(
                           color: context.colorScheme.secondaryFixed,
                         ),
@@ -71,7 +75,7 @@ class DropOffProcessScreen extends StatelessWidget {
 
             SizedBox(height: 20.h),
             AppTextButton(
-              buttonText: 'Complete',
+              buttonText: 'map.complete'.tr(),
               onPressed: () {
                 Navigator.of(
                   context,

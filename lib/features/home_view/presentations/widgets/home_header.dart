@@ -5,6 +5,7 @@ import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/features/auth/data/repos/auth_repo.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -22,7 +23,7 @@ class HomeHeader extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Welcome Back', style: context.textTheme.bodySmall),
+            Text('home.welcome_back'.tr(), style: context.textTheme.bodySmall),
             Text(
               username,
               style: context.textTheme.headlineSmall!.copyWith(

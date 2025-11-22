@@ -1,5 +1,3 @@
-import '../languages/local_keys.g.dart';
-
 enum Payment {
   cash,
   visa;
@@ -16,9 +14,9 @@ enum Payment {
   String get title {
     switch (this) {
       case Payment.cash:
-        return LocaleKeys.cash;
+        return 'Cash';
       case Payment.visa:
-        return LocaleKeys.visa;
+        return 'Visa';
     }
   }
 

@@ -3,6 +3,7 @@ import 'package:courier_app/core/helpers/base_extensions/context/theme_extension
 import 'package:courier_app/features/auth/data/repos/auth_repo.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -69,7 +70,7 @@ class DeliveryBottomSheet extends StatelessWidget {
                   child: Center(
                     child: Text(
                       _initials(username),
-                         style: context.textTheme.displayMedium?.copyWith(
+                      style: context.textTheme.displayMedium?.copyWith(
                         color: context.colorScheme.primaryFixed,
                       ),
                     ),
@@ -83,15 +84,14 @@ class DeliveryBottomSheet extends StatelessWidget {
                     children: [
                       Text(
                         username,
-                         style: context.textTheme.titleMedium?.copyWith(
+                        style: context.textTheme.titleMedium?.copyWith(
                           color: context.colorScheme.onPrimary,
                         ),
                       ),
                       SizedBox(height: 4.h),
                       Text(
                         user!.totalDeliveries.toString(),
-                   style: context.textTheme.bodyMedium,
-
+                        style: context.textTheme.bodyMedium,
                       ),
                       SizedBox(height: 4.h),
 
@@ -122,7 +122,7 @@ class DeliveryBottomSheet extends StatelessWidget {
                           SizedBox(width: 6.w),
                           Text(
                             user.rating!.toStringAsFixed(1),
-                               style: context.textTheme.bodySmall!.copyWith(
+                            style: context.textTheme.bodySmall!.copyWith(
                               color: const Color(0xFFFFC107),
                             ),
                           ),
@@ -155,7 +155,7 @@ class DeliveryBottomSheet extends StatelessWidget {
                   ),
                   children: [
                     TextSpan(
-                      text: 'Receipient: ',
+                      text: 'package.recipient'.tr(),
                       // style: context.textTheme.labelSmall!.copyWith(
                       //   color: context.colorScheme.secondaryFixed,
                       // ),
@@ -166,7 +166,7 @@ class DeliveryBottomSheet extends StatelessWidget {
                     ),
                     TextSpan(
                       text: packageEntity.recipientInfo.phone,
-                     style: context.textTheme.labelSmall!.copyWith(
+                      style: context.textTheme.labelSmall!.copyWith(
                         color: context.colorScheme.secondary,
                       ),
                     ),
@@ -177,7 +177,7 @@ class DeliveryBottomSheet extends StatelessWidget {
             SizedBox(height: 10.h),
 
             AppTextButton(
-              buttonText: 'Start Delivery',
+              buttonText: 'map.start_delivery'.tr(),
               onPressed: () {},
               buttonHeight: 40.h,
             ),

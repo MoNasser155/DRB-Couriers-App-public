@@ -4,6 +4,7 @@ import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -51,7 +52,7 @@ class PackageIdDetailsSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Package ID',
+                'packages.package_id'.tr(),
                 style: context.textTheme.bodyMedium?.copyWith(
                   color: context.colorScheme.secondaryFixed,
                 ),
@@ -88,7 +89,7 @@ class PackageIdDetailsSection extends StatelessWidget {
                     ),
                     4.w.boxW,
                     Text(
-                      'fragile',
+                      'packages.fragile'.tr(),
                       style: context.textTheme.bodyMedium?.copyWith(
                         color: Colors.white,
                       ),

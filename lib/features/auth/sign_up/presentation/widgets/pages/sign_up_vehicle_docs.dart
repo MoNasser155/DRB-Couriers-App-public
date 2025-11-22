@@ -1,4 +1,5 @@
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../core/constants/app_values.dart';
@@ -26,12 +27,12 @@ class SignUpVehicleDocs extends StatelessWidget {
               children: [
                 Center(
                   child: Text(
-                    'Vehicle Documents',
+                    'auth.vehicle_documents'.tr(),
                     style: context.textTheme.displaySmall,
                   ),
                 ),
                 CustomTextField(
-                  hint: 'palate number',
+                  hint: 'auth.palate_number'.tr(),
                   controller: cubit.palateNumberController,
                   inputType: TextInputType.name,
                   validate: (val) {
@@ -39,7 +40,7 @@ class SignUpVehicleDocs extends StatelessWidget {
                   },
                 ),
                 ExpandedDropdown<VehicleType>(
-                  hint: 'Vehicle type',
+                  hint: 'auth.vehicle_type'.tr(),
                   items: VehicleType.values,
                   itemLabelBuilder: (item) {
                     return item.name;
@@ -50,7 +51,7 @@ class SignUpVehicleDocs extends StatelessWidget {
                   selectedValue: state.vehicleType,
                 ),
                 SignUpUploadImageHolder(
-                  title: 'Upload vehicle license',
+                  title: 'auth.upload_vehicle_license'.tr(),
                   onTap: () {},
                 ),
               ],

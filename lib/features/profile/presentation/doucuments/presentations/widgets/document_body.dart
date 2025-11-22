@@ -1,5 +1,6 @@
 import 'package:courier_app/core/extensions/custom_sizedbox.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -17,19 +18,19 @@ class DocumentsBody extends StatelessWidget {
         children: [
           DocumentItem(
             icon: Assets.iconsIdCard1,
-            title: 'ID Card',
+            title: 'profile.id_card'.tr(),
             isVerified: true,
           ),
           16.h.boxH,
           DocumentItem(
             icon: Assets.iconsIdCard2,
-            title: 'Driver License',
+            title: 'profile.driver_license'.tr(),
             isVerified: false,
           ),
           16.h.boxH,
           DocumentItem(
             icon: Assets.iconsTaxDocumentIcon,
-            title: 'Tax Number',
+            title: 'profile.tax_number'.tr(),
 
             isVerified: false,
           ),

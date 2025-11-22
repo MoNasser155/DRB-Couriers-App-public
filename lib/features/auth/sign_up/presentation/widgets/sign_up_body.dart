@@ -1,6 +1,7 @@
 import 'package:courier_app/core/constants/app_values.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'sections/sign_up_info_section.dart';
@@ -21,9 +22,12 @@ class SignUpBody extends StatelessWidget {
               spacing: AppSpacing.v6,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Sign Up', style: context.textTheme.displayMedium),
                 Text(
-                  'Please input your information',
+                  'auth.sign_up'.tr(),
+                  style: context.textTheme.displayMedium,
+                ),
+                Text(
+                  'auth.please_input_info'.tr(),
                   style: context.textTheme.titleSmall!.copyWith(
                     fontSize: 12.sp,
                   ),

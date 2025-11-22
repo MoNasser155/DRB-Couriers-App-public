@@ -1,5 +1,6 @@
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../../core/constants/app_assets.dart';
@@ -19,19 +20,19 @@ class EditDocumentBody extends StatelessWidget {
         children: [
           verticalSpace(0),
           Text(
-            'Make sure the entire ID and all the details are VISIBLE',
+            'profile.document_visible_instruction'.tr(),
             style: context.textTheme.labelMedium!.copyWith(
               color: context.colorScheme.onPrimary,
             ),
           ),
           Text(
-            'Take a Photo',
+            'profile.take_photo'.tr(),
             style: context.textTheme.labelMedium!.copyWith(
               color: context.colorScheme.onPrimary,
             ),
           ),
           Text(
-            'Upload a Photo',
+            'profile.upload_photo'.tr(),
             style: context.textTheme.labelMedium!.copyWith(
               color: context.colorScheme.onPrimary,
             ),
@@ -41,7 +42,10 @@ class EditDocumentBody extends StatelessWidget {
           Center(child: SvgPicture.asset(Assets.imagesIdCard)),
           verticalSpace(70),
           Center(
-            child: AppTextButton(onPressed: () {}, buttonText: 'Take Photo'),
+            child: AppTextButton(
+              onPressed: () {},
+              buttonText: 'profile.take_photo_button'.tr(),
+            ),
           ),
         ],
       ),

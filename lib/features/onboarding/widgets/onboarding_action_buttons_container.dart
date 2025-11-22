@@ -5,6 +5,7 @@ import 'package:courier_app/core/helpers/base_extensions/context/theme_extension
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/widgets/app_text_button.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -25,7 +26,7 @@ class OnboardingActionButtonsContainer extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Welcome to DRB Couriers App',
+            'onboarding.welcome_title'.tr(),
             style: context.textTheme.displayLarge,
           ),
           const Spacer(),
@@ -34,7 +35,7 @@ class OnboardingActionButtonsContainer extends StatelessWidget {
             children: [
               Expanded(
                 child: AppTextButton(
-                  buttonText: 'Sign In',
+                  buttonText: 'onboarding.sign_in'.tr(),
                   onPressed: () {
                     context.pushReplacementNamed(Routes.loginScreen);
                   },
@@ -43,7 +44,7 @@ class OnboardingActionButtonsContainer extends StatelessWidget {
               Expanded(
                 child: AppTextButton(
                   backgroundColor: AppColors.white,
-                  buttonText: 'Register',
+                  buttonText: 'onboarding.register'.tr(),
                   textColor: AppColors.primaryColor,
                   onPressed: () {
                     Navigator.pushReplacementNamed(

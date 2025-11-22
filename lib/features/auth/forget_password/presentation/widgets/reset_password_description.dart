@@ -1,4 +1,5 @@
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ResetPasswordDescription extends StatelessWidget {
@@ -7,7 +8,7 @@ class ResetPasswordDescription extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      'Enter your Email and we\'ll send you a reset password link',
+      'auth.enter_email_message'.tr(),
       style: context.textTheme.bodyMedium,
     );
   }
