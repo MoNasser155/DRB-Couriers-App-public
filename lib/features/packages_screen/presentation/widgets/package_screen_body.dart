@@ -3,6 +3,7 @@ import 'package:courier_app/core/helpers/base_extensions/context/theme_extension
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/features/packages_screen/presentation/cubits/get_all_packages_cubit/get_all_packages_cubit.dart';
 import 'package:courier_app/features/packages_screen/presentation/widgets/package_card.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -32,7 +33,9 @@ class _PackageScreenBodyState extends State<PackageScreenBody> {
                   final packages = state.packages;
 
                   if (packages.isEmpty) {
-                    return const Center(child: Text("No packages found"));
+                    return Center(
+                      child: Text('packages.no_packages_found'.tr()),
+                    );
                   }
 
                   return ListView.separated(

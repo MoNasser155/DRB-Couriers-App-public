@@ -3,6 +3,7 @@ import 'package:courier_app/core/helpers/base_extensions/context/theme_extension
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -15,11 +16,11 @@ class LocationDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dropOffAddress =
-        packageEntity.dropOffLocation['address'] ?? 'No Address';
+        packageEntity.dropOffLocation['address'] ?? 'packages.no_address'.tr();
     final dropOffCity = packageEntity.dropOffLocation['city'] ?? '';
 
     final pickUpAddress =
-        packageEntity.pickupLocation['address'] ?? 'No Address';
+        packageEntity.pickupLocation['address'] ?? 'packages.no_address'.tr();
     final pickUpCity = packageEntity.pickupLocation['city'] ?? '';
 
     return Expanded(
@@ -31,7 +32,7 @@ class LocationDetails extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Pickup Location',
+                'packages.pickup_location'.tr(),
                 style: context.textTheme.titleMedium!.copyWith(
                   color: context.colorScheme.onPrimary,
                 ),
@@ -46,7 +47,7 @@ class LocationDetails extends StatelessWidget {
                   );
                 },
                 child: Text(
-                  'View on map',
+                  'packages.view_on_map'.tr(),
                   style: context.textTheme.bodyMedium!.copyWith(
                     color: AppColors.primaryColor,
                     decoration: TextDecoration.underline,
@@ -59,11 +60,11 @@ class LocationDetails extends StatelessWidget {
           8.h.boxH,
           Text(
             "$pickUpAddress, $pickUpCity",
-            style: context.textTheme.bodyMedium
+            style: context.textTheme.bodyMedium,
           ),
           verticalSpace(12),
           Text(
-            'Delivery Location',
+            'packages.delivery_location'.tr(),
             style: context.textTheme.titleMedium!.copyWith(
               color: context.colorScheme.onPrimary,
             ),
@@ -71,7 +72,7 @@ class LocationDetails extends StatelessWidget {
           8.h.boxH,
           Text(
             "$dropOffAddress, $dropOffCity",
-            style: context.textTheme.bodyMedium
+            style: context.textTheme.bodyMedium,
           ),
         ],
       ),

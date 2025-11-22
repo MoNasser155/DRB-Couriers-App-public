@@ -6,6 +6,7 @@ import 'package:courier_app/core/routing/routes.dart';
 import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/features/packages_screen/data/entities/package_entity.dart';
 import 'package:courier_app/features/packages_screen/presentation/cubits/delete_package_cubit/delete_package_cubit.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,7 +26,7 @@ class PackageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dropOffAddress =
-        packageEntity.dropOffLocation['address'] ?? 'No Address';
+        packageEntity.dropOffLocation['address'] ?? 'packages.no_address'.tr();
     final dropOffCity = packageEntity.dropOffLocation['city'] ?? '';
 
     return Padding(
@@ -45,7 +46,7 @@ class PackageCard extends StatelessWidget {
                 Text(
                   packageEntity.packageContent.isNotEmpty
                       ? packageEntity.packageContent
-                      : "No Item",
+                      : 'packages.no_item'.tr(),
                   style: context.textTheme.titleSmall!.copyWith(
                     color: context.colorScheme.onPrimaryFixed,
                   ),
@@ -61,7 +62,7 @@ class PackageCard extends StatelessWidget {
             ),
 
             Text(
-              "Recipient: ${packageEntity.recipientInfo.name}",
+              "${'packages.recipient'.tr()}: ${packageEntity.recipientInfo.name}",
               style: context.textTheme.bodySmall,
             ),
             8.h.boxH,
@@ -100,7 +101,7 @@ class PackageCard extends StatelessWidget {
                         ),
                         4.w.boxW,
                         Text(
-                          'Drop off',
+                          'packages.drop_off'.tr(),
                           style: context.textTheme.labelSmall!.copyWith(
                             color: context.colorScheme.secondaryFixed,
                           ),
@@ -140,7 +141,7 @@ class PackageCard extends StatelessWidget {
                         return Center(child: CircularProgressIndicator());
                       }
                       return AppTextButton(
-                        buttonText: "Reject",
+                        buttonText: 'packages.reject'.tr(),
                         onPressed: () {
                           context.read<DeletePackageCubit>().deletePackage(
                             packageEntity.packageId,
@@ -155,7 +156,7 @@ class PackageCard extends StatelessWidget {
                 ),
                 Expanded(
                   child: AppTextButton(
-                    buttonText: "Accept",
+                    buttonText: 'packages.accept'.tr(),
                     onPressed: () {
                       Navigator.pushNamed(
                         context,

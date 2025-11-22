@@ -243,7 +243,41 @@
     "add_payment_method": "Add Payment Method",
     "transaction_history": "Transaction History",
     "view_all_translations":  "View All Translations"
-
+  },
+  "packages": {
+    "no_packages_found": "No packages found",
+    "no_item": "No Item",
+    "no_address": "No Address",
+    "recipient": "Recipient",
+    "drop_off": "Drop off",
+    "reject": "Reject",
+    "accept": "Accept",
+    "package_request": "Package Request",
+    "what_you_are_sending": "What you are sending",
+    "receipient": "Receipient",
+    "receipient_contact_number": "Receipient contact number",
+    "payment": "Payment",
+    "fee": "Fee :",
+    "pickup_location": "Pickup Location",
+    "delivery_location": "Delivery Location",
+    "view_on_map": "View on map",
+    "pickup_images": "Pickup image(s)",
+    "package_id": "Package ID",
+    "fragile": "fragile",
+    "package_information": "Package information",
+    "content": "content",
+    "size": "size",
+    "weight": "weight",
+    "receiver_information": "Receiver information",
+    "name": "Name",
+    "phone": "Phone",
+    "delivery_route": "Delivery route",
+    "pick_up_location": "Pick up location",
+    "drop_off_location": "Drop off location",
+    "payment_information": "Payment information",
+    "payment_method": "Payment Method",
+    "price": "Price",
+    "payment_status": "Payment Status"
   }
 
 }
