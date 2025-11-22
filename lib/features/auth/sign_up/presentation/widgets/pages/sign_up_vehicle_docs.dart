@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../core/constants/app_values.dart';
 import '../../../../../../core/enums/vehicle_type.dart';
+import '../../../../../../core/helpers/helper_methods/spacing.dart';
 import '../../../../../../core/helpers/helper_methods/validators.dart';
 import '../../../../../../core/widgets/custom_text_field.dart';
 import '../../../../../../core/widgets/expanded_drop_down.dart';
@@ -22,8 +23,10 @@ class SignUpVehicleDocs extends StatelessWidget {
           final cubit = SignUpCubit.get(context);
           return Form(
             key: cubit.vehicleDocsFormKey,
-            child: Column(
-              spacing: AppSpacing.v8,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(
+                parent: BouncingScrollPhysics(),
+              ),
               children: [
                 Center(
                   child: Text(
@@ -31,6 +34,7 @@ class SignUpVehicleDocs extends StatelessWidget {
                     style: context.textTheme.displaySmall,
                   ),
                 ),
+                verticalSpace(AppSpacing.v8),
                 CustomTextField(
                   hint: 'auth.palate_number'.tr(),
                   controller: cubit.palateNumberController,
@@ -39,6 +43,7 @@ class SignUpVehicleDocs extends StatelessWidget {
                     return Validators.validateEmpty(val);
                   },
                 ),
+                verticalSpace(AppSpacing.v8),
                 ExpandedDropdown<VehicleType>(
                   hint: 'auth.vehicle_type'.tr(),
                   items: VehicleType.values,
@@ -50,10 +55,12 @@ class SignUpVehicleDocs extends StatelessWidget {
                   },
                   selectedValue: state.vehicleType,
                 ),
+                verticalSpace(AppSpacing.v8),
                 SignUpUploadImageHolder(
                   title: 'auth.upload_vehicle_license'.tr(),
                   onTap: () {},
                 ),
+                verticalSpace(100),
               ],
             ),
           );

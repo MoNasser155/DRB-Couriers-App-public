@@ -1,4 +1,5 @@
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,8 +25,10 @@ class SignUpPersonalDocs extends StatelessWidget {
           final cubit = SignUpCubit.get(context);
           return Form(
             key: cubit.personalDocsFormKey,
-            child: Column(
-              spacing: AppSpacing.v8,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(
+                parent: BouncingScrollPhysics(),
+              ),
               children: [
                 Center(
                   child: Text(
@@ -33,6 +36,7 @@ class SignUpPersonalDocs extends StatelessWidget {
                     style: context.textTheme.displaySmall,
                   ),
                 ),
+                verticalSpace(AppSpacing.v8),
                 CustomTextField(
                   hint: 'auth.national_id'.tr(),
                   inputType: TextInputType.phone,
@@ -41,6 +45,7 @@ class SignUpPersonalDocs extends StatelessWidget {
                     return Validators.validateNationalID(val);
                   },
                 ),
+                verticalSpace(AppSpacing.v8),
                 CustomTextField(
                   hint: 'auth.license_number'.tr(),
                   inputType: TextInputType.name,
@@ -49,15 +54,19 @@ class SignUpPersonalDocs extends StatelessWidget {
                     return Validators.validateEmpty(val);
                   },
                 ),
+                verticalSpace(AppSpacing.v8),
                 SignUpUploadImageHolder(
                   title: 'auth.upload_national_id'.tr(),
                   onTap: () {},
                 ),
+                verticalSpace(AppSpacing.v8),
                 SignUpUploadImageHolder(
                   title: 'auth.upload_license_paper'.tr(),
                   onTap: () {},
                 ),
+                verticalSpace(AppSpacing.v8),
                 TermsCondCheckBox(),
+                verticalSpace(120),
               ],
             ),
           );
