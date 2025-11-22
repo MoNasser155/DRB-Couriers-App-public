@@ -5,6 +5,7 @@ import 'package:courier_app/core/widgets/custom_list_tile.dart';
 import 'package:courier_app/core/widgets/section_title.dart';
 import 'package:courier_app/features/payment/presentation/widgets/payment_method_card.dart';
 import 'package:courier_app/features/payment/presentation/widgets/payment_option_title.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/widgets/custom_switsh_button.dart';
@@ -29,13 +30,13 @@ class _PaymentBodyState extends State<PaymentBody> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             12.h.boxH,
-            SectionTitle(title: 'Saved methods'),
+            SectionTitle(title: 'profile.saved_methods'.tr()),
             12.h.boxH,
 
             PaymentMethodCard(
               icon: Icons.credit_card,
-              title: 'Visa **** 4242',
-              subtitle: 'Expires 08/26',
+              title: 'profile.visa_card'.tr(),
+              subtitle: 'profile.visa_expires'.tr(),
               selected: selectedPaymentIndex == 0,
               onTap: () {
                 setState(() => selectedPaymentIndex = 0);
@@ -45,8 +46,8 @@ class _PaymentBodyState extends State<PaymentBody> {
 
             PaymentMethodCard(
               icon: Icons.credit_card,
-              title: 'Mastercard **** 9341',
-              subtitle: 'Expires 05/25',
+              title: 'profile.mastercard'.tr(),
+              subtitle: 'profile.mastercard_expires'.tr(),
               selected: selectedPaymentIndex == 1,
               onTap: () {
                 setState(() => selectedPaymentIndex = 1);
@@ -58,13 +59,13 @@ class _PaymentBodyState extends State<PaymentBody> {
 
             24.h.boxH,
 
-            SectionTitle(title: 'Other options'),
+            SectionTitle(title: 'profile.other_options'.tr()),
             12.h.boxH,
 
             PaymentOptionTile(
               icon: Icons.account_balance_wallet,
-              title: 'Cash',
-              subtitle: 'Pay with cash on delivery',
+              title: 'profile.cash'.tr(),
+              subtitle: 'profile.cash_subtitle'.tr(),
               onTap: () {
                 setState(() => selectedPaymentIndex = 2);
               },
@@ -72,26 +73,26 @@ class _PaymentBodyState extends State<PaymentBody> {
 
             PaymentOptionTile(
               icon: Icons.payment,
-              title: 'PayPal',
-              subtitle: 'Connect your PayPal account',
+              title: 'profile.paypal'.tr(),
+              subtitle: 'profile.paypal_subtitle'.tr(),
               onTap: () {},
             ),
 
             PaymentOptionTile(
               icon: Icons.account_balance,
-              title: 'Bank Transfer',
-              subtitle: 'Direct bank transfer',
+              title: 'profile.bank_transfer'.tr(),
+              subtitle: 'profile.bank_transfer_subtitle'.tr(),
               onTap: () {},
             ),
 
             24.h.boxH,
 
-            SectionTitle(title: 'More Examples'),
+            SectionTitle(title: 'profile.more_examples'.tr()),
             12.h.boxH,
             CustomListTile(
               icon: Icons.wallet,
-              title: 'Digital Wallet',
-              subtitle: 'Apple Pay, Google Pay',
+              title: 'profile.digital_wallet'.tr(),
+              subtitle: 'profile.digital_wallet_subtitle'.tr(),
               backgroundColor: context.secondaryContainer,
               onTap: () {},
             ),
@@ -99,8 +100,8 @@ class _PaymentBodyState extends State<PaymentBody> {
             12.h.boxH,
             CustomListTile(
               icon: Icons.local_atm,
-              title: 'Cash on Delivery',
-              subtitle: 'Preferred by 60% of users',
+              title: 'profile.cash_on_delivery'.tr(),
+              subtitle: 'profile.cash_on_delivery_subtitle'.tr(),
               iconColor: context.colorScheme.secondary,
               iconBackgroundColor: context.secondaryContainer,
               showBorder: true,
@@ -111,8 +112,8 @@ class _PaymentBodyState extends State<PaymentBody> {
             12.h.boxH,
             CustomListTile(
               icon: Icons.credit_card_outlined,
-              title: 'Set as default',
-              subtitle: 'Use this for all future payments',
+              title: 'profile.set_as_default'.tr(),
+              subtitle: 'profile.set_as_default_subtitle'.tr(),
               showArrow: false,
               trailing: CustomSwitchButton(value: true),
             ),
@@ -121,7 +122,7 @@ class _PaymentBodyState extends State<PaymentBody> {
 
             CustomListTile(
               icon: Icons.security,
-              title: 'Payment Security',
+              title: 'profile.payment_security'.tr(),
               subtitle: 'Manage security settings',
               iconColor: context.colorScheme.secondary,
               backgroundColor: context.secondaryContainer,

@@ -1,3 +1,5 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 
@@ -33,9 +35,16 @@ class SettingsCubit extends Cubit<SettingsState> {
         }
       },
       (_) {
-        emit(SettingsAccountDeleted(message: 'Account deleted successfully'));
+        emit(
+          SettingsAccountDeleted(
+            message: 'profile.account_deleted_successfully'.tr(),
+          ),
+        );
         if (context.mounted) {
-          showSuccessSnackBar(context, 'Account deleted successfully');
+          showSuccessSnackBar(
+            context,
+            'profile.account_deleted_successfully'.tr(),
+          );
           context.pushNamedAndRemoveUntil(
             Routes.loginScreen,
             predicate: (_) => false,
@@ -48,11 +57,10 @@ class SettingsCubit extends Cubit<SettingsState> {
   Future<bool?> _showDeleteConfirmationDialog(BuildContext context) async {
     return CustomDialog.show(
       context: context,
-      title: 'Delete Account',
-      message:
-          'Are you sure you want to delete your account? This action cannot be undone and all your data will be permanently deleted.',
-      confirmText: 'Delete',
-      cancelText: 'Cancel',
+      title: 'profile.delete_account_title'.tr(),
+      message: 'profile.delete_account_message'.tr(),
+      confirmText: 'profile.delete_button'.tr(),
+      cancelText: 'profile.cancel'.tr(),
       isDanger: true,
       icon: Icons.delete_forever_rounded,
     );

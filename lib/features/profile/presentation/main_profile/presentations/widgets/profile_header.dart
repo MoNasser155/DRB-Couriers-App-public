@@ -1,4 +1,5 @@
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../core/extensions/custom_sizedbox.dart';
@@ -21,14 +22,14 @@ class ProfileHeader extends StatelessWidget {
         ProfileAvatar(firstName: firstName, lastName: lastName),
         12.h.boxH,
         Text(
-          user.username ?? 'Guest Courier',
+          user.username ?? 'profile.guest_courier'.tr(),
           style: context.textTheme.headlineLarge!.copyWith(
             color: context.colorScheme.secondary,
           ),
         ),
         5.h.boxH,
         Text(
-          user.email ?? 'No email available',
+          user.email ?? 'profile.no_email_available'.tr(),
           style: context.textTheme.titleMedium!.copyWith(
             color: context.colorScheme.secondaryFixed,
           ),

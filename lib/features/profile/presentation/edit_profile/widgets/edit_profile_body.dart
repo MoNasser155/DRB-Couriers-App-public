@@ -32,6 +32,7 @@ class EditProfileBody extends StatelessWidget {
               key: cubit.formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   EditProfileAvatar(
                     firstName: cubit.firstNameController.text,

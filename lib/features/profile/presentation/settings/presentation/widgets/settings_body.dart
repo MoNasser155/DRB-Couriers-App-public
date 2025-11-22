@@ -72,12 +72,26 @@ class SettingsBody extends StatelessWidget {
                   ),
                   CustomListTile(
                     icon: Icons.language_outlined,
-                    title: 'profile.arabic_language'.tr(),
-                    subtitle: 'profile.arabic_language_subtitle'.tr(),
+                    title:
+                        context.locale.languageCode == 'ar'
+                            ? 'profile.english_language'.tr()
+                            : 'profile.arabic_language'.tr(),
+                    subtitle:
+                        context.locale.languageCode == 'ar'
+                            ? 'profile.english_language_subtitle'.tr()
+                            : 'profile.arabic_language_subtitle'.tr(),
                     showArrow: false,
                     trailing: CustomSwitchButton(
-                      value: false,
-                      onChanged: (value) {},
+                      value: context.locale.languageCode == 'ar',
+                      onChanged: (value) async {
+                        if (value) {
+                          // Switch to Arabic
+                          await context.setLocale(const Locale('ar'));
+                        } else {
+                          // Switch to English
+                          await context.setLocale(const Locale('en'));
+                        }
+                      },
                     ),
                   ),
                   15.h.boxH,

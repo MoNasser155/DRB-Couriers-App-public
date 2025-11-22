@@ -15,16 +15,13 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Text(
-        title,
-        style:
-            textStyle ??
-            context.textTheme.headlineMedium!.copyWith(
-              color: color ?? context.colorScheme.secondary,
-            ),
-      ),
+    return Text(
+      title,
+      style:
+          textStyle ??
+          context.textTheme.headlineMedium!.copyWith(
+            color: color ?? context.colorScheme.secondary,
+          ),
     );
   }
 }
