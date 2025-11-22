@@ -3,6 +3,7 @@ import 'package:courier_app/features/earnings_and_performance/data/models/review
 
 abstract class EarningsRepository {
   Future<EarningsSummaryModel> fetchEarningsSummary(
+    String courierId,
     DateTime startDate,
     DateTime endDate,
   );

@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:developer' as dev;
-import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:courier_app/core/constants/app_collections.dart';
@@ -15,75 +14,146 @@ class EarningsRepositoryImpl implements EarningsRepository {
 
   @override
   Future<EarningsSummaryModel> fetchEarningsSummary(
+    String courierId,
     DateTime startDate,
     DateTime endDate,
   ) async {
-    // simulate network delay
-    await Future.delayed(const Duration(milliseconds: 300));
-
-    final weekIndex = _weekIndex(startDate);
-    final rnd = Random(weekIndex);
-
-    final balance = 200 + rnd.nextDouble() * 1200 + (weekIndex % 5) * 10;
-    final deliveries = 10 + rnd.nextInt(50) + (weekIndex % 7);
-    final totalMinutes = 30 * 60 + rnd.nextInt(5) * 60 + (weekIndex % 60);
-
-    final nextPayout = DateTime(endDate.year, endDate.month, endDate.day + 3);
-
-    // Generate daily earnings data
-    final dailyEarnings = _generateDailyEarnings(startDate, endDate, rnd);
-
-    return EarningsSummaryModel(
-      currentBalance: double.parse(balance.toStringAsFixed(2)),
-      currency: 'USD',
-      asAtDate: _formatAsAtDate(endDate),
-      startDate: startDate,
-      endDate: endDate,
-      nextPayoutDate: nextPayout,
-      totalMinutes: totalMinutes,
-      deliveries: deliveries,
-      dailyEarnings: dailyEarnings,
-    );
-  }
-
-  int _weekIndex(DateTime date) {
-    final epoch = DateTime(1970);
-    final days = date.difference(epoch).inDays;
-    return (days / 7).floor();
-  }
-
-  List<DailyEarnings> _generateDailyEarnings(
-    DateTime startDate,
-    DateTime endDate,
-    Random rnd,
-  ) {
-    final dailyList = <DailyEarnings>[];
-    var currentDate = startDate;
-
-    while (currentDate.isBefore(endDate) ||
-        currentDate.isAtSameMomentAs(endDate)) {
-      // Generate varying amounts for each day
-      final dayOfWeek = currentDate.weekday;
-      final baseAmount = 50.0 + rnd.nextDouble() * 150;
-
-      // Friday and Saturday typically have higher earnings
-      final multiplier = (dayOfWeek == 5 || dayOfWeek == 6) ? 1.5 : 1.0;
-      final amount = baseAmount * multiplier;
-
-      final dayDeliveries = 3 + rnd.nextInt(8);
-
-      dailyList.add(
-        DailyEarnings(
-          date: currentDate,
-          amount: double.parse(amount.toStringAsFixed(2)),
-          deliveries: dayDeliveries,
-        ),
+    try {
+      dev.log(
+        'Fetching earnings summary for courier: $courierId from $startDate to $endDate',
       );
 
-      currentDate = currentDate.add(const Duration(days: 1));
-    }
+      // Fetch completed packages for the courier within the date range
+      final packagesQuery =
+          await _firestore
+              .collection(AppCollections.packages)
+              .where('courier_id', isEqualTo: courierId)
+              .where('status', isEqualTo: 'completed')
+              .get();
 
-    return dailyList;
+      // Filter packages by date range and calculate earnings
+      double totalBalance = 0.0;
+      int totalDeliveries = 0;
+      final dailyEarningsMap = <DateTime, DailyEarnings>{};
+
+      for (final packageDoc in packagesQuery.docs) {
+        final packageData = packageDoc.data();
+        final createdAtStr = packageData['created_at'] as String?;
+
+        if (createdAtStr == null) continue;
+
+        DateTime? packageDate;
+        try {
+          // Try to parse the date
+          packageDate = DateTime.parse(createdAtStr);
+        } catch (e) {
+          dev.log('Error parsing date: $createdAtStr', error: e);
+          continue;
+        }
+
+        // Check if package is within date range
+        if (packageDate.isBefore(startDate) || packageDate.isAfter(endDate)) {
+          continue;
+        }
+
+        // Calculate price
+        final price = _parsePrice(
+          packageData['price'] ?? packageData['prices'],
+        );
+        totalBalance += price;
+        totalDeliveries++;
+
+        // Group by date for daily earnings
+        final dateKey = DateTime(
+          packageDate.year,
+          packageDate.month,
+          packageDate.day,
+        );
+        if (dailyEarningsMap.containsKey(dateKey)) {
+          final existing = dailyEarningsMap[dateKey]!;
+          dailyEarningsMap[dateKey] = DailyEarnings(
+            date: existing.date,
+            amount: existing.amount + price,
+            deliveries: existing.deliveries + 1,
+          );
+        } else {
+          dailyEarningsMap[dateKey] = DailyEarnings(
+            date: dateKey,
+            amount: price,
+            deliveries: 1,
+          );
+        }
+      }
+
+      // Convert daily earnings map to list and fill in missing days
+      final dailyEarnings = <DailyEarnings>[];
+      var currentDate = DateTime(
+        startDate.year,
+        startDate.month,
+        startDate.day,
+      );
+      final endDateOnly = DateTime(endDate.year, endDate.month, endDate.day);
+
+      while (currentDate.isBefore(endDateOnly) ||
+          currentDate.isAtSameMomentAs(endDateOnly)) {
+        if (dailyEarningsMap.containsKey(currentDate)) {
+          final earnings = dailyEarningsMap[currentDate]!;
+          dailyEarnings.add(
+            DailyEarnings(
+              date: earnings.date,
+              amount: double.parse(earnings.amount.toStringAsFixed(2)),
+              deliveries: earnings.deliveries,
+            ),
+          );
+        } else {
+          // Add zero earnings for days with no deliveries
+          dailyEarnings.add(
+            DailyEarnings(date: currentDate, amount: 0.0, deliveries: 0),
+          );
+        }
+        currentDate = currentDate.add(const Duration(days: 1));
+      }
+
+      // Calculate total minutes (estimate: average 30 minutes per delivery)
+      final totalMinutes = totalDeliveries * 30;
+
+      // Calculate next payout date (3 days after end date)
+      final nextPayout = DateTime(endDate.year, endDate.month, endDate.day + 3);
+
+      dev.log(
+        'Earnings summary: balance=${totalBalance.toStringAsFixed(2)}, deliveries=$totalDeliveries',
+      );
+
+      return EarningsSummaryModel(
+        currentBalance: double.parse(totalBalance.toStringAsFixed(2)),
+        currency: 'USD',
+        asAtDate: _formatAsAtDate(endDate),
+        startDate: startDate,
+        endDate: endDate,
+        nextPayoutDate: nextPayout,
+        totalMinutes: totalMinutes,
+        deliveries: totalDeliveries,
+        dailyEarnings: dailyEarnings,
+      );
+    } catch (e, stackTrace) {
+      dev.log(
+        'Error fetching earnings summary: $e',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      // Return empty summary on error
+      return EarningsSummaryModel(
+        currentBalance: 0.0,
+        currency: 'USD',
+        asAtDate: _formatAsAtDate(endDate),
+        startDate: startDate,
+        endDate: endDate,
+        nextPayoutDate: DateTime(endDate.year, endDate.month, endDate.day + 3),
+        totalMinutes: 0,
+        deliveries: 0,
+        dailyEarnings: [],
+      );
+    }
   }
 
   String _formatAsAtDate(DateTime date) {
@@ -270,7 +340,9 @@ class EarningsRepositoryImpl implements EarningsRepository {
 
       for (final packageDoc in packagesQuery.docs) {
         final packageData = packageDoc.data();
-        final price = _parsePrice(packageData['prices']);
+        final price = _parsePrice(
+          packageData['price'] ?? packageData['prices'],
+        );
         totalEarnings += price;
       }
 
@@ -287,5 +359,232 @@ class EarningsRepositoryImpl implements EarningsRepository {
       return double.tryParse(price) ?? 0.0;
     }
     return 0.0;
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> addTestPackages(String courierId) async {
+    try {
+      dev.log('Adding 5 test packages for courier: $courierId');
+      final now = DateTime.now();
+      const testUserId = 'test_user_123';
+
+      final packages = [
+        {
+          'package_id': 'pkg_${DateTime.now().millisecondsSinceEpoch}_001',
+          'user_id': testUserId,
+          'courier_id': courierId,
+          'delivery_type': 'standard',
+          'status': 'completed',
+          'pickup_location': {
+            'latitude': 40.7128,
+            'longitude': -74.0060,
+            'address': '123 Main St, New York, NY',
+          },
+          'drop_off_location': {
+            'latitude': 40.7580,
+            'longitude': -73.9855,
+            'address': '456 Broadway, New York, NY',
+          },
+          'package_details': {
+            'is_fragile': false,
+            'size': 'medium',
+            'weight': '2.5kg',
+            'package_content': 'Electronics',
+          },
+          'payment': {
+            'payment_method': 'credit_card',
+            'payment_id': 'pay_001',
+            'payment_status': 'paid',
+          },
+          'price': 25.50,
+          'notes': 'Handle with care',
+          'created_at': now.subtract(const Duration(days: 5)).toIso8601String(),
+          'delivered_at':
+              now.subtract(const Duration(days: 5, hours: 2)).toIso8601String(),
+          'recipient_info': {
+            'name': 'John Doe',
+            'phone': '+1234567890',
+            'address': '456 Broadway, New York, NY',
+          },
+        },
+        {
+          'package_id': 'pkg_${DateTime.now().millisecondsSinceEpoch}_002',
+          'user_id': testUserId,
+          'courier_id': courierId,
+          'delivery_type': 'express',
+          'status': 'completed',
+          'pickup_location': {
+            'latitude': 40.7505,
+            'longitude': -73.9934,
+            'address': '789 Park Ave, New York, NY',
+          },
+          'drop_off_location': {
+            'latitude': 40.7614,
+            'longitude': -73.9776,
+            'address': '321 Central Park, New York, NY',
+          },
+          'package_details': {
+            'is_fragile': true,
+            'size': 'small',
+            'weight': '1.0kg',
+            'package_content': 'Glass items',
+          },
+          'payment': {
+            'payment_method': 'cash',
+            'payment_id': 'pay_002',
+            'payment_status': 'paid',
+          },
+          'price': 35.75,
+          'notes': 'Fragile - handle carefully',
+          'created_at': now.subtract(const Duration(days: 4)).toIso8601String(),
+          'delivered_at':
+              now.subtract(const Duration(days: 4, hours: 1)).toIso8601String(),
+          'recipient_info': {
+            'name': 'Jane Smith',
+            'phone': '+1234567891',
+            'address': '321 Central Park, New York, NY',
+          },
+        },
+        {
+          'package_id': 'pkg_${DateTime.now().millisecondsSinceEpoch}_003',
+          'user_id': testUserId,
+          'courier_id': courierId,
+          'delivery_type': 'standard',
+          'status': 'completed',
+          'pickup_location': {
+            'latitude': 40.7282,
+            'longitude': -73.9942,
+            'address': '555 5th Ave, New York, NY',
+          },
+          'drop_off_location': {
+            'latitude': 40.7489,
+            'longitude': -73.9680,
+            'address': '888 Lexington Ave, New York, NY',
+          },
+          'package_details': {
+            'is_fragile': false,
+            'size': 'large',
+            'weight': '5.0kg',
+            'package_content': 'Clothing',
+          },
+          'payment': {
+            'payment_method': 'credit_card',
+            'payment_id': 'pay_003',
+            'payment_status': 'paid',
+          },
+          'price': 42.00,
+          'notes': 'Standard delivery',
+          'created_at': now.subtract(const Duration(days: 3)).toIso8601String(),
+          'delivered_at':
+              now.subtract(const Duration(days: 3, hours: 3)).toIso8601String(),
+          'recipient_info': {
+            'name': 'Bob Johnson',
+            'phone': '+1234567892',
+            'address': '888 Lexington Ave, New York, NY',
+          },
+        },
+        {
+          'package_id': 'pkg_${DateTime.now().millisecondsSinceEpoch}_004',
+          'user_id': testUserId,
+          'courier_id': courierId,
+          'delivery_type': 'express',
+          'status': 'completed',
+          'pickup_location': {
+            'latitude': 40.7589,
+            'longitude': -73.9851,
+            'address': '999 Times Square, New York, NY',
+          },
+          'drop_off_location': {
+            'latitude': 40.7505,
+            'longitude': -73.9934,
+            'address': '111 Madison Ave, New York, NY',
+          },
+          'package_details': {
+            'is_fragile': false,
+            'size': 'medium',
+            'weight': '3.0kg',
+            'package_content': 'Documents',
+          },
+          'payment': {
+            'payment_method': 'credit_card',
+            'payment_id': 'pay_004',
+            'payment_status': 'paid',
+          },
+          'price': 55.25,
+          'notes': 'Urgent delivery',
+          'created_at': now.subtract(const Duration(days: 2)).toIso8601String(),
+          'delivered_at':
+              now.subtract(const Duration(days: 2, hours: 1)).toIso8601String(),
+          'recipient_info': {
+            'name': 'Alice Williams',
+            'phone': '+1234567893',
+            'address': '111 Madison Ave, New York, NY',
+          },
+        },
+        {
+          'package_id': 'pkg_${DateTime.now().millisecondsSinceEpoch}_005',
+          'user_id': testUserId,
+          'courier_id': courierId,
+          'delivery_type': 'standard',
+          'status': 'completed',
+          'pickup_location': {
+            'latitude': 40.7145,
+            'longitude': -74.0071,
+            'address': '222 Wall St, New York, NY',
+          },
+          'drop_off_location': {
+            'latitude': 40.7282,
+            'longitude': -73.9942,
+            'address': '333 Greenwich St, New York, NY',
+          },
+          'package_details': {
+            'is_fragile': true,
+            'size': 'small',
+            'weight': '1.5kg',
+            'package_content': 'Food items',
+          },
+          'payment': {
+            'payment_method': 'cash',
+            'payment_id': 'pay_005',
+            'payment_status': 'paid',
+          },
+          'price': 18.90,
+          'notes': 'Keep refrigerated',
+          'created_at': now.subtract(const Duration(days: 1)).toIso8601String(),
+          'delivered_at':
+              now.subtract(const Duration(days: 1, hours: 2)).toIso8601String(),
+          'recipient_info': {
+            'name': 'Charlie Brown',
+            'phone': '+1234567894',
+            'address': '333 Greenwich St, New York, NY',
+          },
+        },
+      ];
+
+      final addedPackages = <Map<String, dynamic>>[];
+
+      for (final package in packages) {
+        try {
+          await _firestore
+              .collection(AppCollections.packages)
+              .doc(package['package_id'] as String)
+              .set(package);
+          addedPackages.add(package);
+          dev.log('✓ Added package: ${package['package_id']}');
+        } catch (e) {
+          dev.log('✗ Error adding package ${package['package_id']}: $e');
+        }
+      }
+
+      dev.log('Successfully added ${addedPackages.length} packages');
+      return addedPackages;
+    } catch (e, stackTrace) {
+      dev.log(
+        'Error adding test packages: $e',
+        error: e,
+        stackTrace: stackTrace,
+      );
+      return [];
+    }
   }
 }
