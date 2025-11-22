@@ -75,7 +75,7 @@ class SignUpBottomSheet extends StatelessWidget {
                       context.pushNamed(Routes.loginScreen);
                     },
                     child: Text(
-                      'auth.sign_in'.tr(),
+                      'onboarding.sign_in'.tr(),
                       style: context.textTheme.bodyMedium!.copyWith(
                         color: AppColors.primaryColor,
                       ),
