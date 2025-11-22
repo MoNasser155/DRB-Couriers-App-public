@@ -278,6 +278,17 @@
     "payment_method": "Payment Method",
     "price": "Price",
     "payment_status": "Payment Status"
+  },
+  "orders": {
+    "my_orders": "My Orders",
+    "order_marked_delivered": "Order marked as delivered successfully!",
+    "order_number": "Order #",
+    "delivered_button": "Delivered",
+    "egp": "EGP",
+    "no_active_orders": "No Active Orders",
+    "accepted_orders_appear": "Accepted orders will appear here",
+    "error_loading_orders": "Error loading orders",
+    "retry": "Retry"
   }
 
 }

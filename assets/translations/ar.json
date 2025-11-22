@@ -279,5 +279,16 @@
     "payment_method": "طريقة الدفع",
     "price": "السعر",
     "payment_status": "حالة الدفع"
+  },
+  "orders": {
+    "my_orders": "طلباتي",
+    "order_marked_delivered": "تم وضع علامة التسليم على الطلب بنجاح!",
+    "order_number": "طلب #",
+    "delivered_button": "تم التسليم",
+    "egp": "جنيه",
+    "no_active_orders": "لا توجد طلبات نشطة",
+    "accepted_orders_appear": "ستظهر الطلبات المقبولة هنا",
+    "error_loading_orders": "خطأ في تحميل الطلبات",
+    "retry": "إعادة المحاولة"
   }
 }

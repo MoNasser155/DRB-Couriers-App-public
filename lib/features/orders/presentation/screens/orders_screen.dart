@@ -6,6 +6,7 @@ import 'package:courier_app/features/orders/presentation/widgets/orders_empty_st
 import 'package:courier_app/features/orders/presentation/widgets/orders_error_state.dart';
 import 'package:courier_app/features/orders/presentation/widgets/orders_list.dart';
 import 'package:courier_app/features/orders/presentation/widgets/orders_loading_shimmer.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -17,16 +18,17 @@ class OrdersScreen extends StatelessWidget {
     return BlocProvider(
       create: (context) => OrdersCubit(OrdersRepositoryImpl()),
       child: Scaffold(
-        appBar: AppBar(title: const Text('My Orders'), leading: Container()),
+        appBar: AppBar(
+          title: Text('orders.my_orders'.tr()),
+          leading: Container(),
+        ),
         body: BlocConsumer<OrdersCubit, OrdersState>(
           listener: (context, state) {
             state.whenOrNull(
               deliverySuccess: (packageId) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: const Text(
-                      'Order marked as delivered successfully!',
-                    ),
+                    content: Text('orders.order_marked_delivered'.tr()),
                     backgroundColor: context.colorScheme.primary,
                     behavior: SnackBarBehavior.floating,
                   ),
