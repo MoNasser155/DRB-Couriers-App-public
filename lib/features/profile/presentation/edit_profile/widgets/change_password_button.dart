@@ -1,4 +1,5 @@
 import 'package:courier_app/core/widgets/app_text_button.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ChangePasswordButton extends StatelessWidget {
@@ -14,7 +15,8 @@ class ChangePasswordButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppTextButton(
-      buttonText: isLoading ? 'Changing...' : 'Change password',
+      isLoading: isLoading,
+      buttonText: 'profile.change_password'.tr(),
       onPressed: onPressed,
     );
   }

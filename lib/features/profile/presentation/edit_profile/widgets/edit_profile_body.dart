@@ -31,8 +31,7 @@ class EditProfileBody extends StatelessWidget {
             child: Form(
               key: cubit.formKey,
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   EditProfileAvatar(
                     firstName: cubit.firstNameController.text,
@@ -49,7 +48,7 @@ class EditProfileBody extends StatelessWidget {
                   verticalSpace(24),
 
                   SectionTitle(title: 'profile.personal_information'.tr()),
-                  verticalSpace(12),
+                  verticalSpace(18),
                   CustomTextField(
                     hint: 'profile.first_name'.tr(),
                     controller: cubit.firstNameController,

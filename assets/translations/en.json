@@ -238,7 +238,12 @@
     "cash_on_delivery_subtitle": "Preferred by 60% of users",
     "set_as_default": "Set as default",
     "set_as_default_subtitle": "Use this for all future payments",
-    "payment_security": "Payment Security"
+    "payment_security": "Payment Security",
+    "mange_security": "mange security settings",
+    "add_payment_method": "Add Payment Method",
+    "transaction_history": "Transaction History",
+    "view_all_translations":  "View All Translations"
+
   }
 
 }

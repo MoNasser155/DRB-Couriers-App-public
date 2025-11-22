@@ -17,46 +17,48 @@ class EditProfileAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        CircleAvatar(
-          radius: 50.r,
-          backgroundColor: AppColors.lightCyan,
-          child: Text(
-            '${firstName.isNotEmpty ? firstName[0] : ''}${lastName.isNotEmpty ? lastName[0] : ''}'
-                .toUpperCase(),
-            style: context.textTheme.displayLarge!.copyWith(
-              color: context.colorScheme.onPrimary,
-              fontWeight: FontWeight.w600,
-              fontSize: 32.sp,
+    return Center(
+      child: Stack(
+        children: [
+          CircleAvatar(
+            radius: 50.r,
+            backgroundColor: AppColors.lightCyan,
+            child: Text(
+              '${firstName.isNotEmpty ? firstName[0] : ''}${lastName.isNotEmpty ? lastName[0] : ''}'
+                  .toUpperCase(),
+              style: context.textTheme.displayLarge!.copyWith(
+                color: context.colorScheme.onPrimary,
+                fontWeight: FontWeight.w600,
+                fontSize: 32.sp,
+              ),
             ),
           ),
-        ),
-        Positioned(
-          bottom: 0,
-          right: 0,
-          child: GestureDetector(
-            onTap: onTap,
-            child: Container(
-              height: 36.h,
-              width: 36.w,
-              decoration: BoxDecoration(
-                color: AppColors.primaryColor,
-                shape: BoxShape.circle,
-                border: Border.all(
-                  width: 3,
-                  color: context.colorScheme.onPrimaryContainer,
+          Positioned(
+            bottom: 0,
+            right: 0,
+            child: GestureDetector(
+              onTap: onTap,
+              child: Container(
+                height: 36.h,
+                width: 36.w,
+                decoration: BoxDecoration(
+                  color: AppColors.primaryColor,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    width: 3,
+                    color: context.colorScheme.onPrimaryContainer,
+                  ),
+                ),
+                child: Icon(
+                  Icons.camera_alt,
+                  color: context.colorScheme.primary,
+                  size: 18.sp,
                 ),
               ),
-              child: Icon(
-                Icons.camera_alt,
-                color: context.colorScheme.primary,
-                size: 18.sp,
-              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

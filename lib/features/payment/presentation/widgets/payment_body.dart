@@ -123,7 +123,7 @@ class _PaymentBodyState extends State<PaymentBody> {
             CustomListTile(
               icon: Icons.security,
               title: 'profile.payment_security'.tr(),
-              subtitle: 'Manage security settings',
+              subtitle: 'profile.mange_security'.tr(),
               iconColor: context.colorScheme.secondary,
               backgroundColor: context.secondaryContainer,
               showBorder: true,
@@ -134,8 +134,8 @@ class _PaymentBodyState extends State<PaymentBody> {
 
             CustomListTile(
               icon: Icons.history,
-              title: 'Transaction History',
-              subtitle: 'View all your transactions',
+              title: 'profile.transaction_history'.tr(),
+              subtitle: 'profile.transaction_history'.tr(),
               dense: true,
               onTap: () {},
             ),

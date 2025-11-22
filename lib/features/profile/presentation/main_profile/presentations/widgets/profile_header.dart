@@ -34,7 +34,7 @@ class ProfileHeader extends StatelessWidget {
             color: context.colorScheme.secondaryFixed,
           ),
         ),
-        5.h.boxH,
+        15.h.boxH,
       ],
     );
   }

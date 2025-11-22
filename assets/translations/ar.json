@@ -238,6 +238,11 @@
     "cash_on_delivery_subtitle": "يفضلها 60٪ من المستخدمين",
     "set_as_default": "تعيين كافتراضي",
     "set_as_default_subtitle": "استخدم هذا لجميع الدفعات المستقبلية",
-    "payment_security": "أمان الدفع"
+
+    "payment_security": "أمان الدفع",
+    "mange_security": "إدارة إعدادات الأمان",
+    "add_payment_method": "إضافة طريقة دفع",
+    "transaction_history": "سجل المعاملات",
+    "view_all_translations": "عرض جميع الترجمات"
   }
 }
