@@ -1,6 +1,7 @@
 import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/core/widgets/custom_appbar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/app_values.dart';
@@ -23,7 +24,7 @@ class ForgetPasswordScreen extends StatelessWidget {
       create: (context) => sl<ResetPassswordCubit>()..timer(),
       child: Scaffold(
         appBar: CustomAppBar(
-          title: 'Reset your password',
+          title: 'auth.reset_password'.tr(),
           showBackButton: true,
         ),
         body: Padding(
@@ -43,7 +44,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                     // Email Field
                     CustomTextField(
                       controller: cubit.emailController,
-                      hint: 'Email address',
+                      hint: 'auth.email_address'.tr(),
                       inputType: TextInputType.emailAddress,
                       validate: (val) {
                         return Validators.validateEmail(val);
@@ -56,7 +57,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                     // Send Button
                     AppTextButton(
                       isLoading: state.status == StateStatus.loading,
-                      buttonText: 'Send',
+                      buttonText: 'auth.send'.tr(),
                       textStyle: AppTextStyles.buttonTextStyle,
                       onPressed: () {
                         cubit.sendResetPasswordEmail(context);

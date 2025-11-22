@@ -3,6 +3,7 @@ import 'package:courier_app/core/helpers/base_extensions/context/padding.dart';
 import 'package:courier_app/core/helpers/helper_methods/spacing.dart';
 import 'package:courier_app/features/notification_screen/presentation/widgets/notification_details.dart';
 import 'package:courier_app/features/notification_screen/presentation/widgets/notification_header.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -21,19 +22,17 @@ class NotificationScreenBody extends StatelessWidget {
             NotificationHeader(),
             verticalSpace(12),
             NotificationDetails(
-              time: ' 2 mins ago',
-              title: 'Package Delivered',
-              subtitle:
-                  'Your package PKG-2024-11-14-0847 has been successfully delivered to the recipient.',
+              time: 'notifications.mins_ago'.tr(),
+              title: 'notifications.package_delivered'.tr(),
+              subtitle: 'notifications.package_delivered_message'.tr(),
               isRead: true,
               icon: Icon(Icons.check_circle_outline, color: Color(0xff00c896)),
             ),
             verticalSpace(12),
             NotificationDetails(
-              time: '15 min ago',
-              title: 'Package Picked Up',
-              subtitle:
-                  'Driver is on the way to pick up package PKG-2024-11-14-0921.',
+              time: 'notifications.min_ago'.tr(),
+              title: 'notifications.package_picked_up'.tr(),
+              subtitle: 'notifications.package_picked_up_message'.tr(),
               isRead: true,
               icon: Center(
                 child: SvgPicture.asset(
@@ -48,10 +47,9 @@ class NotificationScreenBody extends StatelessWidget {
             ),
             verticalSpace(12),
             NotificationDetails(
-              time: '1 hour ago',
-              title: 'Payment Received',
-              subtitle:
-                  'Payment of \$24.99 has been successfully processed for package PKG-2024-11-14-0847.',
+              time: 'notifications.hour_ago'.tr(),
+              title: 'notifications.payment_received'.tr(),
+              subtitle: 'notifications.payment_received_message'.tr(),
               isRead: false,
               iconContainerColor: Color(0xff0c3730),
               icon: Center(
@@ -67,10 +65,9 @@ class NotificationScreenBody extends StatelessWidget {
             ),
             verticalSpace(12),
             NotificationDetails(
-              time: '2 hours ago',
-              title: 'Out for Delivery',
-              subtitle:
-                  'Package PKG-2024-11-14-0735 is out for delivery. Expected arrival: 2:30 PM.',
+              time: 'notifications.2_hours_ago'.tr(),
+              title: 'notifications.out_for_delivery'.tr(),
+              subtitle: 'notifications.out_for_delivery_message'.tr(),
               isRead: false,
               iconContainerColor: Color(0xff0f313d),
               icon: Icon(
@@ -81,10 +78,9 @@ class NotificationScreenBody extends StatelessWidget {
             ),
             verticalSpace(12),
             NotificationDetails(
-              time: '3 hours ago',
-              title: 'Delivery Delayed',
-              subtitle:
-                  'Package PKG-2024-11-14-0623 delivery has been delayed due to traffic. New ETA: 5:00 PM.',
+              time: 'notifications.3_hours_ago'.tr(),
+              title: 'notification.delivery_delayed'.tr(),
+              subtitle: 'notifications.delivery_delayed_message'.tr(),
               isRead: false,
               iconContainerColor: Color(0xff574c1f),
               icon: Icon(
@@ -95,10 +91,9 @@ class NotificationScreenBody extends StatelessWidget {
             ),
             verticalSpace(12),
             NotificationDetails(
-              time: '5 hours ago',
-              title: 'Package Delivered',
-              subtitle:
-                  'Your package PKG-2024-11-14-0847 has been successfully delivered to the recipient.',
+              time: 'notifications.5_hours_ago'.tr(),
+              title: 'notifications.package_delivered'.tr(),
+              subtitle: 'notifications.package_delivered_message'.tr(),
               isRead: false,
               icon: Icon(Icons.check_circle_outline, color: Color(0xff00c896)),
             ),

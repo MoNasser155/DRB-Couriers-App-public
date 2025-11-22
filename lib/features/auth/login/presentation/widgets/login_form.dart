@@ -5,6 +5,7 @@ import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/core/theming/app_text_styles.dart';
 import 'package:courier_app/core/widgets/custom_pass_filed.dart';
 import 'package:courier_app/core/widgets/custom_text_field.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -29,7 +30,7 @@ class LoginForm extends StatelessWidget {
               // Email Field
               CustomTextField(
                 controller: cubit.emailController,
-                hint: 'Email Address',
+                hint: 'auth.email_address'.tr(),
                 inputType: TextInputType.emailAddress,
                 validate: (val) {
                   return Validators.validateEmail(val);
@@ -38,7 +39,7 @@ class LoginForm extends StatelessWidget {
               verticalSpace(25),
               // Password Field
               PassFieldWithLabel(
-                hint: 'Password',
+                hint: 'auth.password'.tr(),
                 controller: cubit.passwordController,
                 validate: (val) {
                   return Validators.validateLoginPassword(val);
@@ -58,7 +59,7 @@ class LoginForm extends StatelessWidget {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   child: Text(
-                    'Forgot Password?',
+                    'auth.forgot_password'.tr(),
                     style: AppTextStyles.avenir13Regular.copyWith(
                       color: AppColors.primaryColor,
                     ),

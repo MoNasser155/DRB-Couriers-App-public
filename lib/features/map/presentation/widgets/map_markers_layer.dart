@@ -1,4 +1,5 @@
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -79,7 +80,7 @@ class MapMarkersLayer extends StatelessWidget {
                   borderRadius: BorderRadius.circular(2.r),
                 ),
                 child: Text(
-                  'Pick Up',
+                  'map.pick_up'.tr(),
                   style: context.textTheme.labelSmall!.copyWith(
                     color: context.colorScheme.secondary,
                     fontSize: 9.sp,
@@ -125,7 +126,7 @@ class MapMarkersLayer extends StatelessWidget {
                   borderRadius: BorderRadius.circular(2.r),
                 ),
                 child: Text(
-                  'Drop Off',
+                  'map.drop_off'.tr(),
                   style: context.textTheme.labelSmall!.copyWith(
                     color: context.colorScheme.onPrimary,
                     fontSize: 9.sp,

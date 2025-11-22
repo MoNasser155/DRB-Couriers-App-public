@@ -18,8 +18,26 @@
     "forgot_password": "Forgot Password?",
     "need_account": "Need an account?",
     "already_have_account": "Already have an account?",
-    "continue": "Continue"
-  },
+    "continue": "Continue",
+    "vehicle_documents": "Vehicle Documents",
+    "personal_documents": "Personal Documents",
+    "palate_number": "palate number",
+    "vehicle_type": "Vehicle type",
+    "upload_vehicle_license": "Upload vehicle license",
+    "national_id": "National ID",
+    "license_number": "License Number",
+    "upload_national_id": "Upload National ID",
+    "upload_license_paper": "Upload license paper",
+    "terms_part1": "By checking this box, you agree to our",
+    "terms_link": "Terms & Conditions",
+    "terms_part2": "All information provided is true and Snap or its representatives may contact me via any of the provided channels.",
+    "previous": "Previous",
+    "reset_password": "Reset your password",
+    "enter_email_message": "Enter your Email and we'll send you a reset password link",
+    "didnt_get_code": "Didn't get the code?",
+    "resend": "Re-send",
+    "send": "Send"
+    },
 
  "home": {
     "welcome_back": "Welcome Back",
@@ -31,7 +49,10 @@
     "drop_off": "Drop off",
     "recipient": "Recipient",
     "reject": "Reject",
-    "accept": "Accept"
+    "accept": "Accept",
+    "busy" : "You are currently busy",
+    "status" :"Change your status to available to see new packages",
+    "no_requests" : "No packages found"
   },
   "notifications": {
     "title": "Notification",
@@ -51,8 +72,8 @@
     "min_ago": "15 min ago",
     "hour_ago": "1 hour ago",
     "2_hours_ago": "2 hours ago",
-     "3_hours_ago": "3 hours ago",
-      "5_hours_ago": "5 hours ago"
+    "3_hours_ago": "3 hours ago",
+    "5_hours_ago": "5 hours ago"
   },
   "earnings": {
     "title": "Earnings",
@@ -63,14 +84,15 @@
     "total_earnings": "Total Earnings",
     "total_rating": "Total Rating:",
     "recent_reviews": "Recent reviews",
-    "no_reviews": "No reviews yet"
+    "no_reviews": "No reviews yet",
+    "current_balance" : "Current Balance"
   },
   "reviews": {
     "all_reviews": "All Reviews",
     "no_reviews": "No reviews yet"
   },
   "performance": {
-    "chart_labels": {
+   
       "mon": "Mon",
       "tue": "Tue",
       "wed": "Wed",
@@ -78,7 +100,7 @@
       "fri": "Fri",
       "sat": "Sat",
       "sun": "Sun"
-    }
+    
   },
     "navigation": {
     "home": "Home",
@@ -90,7 +112,10 @@
    "map": {
     "drop_off": "Drop Off",
     "pick_up": "Pick Up",
-    "start_delivery": "Start Delivery"
+    "start_delivery": "Start Delivery",
+    "drop_off_process" : "Drop Off Process",
+    "proof_delivery_photo" : "Take proof of delivery photo",
+    "complete" : "Complete"
   },
   "profile": {
     "title": "Profile",

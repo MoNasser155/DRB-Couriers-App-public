@@ -1,4 +1,5 @@
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/widgets/earnings_stat_card.dart';
@@ -83,13 +84,13 @@ class EarningsDetailsScreen extends StatelessWidget {
                 children: [
                   EarningsStatCard(
                     icon: Icons.access_time,
-                    label: 'Time',
+                    label: 'earnings.time'.tr(),
                     value: readableTime,
                   ),
                   SizedBox(width: 16.w),
                   EarningsStatCard(
                     icon: Icons.calendar_today,
-                    label: 'Deliveries',
+                    label: 'earnings.total_deliveries'.tr(),
                     value: '$deliveries',
                   ),
                 ],

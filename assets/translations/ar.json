@@ -18,7 +18,24 @@
     "forgot_password": "نسيت كلمة المرور؟",
     "need_account": "هل تحتاج إلى حساب؟",
     "already_have_account": "هل لديك حساب بالفعل؟",
-    "continue": "متابعة"
+    "continue": "متابعة",
+    "vehicle_documents": "وثائق المركبة",
+    "personal_documents": "الوثائق الشخصية",
+    "palate_number": "رقم اللوحة",
+    "vehicle_type": "نوع المركبة",
+    "upload_vehicle_license": "تحميل رخصة المركبة",
+    "national_id": "الرقم القومي",
+    "license_number": "رقم الرخصة",
+    "upload_national_id": "تحميل الرقم القومي",
+    "upload_license_paper": "تحميل ورقة الرخصة",
+    "terms_agreement": "بتحديد هذا المربع، فإنك توافق على الشروط والأحكام الخاصة بنا. جميع المعلومات المقدمة صحيحة وقد تتواصل معك الشركة أو ممثلوها عبر أي من القنوات المتاحة.",
+    "terms_conditions_link": "الشروط والأحكام",
+    "previous": "السابق",
+    "reset_password": "إعادة تعيين كلمة المرور",
+    "enter_email_message": "أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة المرور",
+    "didnt_get_code": "لم تتلق الرمز؟",
+    "resend": "إعادة الإرسال",
+    "send": "إرسال"
   },
   "home": {
     "welcome_back": "مرحباً بعودتك",
@@ -30,7 +47,11 @@
     "drop_off": "مكان التوصيل",
     "recipient": "المستلم",
     "reject": "رفض",
-    "accept": "قبول"
+    "accept": "قبول",
+    "busy": "أنت مشغول حالياً",
+    "status": "قم بتغيير حالتك إلى متاح لرؤية الطرود الجديدة",
+    "no_requests": "لم يتم العثور على طرود"
+    
   },
   "notifications": {
     "title": "الإشعارات",
@@ -63,14 +84,14 @@
     "total_earnings": "إجمالي الأرباح",
     "total_rating": "التقييم الإجمالي:",
     "recent_reviews": "التقييمات الأخيرة",
-    "no_reviews": "لا توجد تقييمات بعد"
+    "no_reviews": "لا توجد تقييمات بعد",
+    "current_balance" : "الرصيد الحالي"
   },
   "reviews": {
     "all_reviews": "جميع التقييمات",
     "no_reviews": "لا توجد تقييمات بعد"
   },
   "performance": {
-    "chart_labels": {
       "mon": "الإثنين",
       "tue": "الثلاثاء",
       "wed": "الأربعاء",
@@ -78,7 +99,7 @@
       "fri": "الجمعة",
       "sat": "السبت",
       "sun": "الأحد"
-    }
+    
   },
   "navigation": {
     "home": "الرئيسية",
@@ -90,7 +111,10 @@
   "map": {
     "drop_off": "التسليم",
     "pick_up": "الاستلام",
-    "start_delivery": "بدء التوصيل"
+    "start_delivery": "بدء التوصيل",
+    "drop_off_process": "عملية التسليم",
+    "proof_delivery_photo": "التقط صورة إثبات التسليم",
+    "complete": "إكمال"
   },
   "profile": {
     "title": "الملف الشخصي",

@@ -8,6 +8,7 @@ import 'package:courier_app/features/auth/login/presentation/cubits/cubit/login_
 import 'package:courier_app/features/auth/login/presentation/widgets/login_form.dart';
 import 'package:courier_app/features/auth/login/presentation/widgets/need_an_account_question_text.dart';
 import 'package:courier_app/features/auth/login/presentation/widgets/welcome_text.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -55,7 +56,7 @@ class LoginScreen extends StatelessWidget {
                           final cubit = LoginCubit.get(context);
                           return AppTextButton(
                             isLoading: state.status == StateStatus.loading,
-                            buttonText: 'Sign In',
+                            buttonText: 'onboarding.sign_in'.tr(),
                             textStyle: AppTextStyles.avenir15Bold.copyWith(
                               color: AppColors.white,
                             ),

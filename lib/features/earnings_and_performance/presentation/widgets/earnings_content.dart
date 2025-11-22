@@ -3,6 +3,7 @@ import 'package:courier_app/core/widgets/app_text_button.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/widgets/balance_card.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/widgets/date_range_selector.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/widgets/info_row.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -67,8 +68,11 @@ class EarningsContent extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Column(
             children: [
-              InfoRow(label: 'Time', value: timeValue),
-              InfoRow(label: 'Deliveries', value: deliveriesValue),
+              InfoRow(label: 'earnings.time'.tr(), value: timeValue),
+              InfoRow(
+                label: 'earnings.total_deliveries'.tr(),
+                value: deliveriesValue,
+              ),
             ],
           ),
         ),
@@ -78,7 +82,7 @@ class EarningsContent extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: AppTextButton(
-            buttonText: 'See Details',
+            buttonText: 'earnings.see_details'.tr(),
             onPressed: onSeeDetails ?? () {},
           ),
         ),

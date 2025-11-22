@@ -6,6 +6,7 @@ import 'package:courier_app/core/theming/app_colors.dart';
 import 'package:courier_app/features/auth/data/repos/auth_repo.dart';
 import 'package:courier_app/features/packages_screen/presentation/cubits/get_all_packages_cubit/get_all_packages_cubit.dart';
 import 'package:courier_app/features/packages_screen/presentation/widgets/package_card.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,7 +34,7 @@ class _RequestsSectionState extends State<RequestsSection> {
             Icon(Icons.work_outline, size: 48, color: AppColors.primaryColor),
             8.h.boxH,
             Text(
-              'You are currently busy',
+              'home.busy'.tr(),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -42,7 +43,7 @@ class _RequestsSectionState extends State<RequestsSection> {
             ),
             SizedBox(height: 8),
             Text(
-              'Change your status to available to see new packages',
+              'home.status'.tr(),
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.grey[600]),
             ),
@@ -60,7 +61,7 @@ class _RequestsSectionState extends State<RequestsSection> {
         } else if (state is GetAllPackagesSuccess) {
           final packages = state.packages;
           if (state.packages.isEmpty) {
-            return const Center(child: Text('No requests found'));
+            return Center(child: Text('home.no_requests'.tr()));
           }
           final firstThree =
               packages.length > 3 ? packages.sublist(0, 3) : packages;

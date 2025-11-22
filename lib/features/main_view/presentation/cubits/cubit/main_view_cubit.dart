@@ -4,9 +4,9 @@ import 'package:courier_app/features/auth/data/repos/auth_repo.dart';
 import 'package:courier_app/features/earnings_and_performance/data/repositories/earnings_repository_impl.dart';
 import 'package:courier_app/features/earnings_and_performance/presentation/screens/earnings_screen.dart';
 import 'package:courier_app/features/home_view/presentations/screens/home_screen.dart';
-import 'package:courier_app/features/orders/presentation/screens/orders_screen.dart';
 import 'package:courier_app/features/packages_screen/data/repos/package_repo_impl.dart';
 import 'package:courier_app/features/packages_screen/presentation/screens/package_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -46,11 +46,20 @@ class MainViewCubit extends Cubit<MainViewState> {
 
   // bottom sheet taps list
   List<BottomSheetModel> get tabs => [
-    BottomSheetModel(icon: Assets.iconsHome, label: 'Home'),
-    BottomSheetModel(icon: Assets.iconsPackages, label: 'Packages'),
-    BottomSheetModel(icon: Assets.iconsOrders, label: 'Orders'),
-    BottomSheetModel(icon: Assets.iconsEarnings, label: 'Earnings'),
-    BottomSheetModel(icon: Assets.iconsProfile, label: 'Profile'),
+    BottomSheetModel(icon: Assets.iconsHome, label: 'navigation.home'.tr()),
+    BottomSheetModel(
+      icon: Assets.iconsPackages,
+      label: 'navigation.packages'.tr(),
+    ),
+    BottomSheetModel(icon: Assets.iconsOrders, label: 'navigation.orders'.tr()),
+    BottomSheetModel(
+      icon: Assets.iconsEarnings,
+      label: 'navigation.earnings'.tr(),
+    ),
+    BottomSheetModel(
+      icon: Assets.iconsProfile,
+      label: 'navigation.profile'.tr(),
+    ),
   ];
 
   void onTabPressed(int index) {

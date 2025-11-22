@@ -1,5 +1,6 @@
 import 'package:courier_app/core/helpers/base_extensions/context/navigation.dart';
 import 'package:courier_app/core/helpers/base_extensions/context/theme_extensions.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -39,7 +40,7 @@ class SignUpBottomSheet extends StatelessWidget {
                     child: Expanded(
                       child: AppTextButton(
                         isLoading: state.status == StateStatus.loading,
-                        buttonText: 'Previous',
+                        buttonText: 'auth.previous'.tr(),
                         onPressed: () {
                           cubit.previousPage();
                         },
@@ -53,7 +54,7 @@ class SignUpBottomSheet extends StatelessWidget {
                   Expanded(
                     child: AppTextButton(
                       isLoading: state.status == StateStatus.loading,
-                      buttonText: 'Continue',
+                      buttonText: 'auth.continue'.tr(),
                       onPressed: () {
                         cubit.nextPage(context);
                       },
@@ -66,7 +67,7 @@ class SignUpBottomSheet extends StatelessWidget {
                 spacing: AppSpacing.h4,
                 children: [
                   Text(
-                    'Already have an account?',
+                    'auth.already_have_an_account'.tr(),
                     style: context.textTheme.bodyMedium,
                   ),
                   InkWell(
@@ -74,7 +75,7 @@ class SignUpBottomSheet extends StatelessWidget {
                       context.pushNamed(Routes.loginScreen);
                     },
                     child: Text(
-                      'Sign In',
+                      'auth.sign_in'.tr(),
                       style: context.textTheme.bodyMedium!.copyWith(
                         color: AppColors.primaryColor,
                       ),
