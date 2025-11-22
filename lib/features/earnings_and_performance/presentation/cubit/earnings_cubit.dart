@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:courier_app/core/constants/app_constants.dart';
+import 'package:courier_app/core/data_source/local/shared.dart';
 import 'package:courier_app/features/earnings_and_performance/data/models/earnings_stats_model.dart';
 import 'package:courier_app/features/earnings_and_performance/data/models/payout_model.dart';
 import 'package:courier_app/features/earnings_and_performance/data/repositories/earnings_repository.dart';
@@ -23,8 +25,22 @@ class EarningsCubit extends Cubit<EarningsState> {
   Future<void> load() async {
     try {
       emit(const EarningsState.loading());
+
+      // Get courier ID from cache
+      final userData = CacheStorage.read(AppConstants.userKey, isDecoded: true);
+      if (userData == null || userData['id'] == null) {
+        emit(
+          const EarningsState.error(
+            message: 'User not found. Please login again.',
+          ),
+        );
+        return;
+      }
+
+      final courierId = userData['id'] as String;
       final period = _computeStartEnd(_year, _month, _periodIndex);
       final summary = await _repo.fetchEarningsSummary(
+        courierId,
         period.start,
         period.end,
       );
