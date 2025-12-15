@@ -89,7 +89,7 @@ class OrderCard extends StatelessWidget {
                       vertical: 6.h,
                     ),
                     decoration: BoxDecoration(
-                      color: status.color.withOpacity(0.1),
+                      color: status.color.withValues(alpha:0.1),
                       borderRadius: BorderRadius.circular(6.r),
                     ),
                     child: Text(
@@ -169,7 +169,7 @@ class OrderCard extends StatelessWidget {
                       vertical: 8.h,
                     ),
                     decoration: BoxDecoration(
-                      color: context.colorScheme.secondary.withOpacity(0.1),
+                      color: context.colorScheme.secondary.withValues(alpha:0.1),
                       borderRadius: BorderRadius.circular(8.r),
                     ),
                     child: Row(

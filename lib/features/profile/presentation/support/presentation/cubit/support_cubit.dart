@@ -1,5 +1,5 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../core/di/services_locator.dart';
 import '../../../../../../core/widgets/custom_snakbar.dart';
@@ -82,7 +82,10 @@ class SupportCubit extends Cubit<SupportState> {
     final userId = await _getUserId();
 
     if (userId == null) {
-      _showError(context, 'User not found. Please login again.');
+      if (context.mounted) {
+        _showError(context, 'User not found. Please login again.');
+      }
+
       return;
     }
 
